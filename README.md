@@ -1,3 +1,6 @@
-# ODE English – Đường đua tiếng Anh lớp 7
+# ODE English
 
-Trò chơi luyện tiếng Anh lớp 7 (Global Success) theo dạng đề trên trường. Chơi tại https://odeenglish.github.io/
+Web chính thức của ODE English: https://odeenglish.github.io/
+
+- Trang chủ trung tâm: index.html
+- Luyện tập online lớp 7: luyen-tap/
