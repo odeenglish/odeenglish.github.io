@@ -24,6 +24,17 @@ header img{height:30px}
 header .t{font-weight:800;font-size:16px;line-height:1.15}
 header .t small{display:block;font-family:Nunito,sans-serif;font-weight:700;font-size:13px;color:#eef0ff}
 header .who{margin-left:auto;font-size:14px;color:#fff;text-align:right}
+.acct{display:inline-flex;align-items:center;gap:8px}.acct button{background:#fff;color:#5b47d6;border:2px solid #3b2d5c;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;box-shadow:0 2px 0 #3b2d5c}
+.loginbox{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.loginbox .gold{white-space:nowrap}.loginbox small{opacity:.9;font-size:13.5px}
+.modal{position:fixed;inset:0;background:rgba(27,31,75,.55);z-index:50;display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;color:#3b2d5c;border:3px solid #3b2d5c;border-radius:22px;box-shadow:0 6px 0 #3b2d5c;width:min(400px,100%);padding:20px 20px 16px;max-height:94dvh;overflow:auto}
+.mbox h3{margin:0 0 4px;font-family:"Baloo 2",Nunito,sans-serif;font-size:24px;color:#5b47d6}.mbox p.s{margin:0 0 14px;font-size:14px;color:#6b6890}
+.mbox .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:2px solid #3b2d5c;border-radius:14px;padding:11px;font-weight:800;font-size:15px;box-shadow:0 3px 0 #3b2d5c}
+.mbox .or{display:flex;align-items:center;gap:10px;margin:14px 0;color:#9a97b8;font-size:13px}.mbox .or:before,.mbox .or:after{content:"";flex:1;height:2px;background:#ece9f7}
+.mbox label{display:block;font-size:13px;font-weight:800;margin:8px 0 4px}.mbox input{width:100%;box-sizing:border-box;border:2px solid #d9d4f2;border-radius:12px;padding:10px 12px;font-size:15px;font-family:inherit}
+.mbox .go{width:100%;margin-top:14px}.mbox .err{color:#d62828;font-size:13.5px;min-height:18px;margin-top:8px}.mbox .sw{margin-top:10px;text-align:center;font-size:14px}.mbox .sw a,.mbox .lk{color:#5b47d6;font-weight:800;cursor:pointer;text-decoration:underline}
+.mbox .x{float:right;background:none;border:0;font-size:24px;line-height:1;color:#9a97b8;cursor:pointer}
+
 main{max-width:680px;margin:0 auto;padding:18px max(4vw,16px) 70px}
 h1{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:8px 0 6px;text-wrap:balance}
 h2{font-size:18px;margin:26px 0 10px}
@@ -1552,7 +1563,35 @@ const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.?!,]+$
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 let store={};
 try{store=JSON.parse(localStorage.getItem('ode-ioe-v1')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('ode-ioe-v1',JSON.stringify(store))}catch(e){}};
+const FB_CONFIG={"apiKey":"AIzaSyCNDLDCEcMqNafbHNPIpMImUFgOO6_1T74","authDomain":"odeenglish.firebaseapp.com","projectId":"odeenglish","storageBucket":"odeenglish.firebasestorage.app","messagingSenderId":"412724138917","appId":"1:412724138917:web:2e63b73c8cbdb835b18e4c"};
+let fbUser=null,fbDb=null,fbAuth=null,syncT=0;
+const save=()=>{try{localStorage.setItem('ode-ioe-v1',JSON.stringify(store))}catch(e){}if(fbUser&&fbDb){clearTimeout(syncT);syncT=setTimeout(pushCloud,800)}};
+function pushCloud(){if(!fbUser||!fbDb)return;const data=JSON.stringify(store);fbDb.collection('users').doc(fbUser.uid).set({name:store.name||'',email:fbUser.email||'',data,updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(e=>console.warn('sync',e))}
+function mergeStore(a,b){const o={...a,...b};for(const k of Object.keys(o)){if(/^u\d+$/.test(k)){const x=a[k]||{},y=b[k]||{},m={};for(const r of new Set([...Object.keys(x),...Object.keys(y)])){const p=x[r]||{},q=y[r]||{};m[r]={...p,...q,best:Math.max(p.best||0,q.best||0),plays:Math.max(p.plays||0,q.plays||0)}}o[k]=m}}return o}
+const loadJs=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
+async function initFb(){if(!FB_CONFIG||!/github\.io$|odeenglish/.test(location.hostname))return;const V='https://www.gstatic.com/firebasejs/10.12.2/';
+ try{await loadJs(V+'firebase-app-compat.js');await Promise.all([loadJs(V+'firebase-auth-compat.js'),loadJs(V+'firebase-firestore-compat.js')])}catch(e){console.warn('fb load',e);return}
+ firebase.initializeApp(FB_CONFIG);fbAuth=firebase.auth();fbDb=firebase.firestore();fbAuth.languageCode='vi';window.__fb=true;
+ fbAuth.onAuthStateChanged(async u=>{fbUser=u;if(u){try{const d=await fbDb.collection('users').doc(u.uid).get();const cloud=d.exists&&d.data().data?JSON.parse(d.data().data):{};const local=store.__uid===u.uid||!store.__uid?store:{};store=mergeStore(cloud,local);if(!store.name)store.name=(d.exists&&d.data().name)||u.displayName||(u.email||'').split('@')[0];store.__uid=u.uid;save();pushCloud()}catch(e){console.warn(e)}}else if(store.__uid){store={name:''};save()}
+  who();if(window.__view==='home')home();else if(window.__view==='unit'&&window.__unitN)unit(window.__unitN)});
+ who();if(window.__view==='home')home()}
+function closeM(){const m=$('.modal');m&&m.remove()}
+const fbErr=e=>({'auth/invalid-email':'Email không đúng.','auth/missing-password':'Em chưa nhập mật khẩu.','auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','auth/email-already-in-use':'Email này đã có tài khoản. Em bấm Đăng nhập nhé.','auth/invalid-credential':'Sai email hoặc mật khẩu.','auth/wrong-password':'Sai mật khẩu.','auth/user-not-found':'Chưa có tài khoản với email này.','auth/too-many-requests':'Thử sai nhiều lần quá, đợi một lát nhé.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/network-request-failed':'Mất mạng, em thử lại nhé.'}[e.code]??('Có lỗi: '+(e.code||e.message)));
+function loginModal(mode='in'){closeM();const reg=mode==='up';const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true"><button class="x" id="mx" aria-label="Đóng">×</button><h3>${reg?'Tạo tài khoản':'Đăng nhập'}</h3><p class="s">Đăng nhập để lưu điểm và sao, học trên máy nào cũng thấy.</p>
+ <button class="gbtn" id="gg"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Tiếp tục với Google</button>
+ <div class="or">hoặc dùng email</div><form id="ef">${reg?'<label for="fn">Tên của em</label><input id="fn" autocomplete="name" maxlength="30" required>':''}
+ <label for="fe">Email</label><input id="fe" type="email" autocomplete="email" required><label for="fp">Mật khẩu${reg?' (ít nhất 6 ký tự)':''}</label><input id="fp" type="password" autocomplete="${reg?'new-password':'current-password'}" minlength="6" required>
+ <div class="err" id="fer"></div><button class="gold go" id="fgo">${reg?'Tạo tài khoản':'Đăng nhập'}</button></form>
+ ${reg?'':'<div class="sw"><a class="lk" id="fg">Quên mật khẩu?</a></div>'}<div class="sw">${reg?'Đã có tài khoản? <a id="sw">Đăng nhập</a>':'Chưa có tài khoản? <a id="sw">Tạo tài khoản</a>'}</div></div>`;
+ document.body.append(m);const er=t=>$('#fer').textContent=t;
+ m.onclick=e=>{if(e.target===m)closeM()};$('#mx').onclick=closeM;$('#sw').onclick=()=>loginModal(reg?'in':'up');
+ $('#gg').onclick=async()=>{er('');try{await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());closeM();SFX.ok()}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){fbAuth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}else er(fbErr(e))}};
+ const fg=$('#fg');if(fg)fg.onclick=async()=>{const em=$('#fe').value.trim();if(!em){er('Em nhập email trước rồi bấm Quên mật khẩu.');return}try{await fbAuth.sendPasswordResetEmail(em);er('');$('#fer').style.color='#2a9d5c';$('#fer').textContent='Đã gửi thư đặt lại mật khẩu vào '+em+'.'}catch(e){er(fbErr(e))}};
+ $('#ef').onsubmit=async e=>{e.preventDefault();er('');const b=$('#fgo');b.disabled=true;try{const em=$('#fe').value.trim(),pw=$('#fp').value;if(reg){const nm=$('#fn').value.trim();const c=await fbAuth.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:nm});store.name=nm;save()}else await fbAuth.signInWithEmailAndPassword(em,pw);closeM();SFX.ok()}catch(x){er(fbErr(x))}b.disabled=false};
+ setTimeout(()=>{const f=$(reg?'#fn':'#fe');f&&f.focus()},50)}
+function logout(){if(!fbAuth)return;if(!confirmOut())return;fbAuth.signOut()}
+function confirmOut(){return true}
 const teacher=location.hash==='#thay';
 /* giọng Mỹ */
 let voice=null;
@@ -1974,22 +2013,22 @@ const ASK=['Câu này dễ mà!','Đọc kỹ đề nhé!','Em làm được!','
 const rnd=a=>a[Math.random()*a.length|0];
 function mood(state,text){const m=$('#mc');if(!m)return;m.className='mascot '+state;void m.offsetWidth;m.classList.add('go');const b=$('#bub');if(b){b.textContent=text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
 /* ---------- MÀN HÌNH ---------- */
-function who(){$('#who').textContent=store.name?store.name:''}
-function home(){document.body.classList.remove('ingame');
+function who(){const w=$('#who');if(!w)return;if(window.__fb){w.innerHTML=fbUser?`<span class="acct">${esc(store.name||'')}<button id="lo">Đăng xuất</button></span>`:`<span class="acct"><button id="li">Đăng nhập</button></span>`;const a=$('#lo'),b=$('#li');if(a)a.onclick=logout;if(b)b.onclick=()=>loginModal('in')}else w.textContent=store.name?store.name:''}
+function home(){document.body.classList.remove('ingame');window.__view='home';
  who();
  app.innerHTML=`<section class="hero"><div class="lane"><span class="mini">${car('go')}</span></div>
  <h1>${store.name?'Chào '+esc(store.name)+'!':'Đường đua tiếng Anh'}</h1>
  <p>Luyện tiếng Anh lớp 7 (sách Global Success) theo đúng dạng đề kiểm tra trên trường. Chọn unit, trả lời thật nhanh trước khi hết giờ. Mỗi vòng là một trò chơi, chọn vòng nào trước cũng được. Đạt từ ${PASS} điểm để nhận sao.</p>
- <form class="namebox" id="nf"><input type="text" id="nm" placeholder="Nhập tên em" value="${esc(store.name||'')}" autocomplete="off"><button class="gold">Lưu tên</button></form></section>
+ ${window.__fb?(fbUser?`<div class="loginbox"><small>Kết quả của em đang được lưu vào tài khoản${fbUser.email?' '+esc(fbUser.email):''}.</small></div>`:`<div class="loginbox"><button class="gold" id="hli">Đăng nhập / Tạo tài khoản</button><small>để lưu điểm và sao, đổi máy vẫn còn.</small></div>`):`<form class="namebox" id="nf"><input type="text" id="nm" placeholder="Nhập tên em" value="${esc(store.name||'')}" autocomplete="off"><button class="gold">Lưu tên</button></form>`}</section>
  <h2>Chọn unit</h2><div class="units">${UNITS.map((u,k)=>{const r=ROUNDS[u.n],d=r?r.filter((_,i)=>(store['u'+u.n]||{})[i]?.best>=PASS).length:0;
   return `<button class="unit ${u.open?'on':''} ${u.rev?'rev':''}" style="--d:${k*60}ms" ${u.open?'':'disabled'} data-u="${u.n}"><b>${uLab(u)}</b><span>${u.name}<br>${u.open?d+'/'+r.length+' vòng':'Sắp có'}</span></button>`}).join('')}</div>
- ${CTA()}<p class="foot">Bài tập do ODE English soạn · Learn it. Use it.<br>Miễn phí, không cần đăng nhập. Điểm và vòng đã qua được lưu trên máy này.</p>`;
- $('#nf').onsubmit=e=>{e.preventDefault();store.name=$('#nm').value.trim().slice(0,30);save();SFX.pop();home()};
+ ${CTA()}<p class="foot">Bài tập do ODE English soạn · Learn it. Use it.<br>${window.__fb?(fbUser?'Miễn phí. Điểm và sao được lưu vào tài khoản của em.':'Miễn phí. Không đăng nhập vẫn chơi được, điểm lưu trên máy này.'):'Miễn phí, không cần đăng nhập. Điểm và vòng đã qua được lưu trên máy này.'}</p>`;
+ const nf=$('#nf');if(nf)nf.onsubmit=e=>{e.preventDefault();store.name=$('#nm').value.trim().slice(0,30);save();SFX.pop();home()};const hli=$('#hli');if(hli)hli.onclick=()=>loginModal('in');
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{SFX.pop();unit(+b.dataset.u)});
 }
 function starsOf(p){return p>=100?3:p>=90?2:p>=PASS?1:0}
 function starHtml(n){return '★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>'}
-function unit(n){document.body.classList.remove('ingame');
+function unit(n){document.body.classList.remove('ingame');window.__view='unit';window.__unitN=n;
  const u=UNITS.find(x=>x.n===n),R=ROUNDS[n],st=store['u'+n]||{};
  let cur=R.findIndex((_,i)=>!((st[i]||{}).best>=PASS));if(cur<0)cur=R.length-1;
  app.innerHTML=`<button class="back" id="bk">‹ Các unit</button><h1>${uLab(u)}: ${u.name}</h1><p class="note">Chọn vòng nào trước cũng được. Mỗi vòng 10 câu, mỗi câu 10 điểm. 80 điểm: ★ · 90 điểm: ★★ · 100 điểm: ★★★</p>
@@ -2193,7 +2232,7 @@ Object.assign(R,{
   el.querySelectorAll('.letters .opt').forEach(b=>b.onclick=()=>{const ok=L[+b.dataset.i]===q.a;b.classList.add(ok?'ok':'bad');el.querySelector(`.letters [data-i="${L.indexOf(q.a)}"]`).classList.add('ok');done(ok,ok?null:q.a,q.why)})}
 });
 window.addEventListener('hashchange',()=>location.reload());
-home();
+home();initFb();
 }
 </script>
 </body>
