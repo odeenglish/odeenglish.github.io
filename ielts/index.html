@@ -1644,6 +1644,181 @@ ordp:[
 ]
 });
 
+addEX(5,{
+listen:[
+ {id:'u5s13',l:[["F","What would you like for breakfast, Nam?"],["M","Some bread and a glass of milk, please."]],q:"What does Nam want to drink?",o:["milk","orange juice","water","tea"],why:"\"... a glass of <b>milk</b>, please.\""},
+ {id:'u5s14',l:[["M","How much is a bowl of beef noodle soup?"],["F","It's forty-five thousand dong."]],q:"How much is a bowl of beef noodle soup?",o:["45,000 dong","40,000 dong","54,000 dong","35,000 dong"],why:"\"It's <b>forty-five thousand</b> dong.\""},
+ {id:'u5s15',l:[["F","Do we need anything from the supermarket?"],["M","Yes. We don't have any eggs, and we need a little cooking oil."]],q:"What do they NOT have at home?",o:["eggs","oil","rice","milk"],why:"\"We don't have any <b>eggs</b>.\""},
+ {id:'u5s16',l:[["A","Today's special at Hoa's Kitchen is fried rice with seafood. It comes with a free glass of lemonade."]],q:"What do you get free with today's special?",o:["a glass of lemonade","a bowl of soup","a dessert","a cup of tea"],why:"\"... with a free <b>glass of lemonade</b>.\""},
+ {id:'u5s17',l:[["M","What's your favorite drink, Lan?"],["F","Mango smoothie. I have one every afternoon after school."]],q:"What is Lan's favorite drink?",o:["mango smoothie","milk tea","orange juice","lemonade"],why:"\"<b>Mango smoothie</b>.\""},
+ {id:'u5s18',l:[["F","How many spring rolls do you want?"],["M","Ten, please. I'm making dinner for my whole family."]],q:"How many spring rolls does the man want?",o:["ten","two","twelve","twenty"],why:"\"<b>Ten</b>, please.\""},
+ {id:'u5s19',l:[["M","How do you make green tea?"],["F","Just pour hot water over the tea leaves and wait for three minutes."]],q:"How long do you wait?",o:["three minutes","thirty minutes","three hours","one minute"],why:"\"... wait for <b>three minutes</b>.\""},
+ {id:'u5s20',l:[["F","Is there any milk in the fridge, Dad?"],["M","No, there isn't. But there's some orange juice."]],q:"What is in the fridge?",o:["orange juice","milk","lemonade","yogurt"],why:"\"... there's some <b>orange juice</b>.\""},
+ {id:'u5s21',l:[["M","What do people in Hue often eat?"],["F","Bun bo Hue. It's a spicy beef noodle soup."]],q:"What is bun bo Hue like?",o:["spicy","sweet","cold","sour"],why:"\"It's a <b>spicy</b> beef noodle soup.\""},
+ {id:'u5s22',l:[["A","Good morning, everyone. Today, we're going to learn how to make an omelet. You need two eggs, a little salt and some butter."]],q:"How many eggs do you need?",o:["two","one","three","four"],why:"\"You need <b>two eggs</b> ...\""},
+ {id:'u5s23',l:[["F","Would you like some more chicken?"],["M","No, thank you. I'm full. It was delicious."]],q:"Why does the boy say no?",o:["He is full.","He doesn't like chicken.","The chicken is cold.","He wants fish."],why:"\"<b>I'm full</b>.\""},
+ {id:'u5s24',l:[["M","How often do you eat fast food, Mai?"],["F","Only once a month. It isn't very healthy."]],q:"How often does Mai eat fast food?",o:["once a month","once a week","every day","twice a month"],why:"\"Only <b>once a month</b>.\""},
+ {id:'u5s25',l:[["F","Can I have the bill, please?"],["M","Sure. That's one hundred and twenty thousand dong."]],q:"How much is the bill?",o:["120,000 dong","112,000 dong","200,000 dong","20,000 dong"],why:"\"... <b>one hundred and twenty thousand</b> dong.\""}
+],
+sign:[
+ ['b','TODAY\'S MENU',['Phở bò – 45,000 đ','Bánh mì – 20,000 đ'],["A bowl of phở costs more than a bánh mì.","Bánh mì costs 45,000 dong.","The food is free today.","There is only one dish."],"Phở 45.000 đ, bánh mì 20.000 đ."],
+ ['r','NO OUTSIDE FOOD',['Thank you'],["You can't bring your own food in here.","You can buy food outside.","Food is free here.","You must eat outside."],"outside food = đồ ăn mang từ ngoài vào."],
+ ['y','FRESH FRUIT JUICE',['Buy 2 get 1 free'],["If you buy two juices, you get another one free.","All juices are free.","You can only buy two juices.","Each juice costs 2 dong."],"Buy 2 get 1 free = mua 2 tặng 1."],
+ ['b','CANTEEN',['Open 6:30 – 13:00','Closed on Sundays'],["You can't eat at the canteen on Sunday.","The canteen opens in the evening.","The canteen is open every day.","The canteen closes at 6:30."],"Closed on Sundays = Chủ nhật nghỉ."],
+ ['r','CAUTION: HOT',['Soup bowls'],["Be careful because the soup bowls are hot.","The soup is cold.","You can't eat soup here.","The bowls are for sale."],"CAUTION: HOT = cẩn thận, nóng."],
+ ['y','SELF-SERVICE',['Please take a tray'],["You get your food yourself.","A waiter will bring your food.","Trays are for sale.","You can't take a tray."],"SELF-SERVICE = tự phục vụ."],
+ ['b','COOKING CLASS',['Learn to make spring rolls','Saturday 3 p.m.'],["You can learn to cook spring rolls on Saturday afternoon.","The class is on Saturday morning.","You can buy spring rolls at 3 p.m.","The class is about cakes."],"3 p.m. = 3 giờ chiều."],
+ ['r','PLEASE WASH YOUR HANDS',['before eating'],["You should wash your hands before you eat.","You should wash your hands after eating only.","You can't wash your hands here.","Eating is not allowed."],"before eating = trước khi ăn."],
+ ['y','SOLD OUT',['Mango smoothie'],["There is no more mango smoothie.","Mango smoothie is on sale.","Mango smoothie is free.","You can make your own smoothie."],"SOLD OUT = hết hàng."],
+ ['b','VEGETARIAN DISHES',['No meat · No fish'],["These dishes don't have meat or fish.","These dishes have only meat.","Fish is cheap here.","You can't eat vegetables here."],"vegetarian = món chay."],
+ ['r','KEEP REFRIGERATED',['Store below 5°C'],["You should keep this food in the fridge.","You should keep this food in a hot place.","You can eat it after 5 days.","It is frozen food."],"KEEP REFRIGERATED = giữ trong tủ lạnh."],
+ ['y','BEST BEFORE',['20 March 2027'],["You should eat this food before 20 March 2027.","You can only eat it after 20 March 2027.","The food was made on 20 March 2027.","The food is free until March."],"BEST BEFORE = dùng tốt nhất trước ngày."],
+ ['b','PIZZA DELIVERY',['Free delivery for orders over 200,000 đ'],["You don't pay for delivery if your order is more than 200,000 dong.","Delivery costs 200,000 dong.","Pizza is free.","Delivery is not available."],"Free delivery = giao hàng miễn phí."],
+ ['r','DO NOT FEED',['the fish in the pond'],["You mustn't give food to the fish.","You can buy fish food here.","You can catch the fish.","The fish are for sale."],"feed = cho ăn."]
+],
+phon:[
+ ['s<u>u</u>gar','b<u>u</u>tter','c<u>u</u>p','n<u>u</u>t','<b>sugar</b> đọc /ʊ/, các từ kia /ʌ/.'],
+ ['br<u>ea</u>d','m<u>ea</u>t','b<u>ea</u>n','t<u>ea</u>','<b>bread</b> đọc /e/, các từ kia /iː/.'],
+ ['p<u>o</u>rk','s<u>o</u>da','t<u>o</u>fu','r<u>o</u>ll','<b>pork</b> đọc /ɔːr/, các từ kia /oʊ/.'],
+ ['ri<u>c</u>e','<u>c</u>ake','<u>c</u>ook','<u>c</u>orn','<b>rice</b> đọc /s/, các từ kia /k/.'],
+ ['mix<u>ed</u>','fri<u>ed</u>','boil<u>ed</u>','pour<u>ed</u>','<b>mixed</b> đọc /t/, các từ kia /d/.'],
+ ['add<u>ed</u>','cook<u>ed</u>','bak<u>ed</u>','chopp<u>ed</u>','<b>added</b> đọc /ɪd/, các từ kia /t/.'],
+ ['egg<u>s</u>','cake<u>s</u>','cup<u>s</u>','snack<u>s</u>','<b>eggs</b> đọc /z/, các từ kia /s/.'],
+ ['f<u>oo</u>d','c<u>oo</u>k','b<u>oo</u>k','g<u>oo</u>d','<b>food</b> đọc /uː/, các từ kia /ʊ/.'],
+ ['<u>th</u>ey','<u>th</u>ree','<u>th</u>in','<u>th</u>ank','<b>they</b> đọc /ð/, các từ kia /θ/.'],
+ ['s<u>e</u>rve','l<u>e</u>mon','m<u>e</u>nu','<u>e</u>gg','<b>serve</b> đọc /ɜːr/, các từ kia /e/.'],
+ ['s<u>a</u>lt','p<u>a</u>n','s<u>a</u>ndwich','<u>a</u>pple','<b>salt</b> đọc /ɔː/, các từ kia /æ/.'],
+ ['b<u>ow</u>l','c<u>ow</u>','h<u>ow</u>','n<u>ow</u>','<b>bowl</b> đọc /oʊ/, các từ kia /aʊ/.'],
+ ['s<u>ou</u>p','s<u>ou</u>r','h<u>ou</u>se','m<u>ou</u>th','<b>soup</b> đọc /uː/, các từ kia /aʊ/.']
+],
+stress:[
+ ['delicious','sandwich','pancake','omelet','<b>delicious</b> nhấn âm 2, các từ kia âm 1.'],
+ ['dessert','dinner','butter','yogurt','<b>dessert</b> nhấn âm 2, các từ kia âm 1.'],
+ ['tomato','vegetable','sausage','noodle','<b>tomato</b> nhấn âm 2, các từ kia âm 1.'],
+ ['recipe','prepare','enjoy','combine','<b>recipe</b> nhấn âm 1, các từ kia âm 2.'],
+ ['banana','chocolate','hamburger','cucumber','<b>banana</b> nhấn âm 2, các từ kia âm 1.'],
+ ['ingredient','omelet','popular','sandwich','<b>ingredient</b> nhấn âm 2, các từ kia âm 1.'],
+ ['canteen','water','sugar','pepper','<b>canteen</b> nhấn âm 2, các từ kia âm 1.'],
+ ['potato','carrot','onion','garlic','<b>potato</b> nhấn âm 2, các từ kia âm 1.'],
+ ['about','salad','pizza','juicy','<b>about</b> nhấn âm 2, các từ kia âm 1.'],
+ ['restaurant','tradition','delicious','important','<b>restaurant</b> nhấn âm 1, các từ kia âm 2.'],
+ ['dinner','begin','reply','prefer','<b>dinner</b> nhấn âm 1, các từ kia âm 2.'],
+ ['menu','cartoon','dessert','canteen','<b>menu</b> nhấn âm 1, các từ kia âm 2.'],
+ ['healthy','machine','behind','between','<b>healthy</b> nhấn âm 1, các từ kia âm 2.'],
+ ['mango','papaya','banana','tomato','<b>mango</b> nhấn âm 1, các từ kia âm 2.']
+],
+vocab:[
+ ['Can I have a ___ of bread, please?',['slice','bowl','glass','bottle'],'a <b>slice</b> of bread = một lát bánh mì.'],
+ ['I\'d like a ___ of orange juice.',['glass','bowl','slice','kilo'],'a <b>glass</b> of juice = một cốc nước cam.'],
+ ['We bought a ___ of beef at the market.',['kilo','bowl','glass','slice'],'a <b>kilo</b> of beef = một cân thịt bò.'],
+ ['This lemon is very ___. I can\'t eat it.',['sour','sweet','salty','delicious'],'Chanh = <b>sour</b> (chua).'],
+ ['There is too much salt in the soup. It\'s too ___.',['salty','sweet','sour','spicy'],'Nhiều muối → <b>salty</b>.'],
+ ['___ the onion into small pieces.',['Cut','Pour','Boil','Serve'],'<b>Cut</b> = cắt.'],
+ ['___ the cake in the oven for 30 minutes.',['Bake','Boil','Pour','Mix'],'Nướng bánh trong lò: <b>bake</b>.'],
+ ['I\'m ___. Can I have something to eat?',['hungry','thirsty','full','tired'],'Muốn ăn → <b>hungry</b> (đói).'],
+ ['I\'m ___. Can I have a glass of water?',['thirsty','hungry','full','sleepy'],'Muốn uống → <b>thirsty</b> (khát).'],
+ ['Fruit and vegetables are good for your ___.',['health','healthy','healthily','healthful'],'Sở hữu your + danh từ: <b>health</b>.'],
+ ['Bánh chưng is a ___ food at Tet.',['traditional','modern','fast','foreign'],'<b>traditional</b> = truyền thống.']
+],
+gram:[
+ ['There isn\'t ___ rice left.',['any','some','many','a few'],'Câu phủ định → <b>any</b>.'],
+ ['How ___ bottles of water do we need?',['many','much','often','long'],'bottles đếm được → <b>How many</b>.'],
+ ['I need ___ salt for the soup.',['a little','a few','many','few'],'salt không đếm được → <b>a little</b>.'],
+ ['Could I have ___ water, please?',['some','any','many','a'],'Lời xin → <b>some</b>.'],
+ ['There are ___ bananas on the table.',['a few','a little','much','an'],'bananas đếm được → <b>a few</b>.'],
+ ['How much ___ the apples?',['are','is','does','do'],'apples số nhiều → <b>are</b>.'],
+ ['I eat ___ egg for breakfast every day.',['an','a','some','any'],'egg bắt đầu bằng nguyên âm → <b>an</b>.'],
+ ['There ___ some cheese in the fridge.',['is','are','be','have'],'cheese không đếm được → <b>is</b>.'],
+ ['"Would you like a cup of tea?" – "___"',['No, thanks.','No, I wouldn\'t like.','No, I don\'t.','No, it isn\'t.'],'Từ chối lịch sự: <b>No, thanks.</b>'],
+ ['"How much rice do you want?" – "___"',['Just a little, please.','Just a few, please.','Two rice, please.','Yes, please.'],'rice không đếm được → <b>a little</b>.'],
+ ['"Is there any sugar?" – "___"',['Yes, there is some.','Yes, there are some.','Yes, it is.','Yes, there are any.'],'sugar không đếm được → <b>there is some</b>.']
+],
+err:[
+ ['There [A:aren\'t] [B:some] [C:apples] in the [D:fridge].','B','Câu phủ định → <b>any</b>.'],
+ ['How [A:much] [B:eggs] [C:do] we [D:need]?','A','eggs đếm được → <b>many</b>.'],
+ ['I [A:need] [B:a few] [C:sugar] for [D:my tea].','B','sugar không đếm được → <b>a little</b>.'],
+ ['There [A:is] [B:some] [C:bananas] [D:on] the table.','A','bananas số nhiều → <b>are</b>.'],
+ ['Can I [A:have] [B:a] [C:apple], [D:please]?','B','apple bắt đầu bằng nguyên âm → <b>an</b>.'],
+ ['My sister [A:doesn\'t] [B:likes] [C:spicy] [D:food].','B','doesn\'t + V: <b>like</b>.'],
+ ['How [A:many] [B:milk] [C:does] he drink [D:every day]?','A','milk không đếm được → <b>much</b>.'],
+ ['[A:First], [B:boils] the water, [C:then] [D:add] the noodles.','B','Câu mệnh lệnh: <b>boil</b>.'],
+ ['We [A:need] two [B:kilo] of [C:pork] for the [D:party].','B','two + số nhiều: <b>kilos</b>.'],
+ ['Would you [A:like] [B:some] [C:more] [D:breads]?','D','bread không đếm được: <b>bread</b>.'],
+ ['There [A:are] [B:a little] [C:tomatoes] [D:in] the basket.','B','tomatoes đếm được → <b>a few</b>.'],
+ ['My mom [A:cook] [B:dinner] for us [C:every] [D:evening].','A','Chủ ngữ số ít → <b>cooks</b>.'],
+ ['How much [A:does] a bowl [B:of] phở [C:costs] [D:here]?','C','does + V: <b>cost</b>.'],
+ ['I [A:don\'t] [B:eat] [C:much] [D:vegetables].','C','vegetables đếm được → <b>many</b>.']
+],
+cue:[
+ ['There / not / any / milk / fridge.',["There isn't any milk in the fridge.","There aren't any milk in the fridge.","There isn't some milk in the fridge.","There not any milk in the fridge."]],
+ ['How many / eggs / you / need?',['How many eggs do you need?','How many egg do you need?','How much eggs do you need?','How many eggs you need?']],
+ ['How much / be / this cake?',['How much is this cake?','How much are this cake?','How many is this cake?','How much this cake is?']],
+ ['I / need / a little / salt / soup.',['I need a little salt for the soup.','I need a few salt for the soup.','I needs a little salt for the soup.','I need a little salts for the soup.']],
+ ['Would / you / like / glass / orange juice?',['Would you like a glass of orange juice?','Would you like glass of orange juice?','Would you like a glass orange juice?','Would you like a glasses of orange juice?']],
+ ['My mother / often / make / spring rolls / Tet.',['My mother often makes spring rolls at Tet.','My mother often make spring rolls at Tet.','My mother makes often spring rolls at Tet.','My mother often makes spring rolls on Tet.']],
+ ['First / boil / water / for / five minutes.',['First, boil the water for five minutes.','First, boils the water for five minutes.','First, boil water in five minutes.','First, boiling the water for five minutes.']],
+ ['There / be / a few / apples / basket.',['There are a few apples in the basket.','There is a few apples in the basket.','There are a little apples in the basket.','There are a few apple in the basket.']],
+ ['Can / I / have / some / bread / please?',['Can I have some bread, please?','Can I have any bread, please?','Can I has some bread, please?','Can I have some breads, please?']],
+ ['How much / sugar / she / put / in / tea?',['How much sugar does she put in her tea?','How many sugar does she put in her tea?','How much sugar she puts in her tea?','How much sugar do she put in her tea?']],
+ ['Phở / be / popular / dish / Viet Nam.',['Phở is a popular dish in Viet Nam.','Phở is popular dish in Viet Nam.','Phở are a popular dish in Viet Nam.','Phở is a dish popular in Viet Nam.']],
+ ['We / not / have / any / tomatoes / left.',["We don't have any tomatoes left.","We haven't any tomatoes left.","We don't have some tomatoes left.","We doesn't have any tomatoes left."]],
+ ['My brother / not like / spicy food.',["My brother doesn't like spicy food.","My brother don't like spicy food.","My brother not likes spicy food.","My brother doesn't likes spicy food."]],
+ ['Mix / flour / eggs / and / milk / bowl.',['Mix the flour, eggs and milk in a bowl.','Mixing the flour, eggs and milk in a bowl.','Mix the flour, eggs and milk on a bowl.','Mixes the flour, eggs and milk in a bowl.']],
+ ['What / you / usually / have / breakfast?',['What do you usually have for breakfast?','What you usually have for breakfast?','What do you usually have at breakfast for?','What are you usually have for breakfast?']]
+],
+same:[
+ ['There is no milk in the fridge.',["There isn't any milk in the fridge.","There is some milk in the fridge.","There is a lot of milk in the fridge.","The fridge is full of milk."]],
+ ['What is the price of this bowl of phở?',['How much is this bowl of phở?','How many bowls of phở are there?','Do you like phở?','Who made this phở?']],
+ ['Do you want some tea?',['Would you like some tea?','Do you like tea?','Did you have tea?','How much tea is there?']],
+ ['I have only a small amount of rice.',['I have a little rice.','I have a few rice.','I have a lot of rice.','I don\'t have rice.']],
+ ['Let\'s make spring rolls for dinner.',['Why don\'t we make spring rolls for dinner?','We made spring rolls for dinner.','Do you like spring rolls for dinner?','We never make spring rolls.']],
+ ['My mother cooks better than my father.',["My father doesn't cook as well as my mother.","My father cooks better than my mother.","My mother doesn't cook well.","My father and mother cook the same."]],
+ ['This soup has too much salt.',['This soup is too salty.','This soup is too sweet.','This soup isn\'t salty.','This soup is delicious.']],
+ ['How many apples are there? – Only two or three.',['There are a few apples.','There are a lot of apples.','There is a little apple.','There aren\'t any apples.']],
+ ['I don\'t like coffee. I like tea more.',['I prefer tea to coffee.','I prefer coffee to tea.','I like coffee and tea.','I don\'t like tea.']],
+ ['Nam is hungry.',['Nam wants something to eat.','Nam wants something to drink.','Nam is full.','Nam is tired.']],
+ ['Bún is not the same as phở.',['Bún is different from phở.','Bún is the same as phở.','Bún is phở.','Bún is better than phở.']],
+ ['The canteen opens at 6:30 and closes at 1 p.m.',['The canteen is open from 6:30 to 1 p.m.','The canteen is open all day.','The canteen opens at 1 p.m.','The canteen closes at 6:30.']],
+ ['Remember to wash your hands before eating.',["Don't forget to wash your hands before you eat.","Don't wash your hands before eating.","You washed your hands after eating.","You can eat without washing your hands."]],
+ ['My mother makes delicious cakes.',['My mother is good at making cakes.','My mother is bad at making cakes.','My mother doesn\'t make cakes.','My mother buys cakes.']],
+ ['It isn\'t good to eat a lot of fast food.',['You shouldn\'t eat a lot of fast food.','You should eat a lot of fast food.','Fast food is very healthy.','You must eat fast food every day.']]
+],
+cloze:[
+ {id:'u5c4',title:'Tet food',text:"Tet is the most important (1)___ in Viet Nam. Before Tet, many families make banh chung. To make it, you need sticky rice, green beans, (2)___ and banana leaves. People also buy (3)___ fruit, such as watermelons and oranges. On the first day of Tet, my family eats together. My grandmother always makes a big pot of meat (4)___ eggs. Everyone says her food is the most (5)___ in the world.",
+  g:[[['festival','dish','market','school'],'Tết là lễ hội: <b>festival</b>.'],[['pork','milk','butter','chocolate'],'Bánh chưng có thịt lợn: <b>pork</b>.'],[['a lot of','many of','much','a few of'],'<b>a lot of</b> + danh từ.'],[['with','of','for','by'],'thịt kho <b>with</b> eggs = kho với trứng.'],[['delicious','deliciously','delicacy','tasty more'],'the most + tính từ: <b>delicious</b>.']]},
+ {id:'u5c5',title:'A healthy breakfast',text:"Breakfast is the most important meal of the day. A healthy breakfast gives you (1)___ for the morning. You should eat some bread or rice, an egg and some fruit. You should also drink a glass of milk (2)___ juice. Don't eat (3)___ sugar, because it is bad for your teeth. Many students don't have breakfast because they (4)___ up late. Try to get up ten minutes earlier and eat (5)___ good breakfast every day.",
+  g:[[['energy','energetic','energize','energies'],'Danh từ: <b>energy</b>.'],[['or','but','so','because'],'milk <b>or</b> juice = sữa hoặc nước ép.'],[['too much','too many','a few','many'],'sugar không đếm được → <b>too much</b>.'],[['get','gets','got','getting'],'they + V hiện tại đơn: <b>get</b>.'],[['a','an','some','any'],'<b>a</b> good breakfast.']]},
+ {id:'u5c6',title:'At the market',text:"Every Sunday, I go to the market with my mother. She buys (1)___ vegetables, like cabbage, carrots and tomatoes. She also buys a (2)___ of pork and some fish. The market is always busy and noisy. Many sellers call out to us. My mother always asks, \"How (3)___ is this?\" before she buys anything. After shopping, we usually (4)___ a bowl of phở at a small stall near the market. I really (5)___ going to the market with her.",
+  g:[[['some','any','an','much'],'Câu khẳng định → <b>some</b>.'],[['kilo','bowl','glass','bottle'],'a <b>kilo</b> of pork.'],[['much','many','often','long'],'Hỏi giá: How <b>much</b> is this?'],[['have','has','having','had'],'we + V: <b>have</b>.'],[['enjoy','enjoys','enjoying','enjoyed'],'I + V hiện tại đơn: <b>enjoy</b>.']]}
+],
+read:[
+ {id:'u5r4',title:'Bánh mì',text:"Bánh mì is one of the most famous foods of Viet Nam. It is a kind of sandwich made with a French baguette. The French brought bread to Viet Nam in the 19th century, but Vietnamese people changed it. They made the bread lighter and filled it with pork, pâté, fresh vegetables, chili and a little soy sauce. Today, you can buy bánh mì on almost every street. It is cheap, usually from 15,000 to 30,000 dong. In 2011, the word \"banh mi\" was added to the Oxford English Dictionary.",
+  q:[['What is bánh mì?',['a kind of sandwich','a kind of soup','a kind of cake','a kind of noodle'],'"It is a kind of sandwich ..."'],['Who brought bread to Viet Nam?',['the French','the Chinese','the Americans','the Japanese'],'"The French brought bread to Viet Nam ..."'],['Which is NOT in a bánh mì?',['cheese','pork','fresh vegetables','chili'],'Bài không nhắc phô mai.'],['How much is a bánh mì usually?',['15,000 to 30,000 dong','5,000 dong','50,000 dong','100,000 dong'],'"... from 15,000 to 30,000 dong."'],['What happened in 2011?',['"banh mi" was added to an English dictionary','bánh mì was first made','the French came to Viet Nam','bánh mì became expensive'],'"... was added to the Oxford English Dictionary."']]},
+ {id:'u5r5',title:'Lunch at school in Japan',text:"In Japan, most students eat lunch in their classroom, not in a canteen. The food comes from a school kitchen. Every day, some students wear white coats and hats and serve the food to their classmates. A typical lunch has rice, soup, fish or meat, vegetables and a small bottle of milk. Students eat together with their teacher. After lunch, they clean the classroom. Japanese people believe that school lunch teaches children good manners and healthy eating habits.",
+  q:[['Where do most Japanese students eat lunch?',['in their classroom','in a canteen','at home','in a restaurant'],'"... eat lunch in their classroom ..."'],['Who serves the food?',['some students','the teacher','the cooks','the parents'],'"... some students ... serve the food to their classmates."'],['What drink comes with lunch?',['milk','juice','tea','water'],'"... a small bottle of milk."'],['What do students do after lunch?',['clean the classroom','go home','play football','sleep'],'"After lunch, they clean the classroom."'],['What does school lunch teach children?',['good manners and healthy eating','cooking skills','how to buy food','foreign languages'],'"... good manners and healthy eating habits."']]},
+ {id:'u5r6',title:'How to make lemonade',text:"Lemonade is a cool drink for hot summer days, and it is very easy to make. You need three lemons, four tablespoons of sugar, a liter of cold water and some ice. First, cut the lemons in half and squeeze the juice into a big jug. Next, add the sugar and stir until it melts. Then pour in the water and mix well. Taste it. If it is too sour, add a little more sugar. Finally, put some ice in the glasses and pour the lemonade over it. Your lemonade is ready!",
+  q:[['How many lemons do you need?',['three','four','one','two'],'"You need three lemons ..."'],['What do you do first?',['cut the lemons in half','add the sugar','pour in the water','put ice in the glasses'],'"First, cut the lemons in half ..."'],['When do you stir?',['after adding the sugar','before cutting the lemons','after adding ice','at the end'],'"Next, add the sugar and stir ..."'],['What should you do if it is too sour?',['add a little more sugar','add more lemons','add salt','throw it away'],'"If it is too sour, add a little more sugar."'],['When is lemonade a good drink, according to the text?',['on hot summer days','in winter','before bed','at breakfast only'],'"... a cool drink for hot summer days ..."']]}
+],
+ordw:[
+ 'There are a few eggs in the fridge.',
+ 'How much is a glass of lemonade?',
+ 'My father often cooks dinner at the weekend.',
+ 'We need a little sugar for the cake.',
+ 'Would you like some more rice?',
+ 'Pour the milk into a big bowl.',
+ 'Vietnamese people often eat rice with fish sauce.'
+],
+ordp:[
+ [['My favorite food is bun cha.','It is a famous dish from Hanoi.','It has grilled pork, rice noodles and fresh herbs.','You eat it with a special sauce.','I always order it when I visit Hanoi.'],['02134','01324','10234'],'Món yêu thích → của Hà Nội → gồm gì → ăn kèm nước chấm → mỗi lần đến Hà Nội.'],
+ [['Last Sunday, my family had a picnic in the park.','My mother made sandwiches and spring rolls.','My father brought some fruit and drinks.','We ate together under a big tree.','It was a wonderful day.'],['01324','02134','10234'],'Sự kiện → mẹ làm gì → bố mang gì → ăn cùng nhau → cảm nhận.'],
+ [['Tom is from England.','He came to Viet Nam last month.','At first, he didn\'t like fish sauce.','He thought it smelled terrible.','Now he puts it on everything he eats.'],['02134','01324','10234'],'"At first, he didn\'t like" → "He thought it smelled terrible" → "Now ...".'],
+ [['My sister wanted to make a cake for Mom\'s birthday.','However, she had never baked before.','So she watched a video on the Internet.','She followed every step carefully.','In the end, the cake looked and tasted great.'],['01324','02134','10234'],'"wanted" → "However, never baked" → "So watched a video" → "followed every step" → "In the end".'],
+ [['There is a small food stall near my school.','An old woman sells sticky rice there every morning.','Her sticky rice is cheap and delicious.','Many students buy it before class.','I usually buy one with a boiled egg.'],['02134','01324','10234'],'Quầy hàng → bà cụ bán xôi → xôi ngon rẻ → nhiều học sinh mua → mình hay mua.'],
+ [['Eating too much fast food is not healthy.','It often has a lot of fat, salt and sugar.','People who eat it every day can become fat.','They may also have heart problems later.','So we should eat it only sometimes.'],['01324','02134','10234'],'Ý chính → lý do → hậu quả 1 → hậu quả 2 (also) → lời khuyên (So).'],
+ [['Yesterday, I tried to make an omelet.','I broke three eggs into a bowl and mixed them.','Then I heated some oil in a pan.','Unfortunately, I forgot to add salt.','My omelet looked nice, but it tasted very plain.'],['02134','01324','10234'],'Trình tự: đập trứng → đun dầu → quên muối → kết quả.']
+]
+});
+
 /* ===== UNIT 6: A VISIT TO A SCHOOL ===== */
 EXU[6]=mkEX({
 listen:[
@@ -1798,6 +1973,179 @@ ordp:[
  [['Our school has a small garden behind the gym.','Every class takes care of one part of it.','My class grows tomatoes and green beans there.','We water the plants every morning before class.','Last month, we picked our first tomatoes and shared them with our teachers.'],['02134','01324','10234'],'"a small garden" → "Every class ... one part of it" → "My class grows ... there" → tưới cây → thu hoạch.'],
  [['Excuse me, where is the science lab?','Go along this corridor and turn left.','You will see the computer room on your right.','The science lab is next to it.','You can\'t miss it.'],['02134','01324','10234'],'Hỏi đường → đi thẳng rẽ trái → thấy phòng máy → "next to it" = cạnh phòng máy → câu kết.'],
  [['The school year in Viet Nam starts in September.','On the first day, there is a big opening ceremony.','Students wear their uniforms and sing the national anthem.','After that, the principal gives a speech.','Then students go to their new classrooms to meet their teachers.'],['02134','01324','10234'],'Năm học bắt đầu → "On the first day" lễ khai giảng → hát quốc ca → "After that" → "Then".']
+]
+});
+
+addEX(6,{
+listen:[
+ {id:'u6s13',l:[["M","Excuse me. Where is the science lab?"],["F","It's on the third floor, next to the computer room."]],q:"Which floor is the science lab on?",o:["the third floor","the first floor","the second floor","the ground floor"],why:"\"It's on the <b>third floor</b> ...\""},
+ {id:'u6s14',l:[["F","When was your school founded, Nam?"],["M","In 1998. It's more than twenty-five years old."]],q:"When was Nam's school founded?",o:["in 1998","in 1989","in 2008","in 1898"],why:"\"<b>In 1998</b>.\""},
+ {id:'u6s15',l:[["A","Attention, students. The library will close early today, at three thirty."]],q:"What time will the library close today?",o:["at 3:30","at 3:00","at 4:30","at 13:30"],why:"\"... at <b>three thirty</b>.\""},
+ {id:'u6s16',l:[["M","What do you like most about your school, Lan?"],["F","The garden. We grow vegetables and flowers there."]],q:"What does Lan like most about her school?",o:["the garden","the library","the gym","the canteen"],why:"\"<b>The garden</b>.\""},
+ {id:'u6s17',l:[["F","How many students are there in your class?"],["M","Thirty-eight. Twenty boys and eighteen girls."]],q:"How many girls are there in the boy's class?",o:["eighteen","twenty","thirty-eight","eight"],why:"\"... and <b>eighteen girls</b>.\""},
+ {id:'u6s18',l:[["M","Where did your class go on the field trip?"],["F","We went to the Ethnology Museum. We learned a lot about different groups of people."]],q:"Where did the class go?",o:["to a museum","to a farm","to the zoo","to a park"],why:"\"We went to the Ethnology <b>Museum</b>.\""},
+ {id:'u6s19',l:[["F","What subject do you have on Friday morning?"],["M","Math and English. And we have P.E. in the afternoon."]],q:"When does the boy have P.E.?",o:["on Friday afternoon","on Friday morning","on Monday","on Thursday afternoon"],why:"\"... we have P.E. <b>in the afternoon</b>.\""},
+ {id:'u6s20',l:[["M","Do you wear a uniform at your school?"],["F","Yes, but only on Mondays and Thursdays."]],q:"When does the girl wear a uniform?",o:["on Mondays and Thursdays","every day","on Mondays only","at weekends"],why:"\"... only on <b>Mondays and Thursdays</b>.\""},
+ {id:'u6s21',l:[["A","Welcome to Green Hill School. The school has a big gym, a swimming pool and two computer rooms."]],q:"How many computer rooms does the school have?",o:["two","one","three","four"],why:"\"... and <b>two</b> computer rooms.\""},
+ {id:'u6s22',l:[["F","How do you go to school, Minh?"],["M","I usually walk. My school is only five hundred meters from my house."]],q:"How far is Minh's school from his house?",o:["500 meters","50 meters","5 kilometers","15 kilometers"],why:"\"... only <b>five hundred meters</b> ...\""},
+ {id:'u6s23',l:[["M","Is the canteen next to the gym?"],["F","No, it's opposite the gym, across the schoolyard."]],q:"Where is the canteen?",o:["opposite the gym","next to the gym","behind the gym","in the gym"],why:"\"... it's <b>opposite the gym</b> ...\""},
+ {id:'u6s24',l:[["F","What time does your school start?"],["M","At seven fifteen. I have to leave home at a quarter to seven."]],q:"What time does the boy leave home?",o:["6:45","7:15","7:45","6:15"],why:"\"... at <b>a quarter to seven</b>.\" = 6:45."},
+ {id:'u6s25',l:[["M","Which club do you want to join, Hoa?"],["F","The English club. It meets every Wednesday after school."]],q:"When does the English club meet?",o:["every Wednesday after school","every Monday morning","on Saturdays","every day"],why:"\"It meets <b>every Wednesday after school</b>.\""}
+],
+sign:[
+ ['b','SCHOOL LIBRARY',['Open: Mon – Fri','7:30 a.m. – 4:30 p.m.'],["The library is closed at the weekend.","The library is open on Saturday.","The library opens at 4:30.","The library is open every day."],"Mon – Fri = thứ Hai đến thứ Sáu."],
+ ['r','NO RUNNING',['in the corridors'],["You mustn't run in the corridors.","You can run in the corridors.","Running shoes are sold here.","There is a running race today."],"NO RUNNING = không được chạy."],
+ ['y','SCIENCE LAB',['Wear safety glasses'],["You must wear glasses for protection in the lab.","You can buy glasses in the lab.","Glasses are not allowed in the lab.","You must take off your glasses."],"safety glasses = kính bảo hộ."],
+ ['b','LOST AND FOUND',['Room 105, ground floor'],["If you lose something, go to Room 105.","Room 105 is on the first floor of a shop.","You can buy things in Room 105.","Room 105 is closed."],"LOST AND FOUND = nơi giữ đồ thất lạc."],
+ ['r','QUIET PLEASE',['Exam in progress'],["Students are taking an exam, so be quiet.","The exam has finished.","You can talk loudly.","There is no exam today."],"Exam in progress = đang thi."],
+ ['b','ENGLISH CLUB',['Every Wednesday, 4 p.m.','Room 203 · All welcome'],["Anyone can join the English club.","Only teachers can join.","The club meets on Thursday.","The club meets in the morning."],"All welcome = mọi người đều được chào đón."],
+ ['y','WET FLOOR',['Please walk carefully'],["The floor is wet, so walk carefully.","You can swim here.","The floor is dry.","Please run on the floor."],"WET FLOOR = sàn ướt."],
+ ['r','STUDENTS MUST WEAR',['uniforms on Mondays'],["On Mondays, students have to wear uniforms.","Students don't wear uniforms on Mondays.","Uniforms are sold on Mondays.","Teachers wear uniforms."],"must wear = phải mặc."],
+ ['b','SCHOOL TRIP',['Bat Trang Pottery Village','Bring 50,000 đ and a hat'],["Students should bring money and a hat.","The trip is free.","Students should bring pottery.","Hats are not allowed."],"Bring = mang theo."],
+ ['y','KEEP YOUR SCHOOL CLEAN',['Put rubbish in the bin'],["You should put rubbish in the bin.","You can leave rubbish anywhere.","Bins are for sale.","The school is closed for cleaning."],"rubbish = rác."],
+ ['r','NO MOBILE PHONES',['during lessons'],["You can't use your phone in class.","You can use your phone in class.","Phones are for sale.","You must bring a phone."],"during lessons = trong giờ học."],
+ ['b','GYM',['Closed for repairs until 15 May'],["You can't use the gym until 15 May.","The gym is open on 14 May.","The gym was closed in April only.","The gym is new."],"Closed for repairs = đóng cửa để sửa chữa."],
+ ['y','COMPUTER ROOM',['No food or drink near the computers'],["You can't eat or drink near the computers.","You can eat in the computer room.","Computers are for sale.","Drinks are free here."],"No food or drink = cấm ăn uống."],
+ ['b','PARENTS\' MEETING',['Saturday, 8 a.m. · School hall'],["Parents should come to the school hall on Saturday morning.","Students have a test on Saturday.","The meeting is in the evening.","The meeting is in the gym."],"8 a.m. = 8 giờ sáng."]
+],
+phon:[
+ ['sch<u>oo</u>l','b<u>oo</u>k','l<u>oo</u>k','f<u>oo</u>t','<b>school</b> đọc /uː/, các từ kia /ʊ/.'],
+ ['<u>ch</u>emistry','<u>ch</u>ess','<u>ch</u>air','tea<u>ch</u>er','<b>chemistry</b> đọc /k/, các từ kia /tʃ/.'],
+ ['l<u>i</u>brary','g<u>i</u>fted','h<u>i</u>storic','f<u>i</u>nish','<b>library</b> đọc /aɪ/, các từ kia /ɪ/.'],
+ ['learn<u>ed</u>','found<u>ed</u>','visit<u>ed</u>','start<u>ed</u>','<b>learned</b> đọc /d/, các từ kia /ɪd/.'],
+ ['play<u>ed</u>','walk<u>ed</u>','watch<u>ed</u>','finish<u>ed</u>','<b>played</b> đọc /d/, các từ kia /t/.'],
+ ['lab<u>s</u>','class<u>es</u>','bus<u>es</u>','box<u>es</u>','<b>labs</b> đọc /z/, các từ kia /ɪz/.'],
+ ['l<u>a</u>b','l<u>a</u>te','pl<u>a</u>ce','sp<u>a</u>ce','<b>lab</b> đọc /æ/, các từ kia /eɪ/.'],
+ ['<u>u</u>niform','b<u>u</u>s','l<u>u</u>nch','st<u>u</u>dy','<b>uniform</b> đọc /juː/, các từ kia /ʌ/.'],
+ ['br<u>ea</u>k','r<u>ea</u>d','t<u>ea</u>ch','m<u>ea</u>t','<b>break</b> đọc /eɪ/, các từ kia /iː/.'],
+ ['fl<u>oo</u>r','r<u>oo</u>m','f<u>oo</u>d','sch<u>oo</u>l','<b>floor</b> đọc /ɔːr/, các từ kia /uː/.'],
+ ['<u>g</u>ym','<u>g</u>ifted','<u>g</u>arden','<u>g</u>ood','<b>gym</b> đọc /dʒ/, các từ kia /ɡ/.'],
+ ['h<u>o</u>me','s<u>o</u>ck','cl<u>o</u>ck','j<u>o</u>b','<b>home</b> đọc /oʊ/, các từ kia /ɑː/.'],
+ ['<u>h</u>our','<u>h</u>istory','<u>h</u>all','<u>h</u>ome','<b>hour</b> có h câm, các từ kia đọc /h/.']
+],
+stress:[
+ ['facility','library','uniform','history','<b>facility</b> nhấn âm 2, các từ kia âm 1.'],
+ ['computer','classroom','garden','subject','<b>computer</b> nhấn âm 2, các từ kia âm 1.'],
+ ['historic','modern','gifted','famous','<b>historic</b> nhấn âm 2, các từ kia âm 1.'],
+ ['entrance','between','behind','below','<b>entrance</b> nhấn âm 1, các từ kia âm 2.'],
+ ['project','event','begin','prefer','<b>project</b> (danh từ) nhấn âm 1, các từ kia âm 2.'],
+ ['outdoor','because','about','away','<b>outdoor</b> nhấn âm 1, các từ kia âm 2.'],
+ ['chemistry','biology','geography','photography','<b>chemistry</b> nhấn âm 1, các từ kia âm 2.'],
+ ['principal','experiment','important','department','<b>principal</b> nhấn âm 1, các từ kia âm 2.'],
+ ['canteen','schoolyard','teacher','student','<b>canteen</b> nhấn âm 2, các từ kia âm 1.'],
+ ['activity','literature','dictionary','vegetable','<b>activity</b> nhấn âm 2, các từ kia âm 1.'],
+ ['founded','before','repeat','explain','<b>founded</b> nhấn âm 1, các từ kia âm 2.'],
+ ['exam','English','music','science','<b>exam</b> nhấn âm 2, các từ kia âm 1.'],
+ ['opposite','tomorrow','November','September','<b>opposite</b> nhấn âm 1, các từ kia âm 2.'],
+ ['laboratory','computer','important','attention','<b>laboratory</b> nhấn âm 1, các từ kia âm 2.']
+],
+vocab:[
+ ['The ___ is the head of a school.',['principal','student','classmate','guest'],'<b>principal</b> = hiệu trưởng.'],
+ ['We have a 15-minute ___ between the second and third lessons.',['break','lesson','test','project'],'<b>break</b> = giờ ra chơi.'],
+ ['Our class is working on a ___ about plastic waste.',['project','uniform','facility','floor'],'<b>project</b> = dự án.'],
+ ['The ___ of the school is on Tran Phu Street. You go in there.',['entrance','library','canteen','floor'],'<b>entrance</b> = cổng/lối vào.'],
+ ['Chu Van An is a ___ school. It is more than 100 years old.',['historic','modern','new','gifted'],'Trường lâu đời = <b>historic</b>.'],
+ ['We play football in the ___ during the break.',['schoolyard','library','lab','computer room'],'<b>schoolyard</b> = sân trường.'],
+ ['My favorite ___ is history.',['subject','object','project','lesson plan'],'<b>subject</b> = môn học.'],
+ ['There are many ___ activities like camping and hiking.',['outdoor','indoor','gifted','historic'],'Cắm trại, leo núi = hoạt động <b>outdoor</b> (ngoài trời).'],
+ ['Students take an ___ exam to go to a gifted school.',['entrance','English','end','outdoor'],'<b>entrance exam</b> = kỳ thi tuyển sinh.'],
+ ['Our school has a ___ with a lot of plants and flowers.',['garden','gym','lab','library'],'<b>garden</b> = vườn.'],
+ ['The visitors ___ around the school with the principal.',['walked','founded','borrowed','wore'],'walk around = đi dạo quanh.']
+],
+gram:[
+ ['The art room is ___ the third floor.',['on','in','at','to'],'<b>on</b> the third floor.'],
+ ['My classroom is ___ the library. It\'s right behind it.',['behind','in front','next','between'],'right behind it → <b>behind</b>.'],
+ ['We have Music ___ Tuesday afternoon.',['on','in','at','during'],'<b>on</b> + thứ + buổi.'],
+ ['The school year ends ___ May.',['in','on','at','for'],'<b>in</b> + tháng.'],
+ ['Our school ___ in 2005.',['was founded','founded','is founded','was found'],'Bị động quá khứ: <b>was founded</b>.'],
+ ['The bookshop is ___ the school gate. Just cross the road.',['opposite','next','between','under'],'cross the road → <b>opposite</b>.'],
+ ['Students can\'t use phones ___ lessons.',['during','between','at','on'],'<b>during</b> lessons = trong giờ học.'],
+ ['Last year, we ___ a field trip to Bat Trang.',['went on','go on','goes on','going on'],'Last year → quá khứ: <b>went on</b>.'],
+ ['"Excuse me, how can I get to the canteen?" – "___"',['Go straight and turn left.','It\'s delicious.','At 11 o\'clock.','By bike.'],'Hỏi đường → chỉ đường.'],
+ ['"What do you think of your new school?" – "___"',['It\'s great. The teachers are kind.','I go by bus.','It\'s at 7 a.m.','Yes, I do.'],'Hỏi ý kiến → nêu nhận xét.'],
+ ['"Thank you for showing me around." – "___"',["You're welcome.",'Yes, please.','Thank you.','Good idea.'],'Đáp lại lời cảm ơn: <b>You\'re welcome.</b>']
+],
+err:[
+ ['The computer room [A:is] [B:at] the [C:third] [D:floor].','B','<b>on</b> the third floor.'],
+ ['We [A:have] English [B:in] [C:Monday] [D:morning].','B','<b>on</b> Monday morning.'],
+ ['Our school [A:founded] [B:in] 1995 [C:by] a [D:famous] teacher.','A','Bị động: <b>was founded</b>.'],
+ ['The gym [A:is] [B:between] the library [C:or] the [D:canteen].','C','between A <b>and</b> B.'],
+ ['The [A:canteen] is [B:next] [C:by] the [D:gym].','C','next <b>to</b>.'],
+ ['Last week, we [A:visit] a gifted school [B:in] Ha Noi [C:with] [D:our teacher].','A','Last week → <b>visited</b>.'],
+ ['There [A:is] a big tree [B:in] front [C:to] my [D:classroom].','C','in front <b>of</b>.'],
+ ['Students [A:must] [B:wearing] uniforms [C:on] [D:Mondays].','B','must + V: <b>wear</b>.'],
+ ['The school year [A:starts] [B:on] [C:September] [D:every year].','B','<b>in</b> + tháng.'],
+ ['[A:How] many [B:student] [C:are] there [D:in] your class?','B','How many + số nhiều: <b>students</b>.'],
+ ['We [A:didn\'t] [B:went] to school [C:yesterday] [D:because] it rained.','B','didn\'t + V: <b>go</b>.'],
+ ['My school [A:has] [B:many] [C:modern] [D:facility].','D','many + danh từ số nhiều: <b>facilities</b>.'],
+ ['The library [A:open] [B:at] 7:30 [C:in] the [D:morning].','A','Chủ ngữ số ít → <b>opens</b>.'],
+ ['We [A:often] [B:play] games [C:during] the [D:breaks time].','D','<b>break time</b> (không thêm s).']
+],
+cue:[
+ ['The library / be / second floor.',['The library is on the second floor.','The library is in the second floor.','The library are on the second floor.','The library is on second floor.']],
+ ['My school / found / 1990.',['My school was founded in 1990.','My school founded in 1990.','My school was found in 1990.','My school is founded on 1990.']],
+ ['The gym / between / library / canteen.',['The gym is between the library and the canteen.','The gym is between the library or the canteen.','The gym between the library and the canteen.','The gym is among the library and the canteen.']],
+ ['We / have / P.E. / Thursday afternoon.',['We have P.E. on Thursday afternoon.','We have P.E. in Thursday afternoon.','We has P.E. on Thursday afternoon.','We have P.E. at Thursday afternoon.']],
+ ['Last month / our class / go / field trip.',['Last month our class went on a field trip.','Last month our class goes on a field trip.','Last month our class go on a field trip.','Last month our class went to field trip.']],
+ ['Students / must / wear / uniforms / Mondays.',['Students must wear uniforms on Mondays.','Students must to wear uniforms on Mondays.','Students must wearing uniforms on Mondays.','Students must wear uniforms in Mondays.']],
+ ['There / be / big garden / behind / school.',['There is a big garden behind the school.','There are a big garden behind the school.','There is big garden behind the school.','There is a big garden behind of the school.']],
+ ['How many / classrooms / your school / have?',['How many classrooms does your school have?','How many classroom does your school have?','How many classrooms do your school have?','How much classrooms does your school have?']],
+ ['The canteen / opposite / gym.',['The canteen is opposite the gym.','The canteen opposite the gym.','The canteen is opposite to of the gym.','The canteen are opposite the gym.']],
+ ['School / start / 7 a.m. / every day.',['School starts at 7 a.m. every day.','School start at 7 a.m. every day.','School starts on 7 a.m. every day.','School starts in 7 a.m. every day.']],
+ ['We / not / use / phones / during / lessons.',["We don't use phones during lessons.","We doesn't use phones during lessons.","We not use phones during lessons.","We don't use phones while lessons."]],
+ ['When / your school / found?',['When was your school founded?','When did your school found?','When your school was founded?','When is your school found?']],
+ ['My friends / and / I / visit / museum / last Sunday.',['My friends and I visited a museum last Sunday.','My friends and I visit a museum last Sunday.','My friends and me visited a museum last Sunday.','My friends and I visited museum last Sunday.']],
+ ['The computer room / next / art room.',['The computer room is next to the art room.','The computer room is next the art room.','The computer room next to the art room.','The computer room is near to the art room.']],
+ ['What / subject / you / like / best?',['What subject do you like best?','What subject you like best?','What subject do you like the better?','What subjects does you like best?']]
+],
+same:[
+ ['The canteen is next to the gym.',['The gym is next to the canteen.','The gym is opposite the canteen.','The canteen is behind the gym.','The canteen is far from the gym.']],
+ ['They built our school in 1995.',['Our school was built in 1995.','Our school built in 1995.','Our school is built in 1995.','They will build our school in 1995.']],
+ ['The library is in front of the lab.',['The lab is behind the library.','The lab is in front of the library.','The library is behind the lab.','The lab is next to the library.']],
+ ['School starts at 7 a.m. and finishes at 11:30 a.m.',['Morning lessons last four and a half hours.','School starts at 11:30.','Lessons last two hours.','School finishes at 7 p.m.']],
+ ['Students mustn\'t use their phones in class.',['Students are not allowed to use their phones in class.','Students can use their phones in class.','Students must use their phones in class.','Students don\'t have phones.']],
+ ['My school has thirty classrooms.',['There are thirty classrooms in my school.','There is thirty classrooms in my school.','My school is thirty years old.','My school has three classrooms.']],
+ ['Lan is the best student in my class.',['No one in my class studies better than Lan.','Lan is a bad student.','Everyone studies better than Lan.','Lan isn\'t in my class.']],
+ ['Let\'s visit the school museum.',['Why don\'t we visit the school museum?','We visited the school museum.','Do you like the school museum?','We never visit the school museum.']],
+ ['The gym is between the library and the canteen.',['The library and the canteen are on each side of the gym.','The gym is behind the library.','The library is between the gym and the canteen.','The canteen is in the gym.']],
+ ['Our school is more than 100 years old.',['Our school was founded over 100 years ago.','Our school was founded last year.','Our school is very new.','Our school will be 100 next year.']],
+ ['I like English more than math.',['I prefer English to math.','I prefer math to English.','I don\'t like English.','I like math as much as English.']],
+ ['The science lab is on the ground floor.',['The science lab is on the first floor of the building, at street level.','The science lab is on the top floor.','The science lab is under the ground.','There is no science lab.']],
+ ['Remember to bring your uniform tomorrow.',["Don't forget to bring your uniform tomorrow.","Don't bring your uniform tomorrow.","You brought your uniform yesterday.","You never wear a uniform."]],
+ ['My school is far from my house.',["My school isn't near my house.","My school is next to my house.","My school is in my house.","My house is near my school."]],
+ ['Our school has a big gym.',['There is a big gym in our school.','There are a big gym in our school.','Our school is a big gym.','Our gym is small.']]
+],
+cloze:[
+ {id:'u6c3',title:'My new school',text:"This year, I moved to a new school in the city center. It is much bigger (1)___ my old school. There are three buildings, a big gym and a swimming (2)___. My classroom is on the fourth floor, so I can see the whole city from the window. The teachers are very (3)___ and helpful. I have already made (4)___ new friends. We often play badminton in the schoolyard (5)___ the break.",
+  g:[[['than','as','from','to'],'So sánh hơn: bigger <b>than</b>.'],[['pool','room','field','lab'],'<b>swimming pool</b> = bể bơi.'],[['friendly','friend','friendship','friends'],'Tính từ: <b>friendly</b>.'],[['some','any','much','a little'],'Câu khẳng định + danh từ đếm được: <b>some</b>.'],[['during','between','on','at'],'<b>during</b> the break.']]},
+ {id:'u6c4',title:'A school trip',text:"Last Friday, my class went (1)___ a school trip to Bat Trang pottery village. We left school (2)___ 7 a.m. by bus. When we arrived, an old man showed us (3)___ to make a pot. Then we tried to make our own pots. It was difficult, (4)___ it was a lot of fun. In the afternoon, we bought some small cups as presents for our parents. It was a (5)___ day.",
+  g:[[['on','in','at','for'],'go <b>on</b> a trip.'],[['at','on','in','by'],'<b>at</b> + giờ.'],[['how','what','where','when'],'show sb <b>how</b> to + V.'],[['but','so','because','or'],'Hai ý trái ngược: <b>but</b>.'],[['wonderful','wonderfully','wonder','wonders'],'a + tính từ + danh từ: <b>wonderful</b>.']]},
+ {id:'u6c5',title:'Our school library',text:"Our school library is on the second floor, (1)___ to the computer room. It is open from Monday (2)___ Friday. There are more than five thousand books, and students can (3)___ two books at a time. You must return them after two weeks. In the library, students must be (4)___. They mustn't eat or drink there. I often go to the library (5)___ lunchtime to read comics.",
+  g:[[['next','near','opposite','between'],'<b>next</b> to = bên cạnh.'],[['to','and','from','till of'],'from Monday <b>to</b> Friday.'],[['borrow','lend','buy','sell'],'Học sinh <b>borrow</b> (mượn) sách.'],[['quiet','quietly','quietness','quieter'],'be + tính từ: <b>quiet</b>.'],[['at','in','on','for'],'<b>at</b> lunchtime.']]}
+],
+read:[
+ {id:'u6r5',title:'A school on the water',text:"In some parts of Bangladesh, there are floods every year, and children cannot go to school. To solve this problem, a man named Mohammed Rezwan started floating schools in 2002. The schools are on boats. Each boat picks up children from their villages and takes them to class. Every boat has a classroom with desks, books and a computer. The computers use energy from solar panels on the roof. Today, thousands of children study on these boats, and the idea has been copied in other countries.",
+  q:[['Why can\'t some children in Bangladesh go to school?',['because of floods','because schools are expensive','because they work on farms','because there are no teachers'],'"... there are floods every year ..."'],['When did the floating schools start?',['in 2002','in 2020','in 1992','in 2012'],'"... started floating schools in 2002."'],['Where are the schools?',['on boats','on mountains','in big cities','under the ground'],'"The schools are on boats."'],['Where does the energy for the computers come from?',['solar panels','batteries from the city','wind','the river'],'"... energy from solar panels on the roof."'],['Which is TRUE?',['Other countries have copied the idea.','Only ten children study there.','The boats have no books.','The idea failed.'],'"... the idea has been copied in other countries."']]},
+ {id:'u6r6',title:'My school day',text:"My name is Mai, and I am in grade 7 at Nguyen Du Lower Secondary School. My school day starts at 7 a.m. Before the first lesson, we have fifteen minutes to read books or review our lessons. We have five lessons every morning. Each lesson lasts forty-five minutes. My favorite subject is biology, because I love learning about plants and animals. At 11:30, I go home for lunch. In the afternoon, I go back to school for club activities. I am in the drawing club and the basketball club.",
+  q:[['What grade is Mai in?',['grade 7','grade 6','grade 8','grade 9'],'"I am in grade 7 ..."'],['What do students do before the first lesson?',['read books or review lessons','play football','eat breakfast','clean the classroom'],'"... read books or review our lessons."'],['How long does each lesson last?',['45 minutes','15 minutes','30 minutes','60 minutes'],'"Each lesson lasts forty-five minutes."'],['Why does Mai like biology?',['She loves learning about plants and animals.','It is easy.','Her teacher is funny.','She wants to be a doctor.'],'"... because I love learning about plants and animals."'],['Which club is Mai NOT in?',['the music club','the drawing club','the basketball club'],'Mai ở CLB vẽ và bóng rổ, không ở CLB âm nhạc.']]}
+],
+ordw:[
+ 'The art room is opposite the music room.',
+ 'Our school was founded in 2001.',
+ 'We have a fifteen-minute break after the second lesson.',
+ 'Students are not allowed to use phones in class.',
+ 'There is a big garden in front of my school.',
+ 'What time does your school start?',
+ 'Last week we visited a gifted school in Hanoi.'
+],
+ordp:[
+ [['Last month, a group of American students visited our school.','We showed them around the classrooms and the library.','They were very interested in our school garden.','After that, we played some traditional games together.','Before they left, they gave us some small presents.'],['02134','01324','10234'],'Sự kiện → dẫn đi tham quan → họ thích vườn → After that chơi trò → Before they left tặng quà.'],
+ [['Our school has a new computer room.','It is on the third floor, next to the library.','There are forty new computers in it.','Students can use them to study and do projects.','Everyone is very happy with the new room.'],['01324','02134','10234'],'Giới thiệu → vị trí → có gì → dùng làm gì → cảm nhận.'],
+ [['Nam is a new student in my class.','He moved here from Da Nang last week.','On his first day, he didn\'t know anyone.','So I showed him around the school.','Now we are good friends.'],['02134','01324','10234'],'"new student" → "moved last week" → "first day, didn\'t know anyone" → "So I showed him" → "Now".'],
+ [['My school is very old.','It was founded in 1908.','Many famous people studied here.','Today, it still has some old buildings.','However, it also has modern facilities like a gym and a pool.'],['01324','02134','10234'],'Trường cũ → thành lập 1908 → người nổi tiếng → vẫn còn nhà cũ → However hiện đại.'],
+ [['Every Monday morning, our school has a flag ceremony.','All the students stand in lines in the schoolyard.','We sing the national anthem together.','Then the principal gives a short talk.','After the ceremony, we go back to our classrooms.'],['02134','01324','10234'],'Chào cờ → xếp hàng → hát quốc ca → Then thầy hiệu trưởng nói → After the ceremony.'],
+ [['Mai wanted to study at a gifted school.','To get in, she had to pass a difficult entrance exam.','She studied very hard for six months.','Her teachers and parents helped her a lot.','In the end, she passed the exam with high marks.'],['01324','02134','10234'],'Mong muốn → phải thi → ôn chăm → được giúp → In the end đỗ.'],
+ [['Our class wanted to make the schoolyard greener.','First, we asked the principal for permission.','She agreed and gave us some money for plants.','Then we planted twenty small trees.','Now the schoolyard looks much more beautiful.'],['02134','01324','10234'],'Mong muốn → First xin phép → cô đồng ý → Then trồng cây → Now.']
 ]
 });
 
