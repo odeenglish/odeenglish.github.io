@@ -88,6 +88,7 @@ section{padding:96px 0}
 .course p{color:var(--mute);font-size:15px}
 .course ul{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14.5px}
 .course li{display:flex;gap:10px}.course li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--gold);margin-top:9px}
+.course .clk{font-weight:700;font-size:14.5px;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--gold);align-self:flex-start}
 .course.feat{background:var(--navy);color:#fff;border-color:var(--navy)}
 .course.feat p,.course.feat .lv{color:var(--on)}.course.feat ul{border-color:rgba(255,255,255,.15)}.course.feat .ic{background:var(--gold);color:var(--navy)}
 @media (max-width:960px){.courses{grid-template-columns:1fr 1fr}}
@@ -186,7 +187,7 @@ footer .fl{display:flex;gap:22px}footer .fl a{text-decoration:none}footer .fl a:
    <article class="course"><div class="ic">6–9</div><span class="lv">Lớp 6 – 9</span><h3>THCS</h3><p>Học theo sách Global Success, đi trước và ôn chắc từng unit trên trường.</p><ul><li>Từ vựng và ngữ pháp trọng tâm mỗi buổi</li><li>Bài về nhà theo dạng đề kiểm tra</li><li>Bài kiểm tra cuối unit có phần nghe</li></ul></article>
    <article class="course feat"><div class="ic">10</div><span class="lv">Lớp 9</span><h3>Ôn thi vào 10</h3><p>Ôn theo cấu trúc đề thi vào lớp 10 môn tiếng Anh của Hà Nội.</p><ul><li>Hệ thống ngữ pháp trọng tâm</li><li>Luyện đề và chữa kỹ từng câu sai</li><li>Bám sát dạng câu hay ra</li></ul></article>
    <article class="course"><div class="ic">10+</div><span class="lv">Lớp 10 – 12</span><h3>THPT</h3><p>Củng cố nền tảng, theo kịp chương trình và luyện đề kiểm tra trên lớp.</p><ul><li>Lấp lỗ hổng kiến thức từ cấp 2</li><li>Luyện đề theo từng kỳ thi</li></ul></article>
-   <article class="course"><div class="ic">6.0</div><span class="lv">Học sinh, người đi làm</span><h3>IELTS</h3><p>Lộ trình từ nền tảng tới band 6.0, dạy theo giáo trình Cambridge.</p><ul><li>Ngữ pháp và từ vựng theo dạng bài IELTS</li><li>Kiểm tra định kỳ đủ 4 kỹ năng</li><li>Có lớp buổi tối, nhận học online</li></ul></article>
+   <article class="course"><div class="ic">6.0</div><span class="lv">Học sinh, người đi làm</span><h3>IELTS</h3><p>Lộ trình từ nền tảng tới band 6.0, dạy theo giáo trình Cambridge.</p><ul><li>Ngữ pháp và từ vựng theo dạng bài IELTS</li><li>Kiểm tra định kỳ đủ 4 kỹ năng</li><li>Có lớp buổi tối, nhận học online</li></ul><a class="clk" href="ielts/">Luyện IELTS online →</a></article>
    <article class="course"><div class="ic">Hi</div><span class="lv">Mọi lứa tuổi</span><h3>Giao tiếp</h3><p>Nói tự nhiên trong tình huống hằng ngày, sửa phát âm từ gốc.</p><ul><li>Luyện nói theo chủ đề</li><li>Phát âm, trọng âm, ngữ điệu</li></ul></article>
    <article class="course"><div class="ic">1:1</div><span class="lv">Theo lịch riêng</span><h3>Kèm 1-1</h3><p>Lộ trình riêng cho học sinh cần tăng tốc hoặc lấy lại gốc.</p><ul><li>Đánh giá trình độ trước khi học</li><li>Học tại lớp hoặc online</li></ul></article>
   </div>
@@ -208,16 +209,17 @@ footer .fl{display:flex;gap:22px}footer .fl a{text-decoration:none}footer .fl a:
 <section id="luyen-tap">
  <div class="wrap practice">
   <div>
-   <span class="badge">Miễn phí cho mọi học sinh</span>
+   <span class="badge">Miễn phí cho mọi học viên</span>
    <h2 style="font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-top:16px">Luyện tập online mỗi ngày</h2>
    <p style="color:var(--mute);font-size:17px;margin-top:12px">Ôn bài ngay trên điện thoại. Mỗi vòng là một dạng bài trong đề kiểm tra, kèm một trò chơi để học sinh tập trung và muốn làm tiếp.</p>
    <ul>
     <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>Tiếng Anh lớp 7, Unit 1–7</b><span>Kèm 2 bài ôn tập tổng hợp, theo sách Global Success.</span></div></li>
+    <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>IELTS theo từng buổi học</b><span>Listening, True/False/Not Given, điền từ, tìm lỗi sai, giải thích tiếng Việt.</span></div></li>
     <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>13 dạng bài theo đề trường</b><span>Nghe, biển báo, phát âm, trọng âm, tìm lỗi sai, đọc hiểu, sắp xếp câu…</span></div></li>
     <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>Chấm điểm và giải thích ngay</b><span>Sai câu nào biết ngay vì sao, cuối vòng xem lại các câu sai.</span></div></li>
     <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>Tài khoản riêng, lưu kết quả</b><span>Đăng nhập bằng tên đăng nhập, đổi máy vẫn giữ điểm và sao.</span></div></li>
    </ul>
-   <a class="btn dark" href="luyen-tap/">Vào luyện tập <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+   <a class="btn dark" href="luyen-tap/">Luyện tập lớp 7 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a> <a class="btn dark" href="ielts/" style="background:var(--gold);color:var(--navy)">Luyện IELTS <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
   </div>
   <div class="shots">
    <img class="d" src="img/game-play.jpg" alt="Màn chơi trên máy tính: câu hỏi trắc nghiệm kèm trò chơi bowling" width="2400" height="1400" loading="lazy">
@@ -259,7 +261,7 @@ footer .fl{display:flex;gap:22px}footer .fl a{text-decoration:none}footer .fl a:
 <footer>
  <div class="wrap">
   <img src="img/logo-ngang-mau.png" alt="ODE English" width="103" height="22">
-  <div class="fl"><a href="#khoa-hoc">Khoá học</a><a href="luyen-tap/">Luyện tập</a><a href="https://www.facebook.com/share/1CTk12ptsx/" target="_blank" rel="noopener">Facebook</a></div>
+  <div class="fl"><a href="#khoa-hoc">Khoá học</a><a href="luyen-tap/">Luyện tập lớp 7</a><a href="ielts/">Luyện IELTS</a><a href="https://www.facebook.com/share/1CTk12ptsx/" target="_blank" rel="noopener">Facebook</a></div>
   <span>© 2026 ODE English · Learn it. Use it.</span>
  </div>
 </footer>
