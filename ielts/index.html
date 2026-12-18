@@ -674,20 +674,21 @@ function mkOrd(p){const L='abcde',disp=shuffle(p.s.map((x,i)=>i)),lab=i=>L[disp.
  return {__k:qKey(p),t:'mc',k:'Sắp xếp các câu thành đoạn văn hợp lý',html:1,q:disp.map((i,j)=>`<span class="sent"><b>${L[j]}.</b> ${esc(p.s[i])}</span>`).join(''),o:[ord([0,1,2,3,4]),...p.d.map(ord)],why:p.why}}
 const EXU={7:EX};
 function mkEX(R){const E={};
- E.listen=R.listen.map(a=>{TRACKS[a.id]={title:'Đoạn nghe ngắn',lines:a.l};return {t:'lq',tr:a.id,q:a.q,o:a.o,why:a.why}});
- E.sign=R.sign.map(a=>({t:'sign',n:{c:a[0],h:a[1],b:a[2]},o:a[3],why:a[4]}));
- E.phon=R.phon.map(a=>({t:'odd',k:'Chọn từ có phần gạch chân phát âm khác',o:a.slice(0,4),why:a[4]}));
- E.stress=R.stress.map(a=>({t:'odd',k:'Chọn từ có trọng âm khác',o:a.slice(0,4),why:a[4]}));
- E.vocab=R.vocab.map(a=>({t:'mc',q:a[0],o:a[1],why:a[2]}));
- E.gram=R.gram.map(a=>({t:'mc',q:a[0],o:a[1],why:a[2]}));
- E.err=R.err.map(a=>({t:'errx',s:a[0],a:a[1],why:a[2]}));
- E.cue=R.cue.map(a=>({t:'mc',k:'Chọn câu đúng được viết từ các từ gợi ý',q:'<i>'+esc(a[0])+'</i>',html:1,o:a[1],why:'Đáp án đúng: '+esc(a[1][0])+(a[2]?'<br>'+a[2]:'')}));
- E.same=R.same.map(a=>({t:'mc',k:'Chọn câu có nghĩa gần nhất với câu đã cho',q:esc(a[0]),html:1,o:a[1],why:'Câu cùng nghĩa: '+esc(a[1][0])+(a[2]?'<br>'+a[2]:'')}));
- E.cloze=R.cloze.flatMap(P=>{PASSAGES[P.id]={title:P.title,text:P.text};return P.g.map((g,i)=>({t:'rq',p:P.id,g:i+1,q:`Chọn từ điền vào chỗ trống (${i+1})`,o:g[0],why:g[1]}))});
- E.read=R.read.flatMap(P=>{PASSAGES[P.id]={title:P.title,text:P.text};return P.q.map((a,i)=>({t:'rq',p:P.id,q:(i+1)+'. '+a[0],o:a[1],why:a[2]}))});
- E.ordw=R.ordw.map(s=>({t:'order',k:'Sắp xếp các từ thành câu đúng',s,hard:1}));
- E.ordp=R.ordp.map(a=>({s:a[0],d:a[1].map(x=>[...x].map(Number)),why:a[2]}));
+ E.listen=(R.listen||[]).map(a=>{TRACKS[a.id]={title:'Đoạn nghe ngắn',lines:a.l};return {t:'lq',tr:a.id,q:a.q,o:a.o,why:a.why}});
+ E.sign=(R.sign||[]).map(a=>({t:'sign',n:{c:a[0],h:a[1],b:a[2]},o:a[3],why:a[4]}));
+ E.phon=(R.phon||[]).map(a=>({t:'odd',k:'Chọn từ có phần gạch chân phát âm khác',o:a.slice(0,4),why:a[4]}));
+ E.stress=(R.stress||[]).map(a=>({t:'odd',k:'Chọn từ có trọng âm khác',o:a.slice(0,4),why:a[4]}));
+ E.vocab=(R.vocab||[]).map(a=>({t:'mc',q:a[0],o:a[1],why:a[2]}));
+ E.gram=(R.gram||[]).map(a=>({t:'mc',q:a[0],o:a[1],why:a[2]}));
+ E.err=(R.err||[]).map(a=>({t:'errx',s:a[0],a:a[1],why:a[2]}));
+ E.cue=(R.cue||[]).map(a=>({t:'mc',k:'Chọn câu đúng được viết từ các từ gợi ý',q:'<i>'+esc(a[0])+'</i>',html:1,o:a[1],why:'Đáp án đúng: '+esc(a[1][0])+(a[2]?'<br>'+a[2]:'')}));
+ E.same=(R.same||[]).map(a=>({t:'mc',k:'Chọn câu có nghĩa gần nhất với câu đã cho',q:esc(a[0]),html:1,o:a[1],why:'Câu cùng nghĩa: '+esc(a[1][0])+(a[2]?'<br>'+a[2]:'')}));
+ E.cloze=(R.cloze||[]).flatMap(P=>{PASSAGES[P.id]={title:P.title,text:P.text};return P.g.map((g,i)=>({t:'rq',p:P.id,g:i+1,q:`Chọn từ điền vào chỗ trống (${i+1})`,o:g[0],why:g[1]}))});
+ E.read=(R.read||[]).flatMap(P=>{PASSAGES[P.id]={title:P.title,text:P.text};return P.q.map((a,i)=>({t:'rq',p:P.id,q:(i+1)+'. '+a[0],o:a[1],why:a[2]}))});
+ E.ordw=(R.ordw||[]).map(s=>({t:'order',k:'Sắp xếp các từ thành câu đúng',s,hard:1}));
+ E.ordp=(R.ordp||[]).map(a=>({s:a[0],d:a[1].map(x=>[...x].map(Number)),why:a[2]}));
  return E}
+function addEX(n,R){const E=mkEX(R),T=EXU[n];Object.entries(E).forEach(([k,v])=>{T[k]=(T[k]||[]).concat(v)})}
 /* ===== UNIT 1: HOBBIES ===== */
 EXU[1]=mkEX({
 listen:[
@@ -1309,6 +1310,181 @@ ordp:[
  [['Mai and her sister both love art.','However, their hobbies are different.','Mai likes drawing portraits with pencils.','Her sister prefers painting landscapes with bright colors.','They often show their pictures to each other.'],['02134','01324','10234'],'"both love art" → "However ... different" → Mai thích gì → "Her sister prefers" → "They".'],
  [['I wanted to learn a musical instrument.','At first, I tried the guitar, but it hurt my fingers.','Then I tried the piano.','It was not as difficult as the guitar for me.','Now I practice the piano every evening.'],['02134','01324','01243'],'"wanted to learn" → "At first" guitar → "Then" piano → "It was not as difficult" → "Now".'],
  [['Have you ever heard of Trinh Cong Son?','He was a famous Vietnamese composer.','He wrote more than six hundred songs.','Many of his songs are about love and peace.','Today, people still sing them everywhere.'],['02134','01324','10234'],'Câu hỏi giới thiệu → "He was" → "He wrote" → "Many of his songs" → "them" = các bài hát.']
+]
+});
+
+addEX(4,{
+listen:[
+ {id:'u4s13',l:[["F","What are you doing this weekend, Nam?"],["M","I'm going to a photo exhibition with my dad. It's at the city museum."]],q:"Where is the photo exhibition?",o:["at the city museum","at Nam's school","in the park","at the theater"],why:"\"It's at the <b>city museum</b>.\""},
+ {id:'u4s14',l:[["M","Which instrument do you want to learn, Lan?"],["F","The violin. My cousin plays it, and it sounds beautiful."]],q:"Which instrument does Lan want to learn?",o:["the violin","the guitar","the piano","the flute"],why:"\"<b>The violin</b>.\""},
+ {id:'u4s15',l:[["A","Tickets for the water puppet show cost eighty thousand dong for adults and fifty thousand dong for children."]],q:"How much is a child's ticket?",o:["50,000 dong","80,000 dong","15,000 dong","18,000 dong"],why:"\"... <b>fifty thousand dong</b> for children.\""},
+ {id:'u4s16',l:[["F","Who painted this picture, Minh?"],["M","My grandfather did. He painted it when he was twenty."]],q:"Who painted the picture?",o:["Minh's grandfather","Minh","Minh's father","Minh's teacher"],why:"\"<b>My grandfather</b> did.\""},
+ {id:'u4s17',l:[["M","Do you like rock music, Hoa?"],["F","Not really. It's too noisy. I prefer classical music."]],q:"Why doesn't Hoa like rock music?",o:["It's too noisy.","It's too slow.","It's too old.","It's too expensive."],why:"\"<b>It's too noisy</b>.\""},
+ {id:'u4s18',l:[["F","How often do you practice the piano?"],["M","Three times a week, on Monday, Wednesday and Friday."]],q:"How often does the boy practice the piano?",o:["three times a week","every day","twice a week","once a week"],why:"\"<b>Three times a week</b> ...\""},
+ {id:'u4s19',l:[["A","Our art club meets every Thursday afternoon in room twelve. New members are welcome."]],q:"Where does the art club meet?",o:["in room 12","in room 20","in the school hall","in the library"],why:"\"... in <b>room twelve</b>.\""},
+ {id:'u4s20',l:[["M","Is your sister's voice the same as yours?"],["F","No. Her voice is different from mine. She sings much better than me."]],q:"What does the girl say about her sister?",o:["She sings better than the girl.","She has the same voice.","She can't sing.","She plays the guitar."],why:"\"She sings much <b>better</b> than me.\""},
+ {id:'u4s21',l:[["F","Would you like to come to the music show with me on Sunday?"],["M","I'd love to, but I have to visit my grandparents. Sorry."]],q:"Why can't the boy go to the music show?",o:["He has to visit his grandparents.","He doesn't like music.","He has a test.","He is ill."],why:"\"I have to <b>visit my grandparents</b>.\""},
+ {id:'u4s22',l:[["M","What do you usually draw, Mai?"],["F","I usually draw animals, especially cats and dogs."]],q:"What does Mai usually draw?",o:["animals","people","houses","flowers"],why:"\"I usually draw <b>animals</b> ...\""},
+ {id:'u4s23',l:[["F","How long does the concert last?"],["M","About two hours. It starts at eight and finishes at ten."]],q:"What time does the concert finish?",o:["at ten","at eight","at nine","at twelve"],why:"\"It starts at eight and finishes <b>at ten</b>.\""},
+ {id:'u4s24',l:[["A","Welcome to the Fine Arts Museum. Please don't touch the paintings, and please turn off your phones."]],q:"What should visitors do?",o:["turn off their phones","touch the paintings","take photos","talk loudly"],why:"\"... please <b>turn off your phones</b>.\""},
+ {id:'u4s25',l:[["M","What's your favorite kind of music, Linh?"],["F","Pop music. I listen to it every morning on the way to school."]],q:"When does Linh listen to pop music?",o:["on the way to school","before bed","at lunch","at weekends only"],why:"\"... every morning <b>on the way to school</b>.\""}
+],
+sign:[
+ ['y','MUSIC ROOM',['Please take off your shoes before entering'],["You must take off your shoes before you go in.","You must wear shoes in the music room.","You can buy shoes here.","Shoes are not sold here."],"take off your shoes = cởi giày."],
+ ['r','DO NOT TOUCH',['The paintings are very old'],["You mustn't touch the paintings.","You can touch the old paintings.","You can buy old paintings here.","The paintings are new."],"DO NOT TOUCH = không được chạm vào."],
+ ['b','GUITAR CLASS',['Every Saturday, 9–11 a.m.','Beginners welcome'],["People who have never played the guitar can join.","Only good players can join.","The class is on Sunday.","The class lasts one hour."],"Beginners welcome = người mới học cũng được tham gia."],
+ ['y','QUIET PLEASE',['Concert in progress'],["You should be quiet because a concert is happening.","The concert has finished.","You can sing loudly here.","The concert will start next week."],"in progress = đang diễn ra."],
+ ['b','PHOTO COMPETITION',['Topic: My hometown','Send your photos before 30 May'],["You must send your photos before the end of May.","You can send photos in June.","The topic is your school.","You can only send drawings."],"before 30 May = trước ngày 30/5."],
+ ['r','NO FOOD OR DRINK',['in the theater'],["You can't eat or drink in the theater.","You can buy food in the theater.","The theater sells drinks.","You must bring food to the theater."],"NO FOOD OR DRINK = cấm ăn uống."],
+ ['b','ART CLUB',['Free paper and paint for members'],["Members don't need to buy paper and paint.","Members must buy paint.","Paper costs 5,000 dong.","Only teachers can use the paint."],"Free ... for members = thành viên được dùng miễn phí."],
+ ['y','TICKETS SOLD OUT',['Saturday concert'],["There are no more tickets for Saturday's concert.","Tickets for Saturday are cheap.","You can buy tickets on Saturday.","The concert is free."],"sold out = bán hết."],
+ ['b','PUPPET SHOW',['Children under 6 enter free'],["A five-year-old child doesn't need a ticket.","Children under 6 can't watch the show.","Everyone must pay.","Adults enter free."],"under 6 enter free = dưới 6 tuổi vào cửa miễn phí."],
+ ['r','PLEASE DO NOT USE FLASH',['Museum photography rules'],["You can't use the flash on your camera.","You can't bring a camera.","You must use the flash.","Photos are for sale."],"flash = đèn chớp máy ảnh."],
+ ['b','SCHOOL TALENT SHOW',['Sign up at the office','before Friday'],["You must register at the office before Friday.","You can sign up after the show.","The show is on Friday.","Only teachers can sign up."],"sign up = đăng ký."],
+ ['y','PIANO FOR SALE',['Good condition · Call 0912 345 678'],["Someone wants to sell a piano.","You can learn piano here.","The piano is broken.","You can rent a piano for free."],"FOR SALE = cần bán."],
+ ['b','DRAWING CONTEST',['For students aged 10–15','Prize: a set of paints'],["A 13-year-old student can take part.","Only adults can take part.","The prize is money.","Students must buy paints."],"aged 10–15 = từ 10 đến 15 tuổi."],
+ ['r','STAFF ONLY',['Backstage area'],["Only workers can go backstage.","Everyone can go backstage.","Visitors must wait backstage.","Tickets are sold backstage."],"STAFF ONLY = chỉ dành cho nhân viên."]
+],
+phon:[
+ ['p<u>o</u>p','ph<u>o</u>to','n<u>o</u>te','cl<u>o</u>se','<b>pop</b> đọc /ɑː/, các từ kia /oʊ/.'],
+ ['<u>th</u>e','<u>th</u>ink','<u>th</u>eater','an<u>th</u>em','<b>the</b> đọc /ð/, các từ kia /θ/.'],
+ ['m<u>u</u>sic','p<u>u</u>ppet','dr<u>u</u>m','c<u>u</u>p','<b>music</b> đọc /juː/, các từ kia /ʌ/.'],
+ ['dr<u>aw</u>','p<u>ai</u>nt','pl<u>ay</u>','gr<u>ea</u>t','<b>draw</b> đọc /ɔː/, các từ kia /eɪ/.'],
+ ['art<u>i</u>st','m<u>i</u>nd','v<u>i</u>olin','l<u>i</u>ke','<b>artist</b> đọc /ɪ/, các từ kia /aɪ/.'],
+ ['paint<u>ed</u>','perform<u>ed</u>','play<u>ed</u>','show<u>ed</u>','<b>painted</b> đọc /ɪd/, các từ kia /d/.'],
+ ['listen<u>ed</u>','watch<u>ed</u>','practic<u>ed</u>','danc<u>ed</u>','<b>listened</b> đọc /d/, các từ kia /t/.'],
+ ['artist<u>s</u>','song<u>s</u>','drum<u>s</u>','painting<u>s</u>','<b>artists</b> đọc /s/, các từ kia /z/.'],
+ ['ph<u>o</u>to','<u>o</u>pera','p<u>o</u>p','c<u>o</u>ncert','<b>photo</b> đọc /oʊ/, các từ kia /ɑː/.'],
+ ['h<u>ea</u>r','h<u>ea</u>d','br<u>ea</u>d','br<u>ea</u>kfast','<b>hear</b> đọc /ɪr/, các từ kia /e/.'],
+ ['p<u>ai</u>nting','t<u>a</u>lented','g<u>a</u>llery','c<u>a</u>mera','<b>painting</b> đọc /eɪ/, các từ kia /æ/.'],
+ ['s<u>o</u>ng','c<u>o</u>lor','m<u>o</u>ther','w<u>o</u>nderful','<b>song</b> đọc /ɔː/, các từ kia /ʌ/.'],
+ ['<u>c</u>ity','<u>c</u>ountry','<u>c</u>lassical','<u>c</u>oncert','<b>city</b> đọc /s/, các từ kia /k/.']
+],
+stress:[
+ ['instrument','performance','composer','exhibit','<b>instrument</b> nhấn âm 1, các từ kia âm 2.'],
+ ['puppet','compose','perform','prefer','<b>puppet</b> nhấn âm 1, các từ kia âm 2.'],
+ ['gallery','museum','musician','performer','<b>gallery</b> nhấn âm 1, các từ kia âm 2.'],
+ ['artist','guitar','hotel','canteen','<b>artist</b> nhấn âm 1, các từ kia âm 2.'],
+ ['creative','classical','talented','wonderful','<b>creative</b> nhấn âm 2, các từ kia âm 1.'],
+ ['success','concert','painter','dancer','<b>success</b> nhấn âm 2, các từ kia âm 1.'],
+ ['photograph','photographer','photography','musician','<b>photograph</b> nhấn âm 1, các từ kia âm 2.'],
+ ['traditional','exhibition','competition','information','<b>traditional</b> nhấn âm 2, các từ kia âm 3.'],
+ ['popular','piano','pianist','guitar','<b>popular</b> nhấn âm 1, các từ kia âm 2.'],
+ ['prepare','portrait','anthem','country','<b>prepare</b> nhấn âm 2, các từ kia âm 1.'],
+ ['amazing','different','beautiful','favorite','<b>amazing</b> nhấn âm 2, các từ kia âm 1.'],
+ ['practice','enjoy','begin','agree','<b>practice</b> nhấn âm 1, các từ kia âm 2.'],
+ ['perform','music','drawing','painting','<b>perform</b> nhấn âm 2, các từ kia âm 1.'],
+ ['important','camera','festival','musical','<b>important</b> nhấn âm 2, các từ kia âm 1.']
+],
+vocab:[
+ ['A person who plays music is a ___.',['musician','music','musical','musicians\''],'<b>musician</b> = nhạc sĩ, người chơi nhạc.'],
+ ['The puppets in water puppetry are made of ___.',['wood','glass','paper','rice'],'Con rối nước làm bằng <b>gỗ</b>.'],
+ ['She paints beautiful pictures. She is an ___.',['artist','actor','athlete','author'],'Người vẽ tranh = <b>artist</b>.'],
+ ['My brother plays the ___ in a rock band.',['drums','paint','camera','portrait'],'play the <b>drums</b> = chơi trống.'],
+ ['We have to ___ for the concert every evening.',['practice','performance','composer','exhibit'],'<b>practice</b> = luyện tập.'],
+ ['Van Cao ___ the song "Tien Quan Ca".',['composed','painted','drew','performed'],'<b>compose</b> = sáng tác (nhạc).'],
+ ['Can I take a ___ of you with your painting?',['photo','photography','photographer','portraits'],'take a <b>photo</b> = chụp ảnh.'],
+ ['The audience ___ loudly at the end of the show.',['clapped','composed','painted','played'],'<b>clap</b> = vỗ tay.'],
+ ['Our class watched a ___ of "Romeo and Juliet" at the theater.',['performance','musician','gallery','instrument'],'a <b>performance</b> = một buổi biểu diễn.'],
+ ['He uses a ___ to take pictures.',['camera','brush','pencil','violin'],'chụp ảnh bằng <b>camera</b>.'],
+ ['I paint with a ___ and some watercolors.',['brush','drum','stick','screen'],'cọ vẽ = <b>brush</b>.']
+],
+gram:[
+ ['My painting is not as ___ as yours.',['colorful','more colorful','most colorful','colorfuller'],'not as + tính từ nguyên mẫu + as.'],
+ ['Your voice sounds ___ your mother\'s.',['like','as','the same','different'],'sound <b>like</b> + N.'],
+ ['These two songs are ___. I can\'t tell which is which.',['the same','different','as','like'],'Giống hệt nhau = <b>the same</b>.'],
+ ['Rock music is very different ___ classical music.',['from','with','as','than'],'different <b>from</b>.'],
+ ['This guitar is ___ expensive as that one. They both cost 3 million dong.',['as','so','more','less'],'as + adj + as.'],
+ ['My drawing is the same ___ Lan\'s.',['as','like','from','with'],'the same <b>as</b>.'],
+ ['Is the new music teacher as ___ as the old one?',['friendly','friendlier','more friendly','friendliest'],'as + tính từ nguyên mẫu + as.'],
+ ['"Let\'s go to the art exhibition." – "___"',['Good idea!','Yes, I do.','No, thanks. I am.','You\'re welcome.'],'Đáp lời rủ rê: <b>Good idea!</b>'],
+ ['"Can you play the guitar?" – "___"',['Yes, a little.','Yes, I play.','No, I don\'t can.','Yes, I like it.'],'Can you ...? → Yes, a little / Yes, I can.'],
+ ['"I love water puppetry." – "___"',['So do I.','So am I.','Neither do I.','I do too not.'],'Đồng ý với câu khẳng định: <b>So do I</b>.'],
+ ['My sister\'s hobby is different ___ mine.',['from','as','like','to with'],'different <b>from</b>.']
+],
+err:[
+ ['This song [A:is] [B:as] [C:more popular] as [D:that one].','C','as + tính từ nguyên mẫu: <b>popular</b>.'],
+ ['My [A:new] guitar is [B:different] [C:as] [D:my old one].','C','different <b>from</b>.'],
+ ['She [A:sings] [B:like] [C:a] [D:singer professional].','D','Tính từ đứng trước danh từ: <b>a professional singer</b>.'],
+ ['Lan\'s [A:painting] is the [B:same] [C:than] [D:mine].','C','the same <b>as</b>.'],
+ ['I [A:want] [B:learning] [C:the] [D:violin].','B','want + <b>to learn</b>.'],
+ ['My father [A:enjoys] [B:listen] to [C:classical] [D:music].','B','enjoy + V-ing: <b>listening</b>.'],
+ ['They [A:watched] a water puppet [B:show] [C:in] Hanoi [D:next] week.','D','Thì quá khứ → <b>last</b> week.'],
+ ['My brother [A:can] [B:to play] the drums [C:very] [D:well].','B','can + V: <b>play</b>.'],
+ ['[A:Did] you [B:went] to the [C:concert] [D:last night]?','B','Did + V: <b>go</b>.'],
+ ['This painting [A:isn\'t] as [B:beautiful] [C:like] [D:that one].','C','as ... <b>as</b>.'],
+ ['The [A:musician] [B:play] the piano [C:at] the concert [D:yesterday].','B','Quá khứ: <b>played</b>.'],
+ ['My [A:hobby] is [B:take] [C:photos] of [D:flowers].','B','Sau is: <b>taking</b> (V-ing làm bổ ngữ).'],
+ ['Her [A:voice] [B:sounds] [C:as] a [D:bird].','C','sound <b>like</b> + N: sounds like a bird.'],
+ ['Do you [A:prefer] music [B:than] art? I [C:prefer] art [D:to] music.','B','prefer A <b>to</b> B.']
+],
+cue:[
+ ['My brother / not / tall / my father.',["My brother isn't as tall as my father.","My brother isn't tall as my father.","My brother isn't as taller as my father.","My brother doesn't as tall as my father."]],
+ ['Pop music / different / classical music.',['Pop music is different from classical music.','Pop music is different with classical music.','Pop music different from classical music.','Pop music is different as classical music.']],
+ ['My hobby / the same / my sister\'s.',["My hobby is the same as my sister's.","My hobby is the same like my sister's.","My hobby is same as my sister's.","My hobby the same as my sister's."]],
+ ['She / sing / like / bird.',['She sings like a bird.','She sing like a bird.','She sings as a bird.','She sings like bird.']],
+ ['Last year / we / watch / water puppet show.',['Last year we watched a water puppet show.','Last year we watch a water puppet show.','Last year we watching a water puppet show.','Last year we have watched a water puppet show.']],
+ ['My father / enjoy / listen / folk music.',['My father enjoys listening to folk music.','My father enjoy listening to folk music.','My father enjoys listen to folk music.','My father enjoys listening folk music.']],
+ ['Would / you / like / come / concert / me?',['Would you like to come to the concert with me?','Would you like come to the concert with me?','Would you like coming to the concert with me?','Would you like to come the concert with me?']],
+ ['This painting / not / expensive / that one.',["This painting isn't as expensive as that one.","This painting isn't as expensive than that one.","This painting not as expensive as that one.","This painting isn't expensive as that one."]],
+ ['My uncle / be / famous / photographer.',['My uncle is a famous photographer.','My uncle is famous photographer.','My uncle is a photographer famous.','My uncle be a famous photographer.']],
+ ['Mai / can / play / piano / and / violin.',['Mai can play the piano and the violin.','Mai can plays the piano and the violin.','Mai can to play the piano and the violin.','Mai can play piano and violin the.']],
+ ['Your guitar / look / the same / mine.',['Your guitar looks the same as mine.','Your guitar look the same as mine.','Your guitar looks the same like mine.','Your guitar looks same as mine.']],
+ ['Children / love / watch / puppet shows.',['Children love watching puppet shows.','Children loves watching puppet shows.','Children love watch puppet shows.','Children love watching puppet show.']],
+ ['What / you / think / of / rock music?',['What do you think of rock music?','What you think of rock music?','What do you think rock music?','What are you think of rock music?']],
+ ['I / prefer / painting / to / drawing.',['I prefer painting to drawing.','I prefer painting than drawing.','I prefer paint to drawing.','I prefers painting to drawing.']],
+ ['The concert / start / at 8 p.m. / Saturday.',['The concert starts at 8 p.m. on Saturday.','The concert start at 8 p.m. on Saturday.','The concert starts at 8 p.m. in Saturday.','The concert starts on 8 p.m. at Saturday.']]
+],
+same:[
+ ['My guitar and your guitar are the same.',['My guitar is the same as your guitar.','My guitar is different from your guitar.','My guitar is bigger than your guitar.','I don\'t have a guitar.']],
+ ['Lan sings better than Mai.',["Mai doesn't sing as well as Lan.","Mai sings as well as Lan.","Lan doesn't sing as well as Mai.","Mai sings better than Lan."]],
+ ['Rock music and folk music are different.',['Rock music is different from folk music.','Rock music is the same as folk music.','Rock music is like folk music.','Folk music is rock music.']],
+ ['The red dress is cheaper than the blue one.',["The blue dress isn't as cheap as the red one.","The red dress isn't as cheap as the blue one.","The blue dress is as cheap as the red one.","The red dress is more expensive."]],
+ ['How about going to the art exhibition?',["Let's go to the art exhibition.","We went to the art exhibition.","Why don't you go to the exhibition alone?","The art exhibition is boring."]],
+ ['I like music more than art.',['I prefer music to art.','I prefer art to music.','I don\'t like music.','I like art as much as music.']],
+ ['My brother is 1.6 meters tall. I am 1.6 meters tall, too.',['My brother is as tall as me.','My brother is taller than me.','My brother is shorter than me.','I am taller than my brother.']],
+ ['Hoa can play the guitar, and Lan can play the guitar too.',['Both Hoa and Lan can play the guitar.','Only Hoa can play the guitar.','Neither of them can play the guitar.','Lan plays the guitar better than Hoa.']],
+ ['Her voice is like a bird\'s.',['She sings like a bird.','She looks like a bird.','She has a bird.','She doesn\'t like birds.']],
+ ['Let\'s watch the puppet show tonight.',['Why don\'t we watch the puppet show tonight?','We watched the puppet show tonight.','Do you watch the puppet show every night?','Why did we watch the puppet show?']],
+ ['The concert was so boring that we left early.',['We left early because the concert was boring.','We left late because the concert was boring.','The concert was interesting, so we stayed.','We didn\'t go to the concert.']],
+ ['The concert started at 8 p.m. and finished at 10 p.m.',['The concert lasted two hours.','The concert lasted eight hours.','The concert started at 10 p.m.','The concert was one hour long.']],
+ ['Do you want to come to my music show?',['Would you like to come to my music show?','Do you like my music show?','Did you come to my music show?','Why didn\'t you come to my music show?']],
+ ['My painting isn\'t as good as yours.',['Your painting is better than mine.','My painting is better than yours.','My painting is as good as yours.','Your painting is worse than mine.']],
+ ['Nobody in my class draws better than Minh.',['Minh is the best at drawing in my class.','Minh is the worst at drawing in my class.','Minh doesn\'t like drawing.','Everyone draws better than Minh.']]
+],
+cloze:[
+ {id:'u4c3',title:'A visit to the art gallery',text:"Last Sunday, my class visited the Viet Nam Fine Arts (1)___ in Hanoi. We saw many paintings by famous (2)___. My favorite was a portrait of a young girl in an ao dai. The colors were very bright and (3)___. Our teacher told us that the painter painted it in 1940. We weren't (4)___ to take photos, so I bought a postcard of the painting. I think this trip was (5)___ interesting as our trip to the zoo last year.",
+  g:[[['Museum','Concert','Theater','Stadium'],'Bảo tàng Mỹ thuật = Fine Arts <b>Museum</b>.'],[['artists','musicians','athletes','farmers'],'Tranh của các <b>artists</b> (họa sĩ).'],[['beautiful','beautifully','beauty','beautify'],'be + tính từ: <b>beautiful</b>.'],[['allowed','let','made','asked'],'be <b>allowed</b> to = được phép.'],[['as','so','more','than'],'as ... as.']]},
+ {id:'u4c4',title:'My favorite singer',text:"My favorite singer is My Tam. She is a famous pop (1)___ in Viet Nam. She started singing when she was (2)___ young. Her voice is warm and strong, and many people say she sings (3)___ an angel. She also (4)___ many of her own songs. Last year, I went to her concert with my sister. The (5)___ was amazing, and we sang along with her all night.",
+  g:[[['singer','song','sing','singing'],'Cần danh từ chỉ người: <b>singer</b>.'],[['very','much','many','more'],'<b>very</b> + tính từ.'],[['like','as','same','different'],'sing <b>like</b> an angel.'],[['composes','composer','composition','composing'],'Chủ ngữ she + động từ hiện tại đơn: <b>composes</b>.'],[['performance','performer','perform','performed'],'The + danh từ: <b>performance</b>.']]},
+ {id:'u4c5',title:'The school music club',text:"Our school music club has thirty members. We meet (1)___ Wednesday afternoon. Some members play (2)___ guitar, and others sing. Mr. Hung, our music teacher, helps us practice. He is very patient and (3)___. Next month, we are going to perform at a charity concert. We will (4)___ money for poor children. Everyone in the club is very (5)___ about it.",
+  g:[[['every','all','each of','some'],'<b>every</b> Wednesday = mỗi thứ Tư.'],[['the','a','an','Ø'],'play <b>the</b> + nhạc cụ.'],[['friendly','friend','friendship','friends'],'Tính từ: <b>friendly</b>.'],[['raise','rise','make up','take'],'<b>raise</b> money = gây quỹ.'],[['excited','exciting','excite','excitement'],'Cảm xúc của người: <b>excited</b>.']]}
+],
+read:[
+ {id:'u4r3',title:'Quan ho singing',text:"Quan ho is a kind of folk singing from Bac Ninh Province. It is more than four hundred years old. In 2009, UNESCO recognized it as an important cultural heritage of the world. Quan ho songs are usually sung by pairs of men and women. They sing to each other, and the songs are often about love and friendship. Singers do not use musical instruments. The women wear traditional dresses called ao tu than and big round hats. Every spring, at the Lim Festival, many people come to Bac Ninh to listen to quan ho.",
+  q:[['Where does quan ho come from?',['Bac Ninh','Hue','Hanoi','Nam Dinh'],'"... from Bac Ninh Province."'],['How old is quan ho?',['more than 400 years old','about 200 years old','about 100 years old','over 1,000 years old'],'"... more than four hundred years old."'],['Who usually sings quan ho?',['pairs of men and women','only children','only old men','big bands'],'"... sung by pairs of men and women."'],['Which is TRUE about quan ho?',['Singers don\'t use instruments.','Singers play the guitar.','It is a kind of pop music.','It is only sung in winter.'],'"Singers do not use musical instruments."'],['When is the Lim Festival?',['in spring','in summer','in autumn','in winter'],'"Every spring, at the Lim Festival ..."']]},
+ {id:'u4r4',title:'A young painter',text:"Thu is twelve years old, and she loves painting. She started drawing when she was four. At first, she drew animals and flowers with colored pencils. Now she uses watercolors and paints pictures of her village. Her paintings are bright and full of life. Last month, she won first prize in a painting contest for children. The prize was a trip to an art museum in Ho Chi Minh City. Thu wants to be a professional artist in the future. She practices painting for one hour every evening after she finishes her homework.",
+  q:[['How old was Thu when she started drawing?',['four','twelve','ten','six'],'"She started drawing when she was four."'],['What does she paint now?',['pictures of her village','portraits of her friends','animals in the zoo','the sea'],'"... paints pictures of her village."'],['What did she win last month?',['first prize in a painting contest','a new set of paints','a trip abroad','a camera'],'"... won first prize in a painting contest ..."'],['What was the prize?',['a trip to an art museum','some money','a book','a computer'],'"The prize was a trip to an art museum ..."'],['When does she practice painting?',['after she finishes her homework','before school','at lunchtime','only at weekends'],'"... every evening after she finishes her homework."']]},
+ {id:'u4r5',title:'Music around the world',text:"People all over the world love music, but music is different from country to country. In Spain, many people play the guitar and dance flamenco. In Scotland, people play the bagpipes at festivals and weddings. In Indonesia, the gamelan is very popular. It is a group of instruments, mostly drums and gongs. In Viet Nam, we have many traditional instruments, such as the dan bau, which has only one string. Although music is different everywhere, it always brings people together.",
+  q:[['What do many people in Spain play?',['the guitar','the bagpipes','the gamelan','the dan bau'],'"In Spain, many people play the guitar ..."'],['When do Scottish people play the bagpipes?',['at festivals and weddings','at school','every morning','at football matches'],'"... at festivals and weddings."'],['What is the gamelan mostly made of?',['drums and gongs','guitars','pianos','violins'],'"... mostly drums and gongs."'],['How many strings does the dan bau have?',['one','two','four','six'],'"... which has only one string."'],['What is the main idea of the text?',['Music is different in each country but brings people together.','Spanish music is the best.','Viet Nam has no traditional instruments.','Only young people love music.'],'Câu đầu và câu cuối nêu ý chính.']]}
+],
+ordw:[
+ 'My sister is not as tall as my mother.',
+ 'Pop music is very popular with teenagers.',
+ 'Would you like to go to the art gallery?',
+ 'My brother started playing the drums last year.',
+ 'Her painting looks the same as mine.',
+ 'I prefer classical music to rock music.',
+ 'The concert will start at seven thirty.'
+],
+ordp:[
+ [['My cousin Nam loves photography.','He got his first camera on his tenth birthday.','Since then, he has taken thousands of photos.','Most of them are photos of birds and flowers.','Next month, some of his photos will be in a school exhibition.'],['01324','02134','10234'],'"Nam loves photography" → "his first camera" → "Since then" → "Most of them" → "Next month".'],
+ [['Yesterday, my class went to the theater.','We watched a play about a poor farmer.','The actors were really good.','At the end, everyone stood up and clapped.','I want to go to the theater again soon.'],['02134','01324','10234'],'Kể theo trình tự: đi xem → xem gì → diễn viên → kết thúc → mong muốn.'],
+ [['Mai wants to learn the piano.','However, a piano is very expensive.','So her parents bought her a small keyboard.','She practices on it every day.','Now she can play some simple songs.'],['01324','02134','10234'],'"wants" → "However, expensive" → "So ... keyboard" → "practices on it" → "Now".'],
+ [['There is a famous water puppet theater in Hanoi.','It is near Hoan Kiem Lake.','Every day, it has several shows for tourists.','Each show lasts about fifty minutes.','The tickets are not very expensive.'],['02134','01324','10234'],'Giới thiệu nhà hát → vị trí → các buổi diễn → mỗi buổi → giá vé.'],
+ [['Our school held a talent show last Friday.','Many students took part in it.','Some sang songs, and others played instruments.','My friend Linh danced a traditional dance.','She won the first prize.'],['01324','02134','10234'],'"talent show" → "Many students took part" → "Some ... others" → "Linh danced" → "She won".'],
+ [['I have a new hobby.','I started drawing cartoons two months ago.','I draw my family and friends as funny animals.','They all laugh when they see my drawings.','I hope to make a comic book one day.'],['02134','01324','10234'],'Giới thiệu sở thích → bắt đầu khi nào → vẽ gì → mọi người phản ứng → mơ ước.'],
+ [['Beethoven was a famous German composer.','He started to lose his hearing when he was about thirty.','Later, he became completely deaf.','However, he continued to compose music.','Some of his best works were written when he could not hear.'],['01324','02134','10234'],'Giới thiệu → bắt đầu mất thính lực → điếc hẳn → However vẫn sáng tác → tác phẩm hay nhất.']
 ]
 });
 
