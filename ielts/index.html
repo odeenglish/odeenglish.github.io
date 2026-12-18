@@ -442,6 +442,34 @@ body:not(.ingame) .gm{border:0;border-radius:6px;background:#fdf3dc;color:#8a5a0
 @media (max-width:520px){.lb .sv small:first-child{display:none}}
 .lbjoin{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;background:#1b1f4b;color:#fff;border-radius:14px;padding:14px 16px}.lbjoin button{min-height:40px}
 @media (max-width:430px){.acct .an{display:none}}
+
+/* bảng xếp hạng: bục vinh quang top 3 */
+.myrk{background:#1b1f4b;color:#fff;border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:14.5px}.myrk b{color:#f2b233}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin:8px 0 18px;padding:26px 12px 0;border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,#2c3270 0%,#1b1f4b 70%);overflow:hidden;position:relative}
+.podium:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(242,178,51,.10) 0 8deg,transparent 8deg 22deg);pointer-events:none}
+.pd{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;animation:pdUp .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--d)}
+@keyframes pdUp{from{transform:translateY(40px);opacity:0}}
+.pd .av{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 24px "Be Vietnam Pro",Inter,sans-serif;color:#1b1f4b;background:#c9cde0;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.pd.p1 .av{width:76px;height:76px;font-size:30px;background:linear-gradient(145deg,#ffe08a,#f2b233);border-color:#fff6d6;box-shadow:0 0 0 6px rgba(242,178,51,.25),0 8px 24px rgba(0,0,0,.4)}
+.pd.p2 .av{background:linear-gradient(145deg,#f1f3fa,#b9bed6)}.pd.p3 .av{background:linear-gradient(145deg,#f6d2b0,#d08a52)}
+.pd .crown{position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:26px;animation:crown 2.4s ease-in-out infinite}
+@keyframes crown{50%{transform:translateX(-50%) rotate(8deg) translateY(-3px)}}
+.pd .md{position:absolute;bottom:-6px;right:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter,sans-serif;background:#1b1f4b;color:#f2b233;border:2px solid #f2b233}
+.pd .pn{margin-top:10px;font-weight:700;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd .pn em{font-style:normal;color:#f2b233;font-weight:500}
+.pd .pv{font:800 20px "Be Vietnam Pro",Inter,sans-serif;color:#f2b233}.pd .pv small{font:500 12px Inter,sans-serif;color:#c9cce6}
+.pd .ps{font-size:11.5px;color:#c9cce6;margin-top:2px}
+.pd .ped{margin-top:10px;width:100%;border-radius:10px 10px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);border-bottom:0}
+.pd.p1 .ped{height:92px;background:linear-gradient(180deg,rgba(242,178,51,.55),rgba(242,178,51,.12));border-color:rgba(242,178,51,.6)}.pd.p2 .ped{height:64px}.pd.p3 .ped{height:44px}
+.pd.me .av{outline:3px solid #f2b233;outline-offset:3px}
+.lb .av2{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:#eef0f8;color:#1b1f4b}
+@media(max-width:430px){.pd .av{width:48px;height:48px;font-size:20px}.pd.p1 .av{width:62px;height:62px;font-size:26px}.pd .pv{font-size:17px}.pd .pn{font-size:12.5px}}
+/* chọn chương trình */
+.progsw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.progsw>span{font-size:13px;font-weight:600;color:#5a5f80;margin-right:2px}
+.progsw a{display:flex;flex-direction:column;padding:8px 16px;border-radius:12px;border:1.5px solid #e2e4ef;background:#fff;color:#1b1f4b;text-decoration:none;font-weight:700;font-size:14.5px;line-height:1.2}
+.progsw a small{font-weight:500;font-size:11.5px;color:#8a8fae}
+.progsw a.on{background:#1b1f4b;border-color:#1b1f4b;color:#fff}.progsw a.on small{color:#f2b233}
+.progsw a:not(.on):hover{border-color:#f2b233}
 </style>
 </head>
 <body data-lay="c">
@@ -453,13 +481,12 @@ const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAACWCAYAAADzChIIAA
 const CARDS=[{"word": "traffic jam", "ipa": "/ˈtræfɪk dʒæm/", "mean": "tắc đường, kẹt xe", "ex": "We were late because of a traffic jam.", "exVi": "Chúng tôi bị muộn vì kẹt xe."}, {"word": "road sign", "ipa": "/ˈroʊd saɪn/", "mean": "biển báo giao thông", "ex": "Always look at the road signs.", "exVi": "Hãy luôn nhìn biển báo giao thông."}, {"word": "traffic light", "ipa": "/ˈtræfɪk laɪt/", "mean": "đèn giao thông", "ex": "Stop when the traffic light is red.", "exVi": "Hãy dừng lại khi đèn giao thông màu đỏ."}, {"word": "sidewalk", "ipa": "/ˈsaɪdwɔːk/", "mean": "vỉa hè", "ex": "Pedestrians should walk on the sidewalk.", "exVi": "Người đi bộ nên đi trên vỉa hè."}, {"word": "crosswalk", "ipa": "/ˈkrɔːswɔːk/", "mean": "vạch kẻ đường cho người đi bộ", "ex": "Cross the street at the crosswalk.", "exVi": "Hãy sang đường ở vạch kẻ cho người đi bộ."}, {"word": "bike lane", "ipa": "/ˈbaɪk leɪn/", "mean": "làn đường cho xe đạp", "ex": "I ride in the bike lane every morning.", "exVi": "Sáng nào tôi cũng đi trong làn đường xe đạp."}, {"word": "vehicle", "ipa": "/ˈviːəkl/", "mean": "xe cộ, phương tiện giao thông", "ex": "There are many vehicles on the road at rush hour.", "exVi": "Có rất nhiều xe cộ trên đường vào giờ cao điểm."}, {"word": "passenger", "ipa": "/ˈpæsɪndʒər/", "mean": "hành khách", "ex": "The bus has forty passengers.", "exVi": "Xe buýt có bốn mươi hành khách."}, {"word": "helmet", "ipa": "/ˈhelmɪt/", "mean": "mũ bảo hiểm", "ex": "Always wear a helmet on a motorbike.", "exVi": "Luôn đội mũ bảo hiểm khi đi xe máy."}, {"word": "distance", "ipa": "/ˈdɪstəns/", "mean": "khoảng cách", "ex": "The distance from my house to school is 2 kilometers.", "exVi": "Khoảng cách từ nhà tôi đến trường là 2 ki-lô-mét."}, {"word": "ride", "ipa": "/raɪd/", "mean": "đi, lái (xe đạp, xe máy)", "ex": "I ride my bike to school every day.", "exVi": "Ngày nào tôi cũng đạp xe đến trường."}, {"word": "parking lot", "ipa": "/ˈpɑːrkɪŋ lɑːt/", "mean": "bãi đỗ xe", "ex": "My dad parks his car in the parking lot.", "exVi": "Bố tôi đỗ xe ô tô ở bãi đỗ xe."}, {"word": "traffic rule", "ipa": "/ˈtræfɪk ruːl/", "mean": "luật giao thông", "ex": "Everyone must obey traffic rules.", "exVi": "Mọi người phải tuân theo luật giao thông."}, {"word": "obey", "ipa": "/oʊˈbeɪ/", "mean": "tuân theo, chấp hành", "ex": "We should obey traffic rules.", "exVi": "Chúng ta nên tuân theo luật giao thông."}, {"word": "road user", "ipa": "/ˈroʊd ˌjuːzər/", "mean": "người tham gia giao thông", "ex": "All road users should be careful.", "exVi": "Mọi người tham gia giao thông nên cẩn thận."}, {"word": "pedestrian", "ipa": "/pəˈdestriən/", "mean": "người đi bộ", "ex": "Pedestrians should cross at the crosswalk.", "exVi": "Người đi bộ nên sang đường ở vạch kẻ."}, {"word": "seat belt", "ipa": "/ˈsiːt belt/", "mean": "dây an toàn", "ex": "Fasten your seat belt in the car.", "exVi": "Hãy thắt dây an toàn khi ngồi ô tô."}, {"word": "fasten", "ipa": "/ˈfæsn/", "mean": "thắt, cài", "ex": "Please fasten your seat belt.", "exVi": "Vui lòng thắt dây an toàn."}, {"word": "safety", "ipa": "/ˈseɪfti/", "mean": "sự an toàn", "ex": "Road safety is very important.", "exVi": "An toàn giao thông rất quan trọng."}, {"word": "rush hour", "ipa": "/ˈrʌʃ ˌaʊər/", "mean": "giờ cao điểm", "ex": "The streets are crowded at rush hour.", "exVi": "Đường phố đông đúc vào giờ cao điểm."}, {"word": "accident", "ipa": "/ˈæksɪdənt/", "mean": "tai nạn", "ex": "There was an accident near my school yesterday.", "exVi": "Hôm qua có một vụ tai nạn gần trường tôi."}, {"word": "dangerous", "ipa": "/ˈdeɪndʒərəs/", "mean": "nguy hiểm", "ex": "Playing on the street is dangerous.", "exVi": "Chơi trên đường rất nguy hiểm."}, {"word": "fine", "ipa": "/faɪn/", "mean": "tiền phạt; phạt tiền", "ex": "He paid a fine because he didn't wear a helmet.", "exVi": "Anh ấy bị phạt tiền vì không đội mũ bảo hiểm."}, {"word": "crowded", "ipa": "/ˈkraʊdɪd/", "mean": "đông đúc, chật chội", "ex": "The bus was very crowded this morning.", "exVi": "Sáng nay xe buýt rất đông."}];
 /* ---------- NỘI DUNG ---------- */
 const UNITS=[
- {n:1,name:"Hobbies",open:true},{n:2,name:"Healthy living",open:true},{n:3,name:"Community service",open:true},
- {n:103,label:"Ôn tập",name:"Unit 1–3",open:true,rev:1},
- {n:4,name:"Music and arts",open:true},{n:5,name:"Food and drink",open:true},{n:6,name:"A visit to a school",open:true},
- {n:106,label:"Ôn tập",name:"Unit 1–6",open:true,rev:1},
- {n:7,name:"Traffic",open:true}
+ {n:1,label:'Round 1',name:'Hobbies',open:true},{n:2,label:'Round 2',name:'Healthy living',open:true},{n:3,label:'Round 3',name:'Community service',open:true},
+ {n:4,label:'Round 4',name:'Music and arts',open:true},{n:5,label:'Round 5',name:'Food and drink',open:true},{n:6,label:'Round 6',name:'A visit to a school',open:true},
+ {n:7,label:'Round 7',name:'Traffic',open:true}
 ];
-const uLab=u=>u.label||'Unit '+u.n;
+const uLab=u=>u.label||'Round '+u.n;
+const SK='r',PROG='ielts',PROGS=[{id:'lop7',name:'Tiếng Anh lớp 7',sub:'Global Success',href:'../luyen-tap/'},{id:'ielts',name:'IELTS',sub:'Giai đoạn 1',href:'../ielts/'}];
 const TOT='pi';
 const PAGE='https://www.facebook.com/share/1CTk12ptsx/';
 const CTA=()=>`<a class="cta" href="${PAGE}" target="_blank" rel="noopener"><img class="ci" src="${LOGO}" alt="ODE English"><span><b>Học tiếng Anh cùng ODE English</b>Lớp nhỏ tại Ô Diên và online: THCS, THPT, ôn thi vào 10, IELTS, giao tiếp. Nhắn tin Page để học thử.</span><em>Nhắn tin</em></a>`;
@@ -842,6 +869,181 @@ ordp:[
  [['Last year, my sister took up making pottery.','At first, she found it very difficult.','Her bowls often broke, and she wanted to give up.','However, her teacher encouraged her to keep trying.','Now she can make beautiful vases and cups.'],['02134','01324','01243'],'"took up" → "At first" khó → bát hay vỡ → "However" cô giáo động viên → "Now" làm được.'],
  [['Horse riding is an exciting hobby.','However, it can also be dangerous for beginners.','For this reason, you should always wear a helmet.','You should also learn from a good teacher.','Then you will feel safe and enjoy every ride.'],['02134','01324','10234'],'"exciting" → "However ... dangerous" → "For this reason" → "also" (thêm lời khuyên) → "Then" (kết quả).'],
  [['Tom and his dad both love board games.','They play chess together every Sunday evening.','His dad usually wins because he is a good player.','But last week, Tom won for the first time.','He was so happy that he could not sleep that night.'],['02134','01324','10234'],'"Tom and his dad" → "They" → "His dad usually wins" → "But last week" Tom thắng → vui đến mất ngủ.']
+]
+});
+
+addEX(1,{
+listen:[
+ {id:'u1s13',l:[["F","What's your hobby, Minh?"],["M","I collect coins. I have coins from fifteen countries."]],q:"How many countries are Minh's coins from?",o:["fifteen","fifty","five","fourteen"],why:"\"... coins from <b>fifteen</b> countries.\""},
+ {id:'u1s14',l:[["M","Does your sister like gardening?"],["F","Yes. She grows tomatoes and roses on our balcony."]],q:"Where does the sister grow plants?",o:["on the balcony","in the park","at school","in the yard"],why:"\"... on our <b>balcony</b>.\""},
+ {id:'u1s15',l:[["F","When did you start making models, Tom?"],["M","When I was eight. My dad taught me."]],q:"Who taught Tom to make models?",o:["his dad","his mom","his teacher","his brother"],why:"\"<b>My dad</b> taught me.\""},
+ {id:'u1s16',l:[["A","The school photography club meets every Tuesday at four fifteen. Bring your camera or your phone."]],q:"When does the photography club meet?",o:["every Tuesday at 4:15","every Thursday at 4:15","every Tuesday at 5:40","every Monday at 4:50"],why:"\"... every <b>Tuesday at four fifteen</b>.\""},
+ {id:'u1s17',l:[["M","Why do you like horse riding, Lan?"],["F","Because it makes me feel free, and I love animals."]],q:"Why does Lan like horse riding?",o:["It makes her feel free.","It's cheap.","Her friends do it.","It's easy."],why:"\"... it makes me <b>feel free</b> ...\""},
+ {id:'u1s18',l:[["F","How often do you play board games?"],["M","Every Saturday evening with my family. We usually play chess."]],q:"What game does the family usually play?",o:["chess","cards","monopoly","video games"],why:"\"We usually play <b>chess</b>.\""},
+ {id:'u1s19',l:[["M","Do you like jogging, Mai?"],["F","No, I don't. I find it boring. I prefer swimming."]],q:"What does Mai prefer?",o:["swimming","jogging","cycling","dancing"],why:"\"I prefer <b>swimming</b>.\""},
+ {id:'u1s20',l:[["F","Is carving wood difficult?"],["M","Yes, it is. You need to be very careful and patient."]],q:"What do you need to carve wood?",o:["to be careful and patient","a lot of money","a big garden","a computer"],why:"\"... very <b>careful and patient</b>.\""},
+ {id:'u1s21',l:[["M","What do you do in your free time, Hoa?"],["F","I read comics and sometimes I draw my own."]],q:"What does Hoa read in her free time?",o:["comics","newspapers","novels","magazines"],why:"\"I read <b>comics</b> ...\""},
+ {id:'u1s22',l:[["F","My brother hates getting up early, but he gets up at five every Sunday."],["M","Why?"],["F","To go fishing with our grandpa."]],q:"Why does the brother get up early on Sundays?",o:["to go fishing","to go to school","to go jogging","to do homework"],why:"\"<b>To go fishing</b> with our grandpa.\""},
+ {id:'u1s23',l:[["M","How much time do you spend on your hobby every day?"],["F","About an hour, after I finish my homework."]],q:"How long does the girl spend on her hobby every day?",o:["about an hour","about two hours","thirty minutes","all day"],why:"\"<b>About an hour</b> ...\""},
+ {id:'u1s24',l:[["A","Our pottery class is for children from eight to fourteen. Each class costs one hundred thousand dong."]],q:"How much is each pottery class?",o:["100,000 dong","10,000 dong","80,000 dong","140,000 dong"],why:"\"... costs <b>one hundred thousand</b> dong.\""},
+ {id:'u1s25',l:[["F","What will you do with your eggshell paintings?"],["M","I'll give them to my friends as birthday presents."]],q:"What will the boy do with his paintings?",o:["give them as presents","sell them","keep them","put them in a museum"],why:"\"I'll <b>give them</b> to my friends as birthday presents.\""}
+],
+sign:[
+ ['b','CHESS CLUB',['Room 12 · Fridays 4 p.m.','All levels welcome'],["Beginners can join the chess club.","Only good players can join.","The club meets on Monday.","The club is in Room 21."],"All levels welcome = mọi trình độ đều được."],
+ ['y','GARDENING DAY',['Bring your own gloves'],["You should bring gloves.","Gloves are free.","You can't wear gloves.","You can buy plants here."],"Bring your own = tự mang theo."],
+ ['r','NO SKATEBOARDING',['in the park'],["You can't skateboard in the park.","You can buy skateboards here.","Skateboarding lessons are free.","The park is for skateboarders."],"NO SKATEBOARDING = cấm trượt ván."],
+ ['b','MODEL MAKING CLASS',['Saturday 9–11 a.m.','Free for members'],["Members don't pay for the class.","The class is in the afternoon.","Everyone pays for the class.","The class lasts one hour."],"Free for members = miễn phí cho thành viên."],
+ ['y','HORSE RIDING',['Children under 10 must ride with an adult'],["An eight-year-old must ride with a grown-up.","Children can't ride horses.","Adults can't ride.","Riding is free for children."],"under 10 = dưới 10 tuổi."],
+ ['b','STAMP FAIR',['Buy · Sell · Swap','Sunday, City Library'],["People can exchange stamps at the fair.","The fair is at a school.","You can only buy stamps.","The fair is on Saturday."],"Swap = trao đổi."],
+ ['r','DO NOT PICK THE FLOWERS',[''],["You mustn't take the flowers.","You can buy flowers here.","Flowers are free.","You should water the flowers."],"pick = hái."],
+ ['b','PHOTO CONTEST',['Theme: My hobby','Deadline: 30 June'],["Your photos must be about your hobby.","The theme is your family.","You can send photos in July.","There is no prize."],"Theme = chủ đề; Deadline = hạn chót."],
+ ['y','SWIMMING POOL',['Shower before swimming'],["You must take a shower before you swim.","You can't take a shower here.","Swimming is not allowed.","You should shower only after swimming."],"Shower = tắm vòi sen."],
+ ['b','POTTERY WORKSHOP',['Make your own cup!','Price: 150,000 đ'],["You can make a cup by yourself.","Cups are free.","You can only buy cups.","The workshop is free."],"Make your own = tự làm."],
+ ['r','QUIET',['Reading room'],["You should be quiet in the reading room.","You can talk loudly here.","You can play music here.","This is a music room."],"QUIET = giữ yên lặng."],
+ ['y','BIKE HIRE',['20,000 đ per hour'],["You can rent a bike for 20,000 dong an hour.","Bikes are free.","You can buy a bike for 20,000 dong.","Bikes are for children only."],"Bike hire = cho thuê xe đạp."],
+ ['b','DANCE CLASS',['Mondays & Wednesdays · 6 p.m.'],["The dance class is twice a week.","The dance class is every day.","The class is in the morning.","The class is on Friday."],"Mondays & Wednesdays = 2 buổi/tuần."],
+ ['r','PLEASE DO NOT FEED',['the ducks'],["You mustn't give food to the ducks.","You can buy ducks here.","The ducks are hungry, so feed them.","Duck food is free."],"feed = cho ăn."]
+],
+phon:[
+ ['h<u>o</u>rse','h<u>o</u>bby','sh<u>o</u>p','p<u>o</u>t','<b>horse</b> đọc /ɔːr/, các từ kia /ɑː/.'],
+ ['m<u>a</u>p','g<u>a</u>rden','c<u>a</u>rve','f<u>a</u>rm','<b>map</b> đọc /æ/, các từ kia /ɑːr/.'],
+ ['enjoy<u>s</u>','collect<u>s</u>','make<u>s</u>','skate<u>s</u>','<b>enjoys</b> đọc /z/, các từ kia /s/.'],
+ ['play<u>s</u>','danc<u>es</u>','watch<u>es</u>','arrang<u>es</u>','<b>plays</b> đọc /z/, các từ kia /ɪz/.'],
+ ['b<u>oa</u>rd','b<u>oa</u>t','r<u>oa</u>d','c<u>oa</u>t','<b>board</b> đọc /ɔːr/, các từ kia /oʊ/.'],
+ ['<u>c</u>ycle','<u>c</u>ollect','<u>c</u>arve','<u>c</u>amping','<b>cycle</b> đọc /s/, các từ kia /k/.'],
+ ['h<u>a</u>ve','pl<u>ay</u>','m<u>a</u>ke','sk<u>a</u>te','<b>have</b> đọc /æ/, các từ kia /eɪ/.'],
+ ['fr<u>ie</u>nd','f<u>ie</u>ld','p<u>ie</u>ce','bel<u>ie</u>ve','<b>friend</b> đọc /e/, các từ kia /iː/.'],
+ ['<u>w</u>rite','<u>w</u>ood','<u>w</u>ater','<u>w</u>eekend','<b>write</b> có w câm, các từ kia đọc /w/.'],
+ ['h<u>ea</u>lthy','r<u>ea</u>ding','t<u>ea</u>m','sp<u>ea</u>k','<b>healthy</b> đọc /e/, các từ kia /iː/.'],
+ ['gr<u>ow</u>','fl<u>ow</u>er','t<u>ow</u>n','d<u>ow</u>n','<b>grow</b> đọc /oʊ/, các từ kia /aʊ/.'],
+ ['danc<u>ed</u>','enjoy<u>ed</u>','play<u>ed</u>','arrang<u>ed</u>','<b>danced</b> đọc /t/, các từ kia /d/.'],
+ ['<u>th</u>ink','<u>th</u>ese','<u>th</u>ose','<u>th</u>em','<b>think</b> đọc /θ/, các từ kia /ð/.']
+],
+stress:[
+ ['collect','hobby','garden','model','<b>collect</b> nhấn âm 2, các từ kia âm 1.'],
+ ['gardening','arranging','collecting','unusual','<b>gardening</b> nhấn âm 1, các từ kia âm 2.'],
+ ['patient','enjoy','dislike','begin','<b>patient</b> nhấn âm 1, các từ kia âm 2.'],
+ ['fragile','unique','canoe','balloon','<b>fragile</b> nhấn âm 1, các từ kia âm 2.'],
+ ['important','interesting','difficult','popular','<b>important</b> nhấn âm 2, các từ kia âm 1.'],
+ ['detest','mountain','pottery','riding','<b>detest</b> nhấn âm 2, các từ kia âm 1.'],
+ ['beautiful','photography','activity','creative','<b>beautiful</b> nhấn âm 1, các từ kia âm 2.'],
+ ['valuable','expensive','amazing','exciting','<b>valuable</b> nhấn âm 1, các từ kia âm 2.'],
+ ['relax','surfing','skating','cycling','<b>relax</b> nhấn âm 2, các từ kia âm 1.'],
+ ['hobby','perhaps','because','about','<b>hobby</b> nhấn âm 1, các từ kia âm 2.'],
+ ['event','cardboard','eggshell','sculpture','<b>event</b> nhấn âm 2, các từ kia âm 1.'],
+ ['continue','different','favorite','family','<b>continue</b> nhấn âm 2, các từ kia âm 1.'],
+ ['jogging','alone','again','agree','<b>jogging</b> nhấn âm 1, các từ kia âm 2.'],
+ ['television','information','education','competition','<b>television</b> nhấn âm 1, các từ kia âm 3.']
+],
+vocab:[
+ ['My brother likes ___ models of ships.',['making','doing','playing','going'],'<b>make models</b> = làm mô hình.'],
+ ['Do you ___ a lot of time on your hobby?',['spend','take','pass','do'],'<b>spend</b> time on sth = dành thời gian cho.'],
+ ['Chess is a ___ game. You play it on a board.',['board','ball','water','card'],'Cờ vua là <b>board game</b>.'],
+ ['My sister is good at ___ flowers. Her vases always look beautiful.',['arranging','carving','collecting','riding'],'<b>arrange flowers</b> = cắm hoa.'],
+ ['Doing yoga helps me ___ after a long day.',['relax','collect','carve','share'],'<b>relax</b> = thư giãn.'],
+ ['He ___ his hobby with his son. They both love fishing.',['shares','gives','takes','makes'],'<b>share</b> a hobby with = có chung sở thích với.'],
+ ['Stamp collecting is an ___ hobby. You can learn about other countries.',['educational','fragile','lazy','boring'],'Học được nhiều → <b>educational</b>.'],
+ ['I go ___ in the mountains with my dad.',['camping','gardening','dancing','painting'],'<b>go camping</b> = đi cắm trại.'],
+ ['She made a ___ of an old house from cardboard.',['model','stamp','coin','doll'],'a <b>model</b> = mô hình.'],
+ ['My hobby is ___. I have taken hundreds of photos.',['photography','pottery','gardening','skating'],'Chụp ảnh = <b>photography</b>.'],
+ ['Carving eggshells is an ___ hobby. Not many people do it.',['unusual','usual','easy','common'],'Ít người làm → <b>unusual</b> (khác thường).']
+],
+gram:[
+ ['My father ___ fishing at weekends.',['goes','go','going','is go'],'Chủ ngữ số ít → <b>goes</b>.'],
+ ['I don\'t like ___ dishes after dinner.',['washing','wash','washed','to washing'],'like + <b>V-ing</b>.'],
+ ['Lan ___ playing the guitar. She never plays it.',['doesn\'t like','don\'t like','isn\'t like','not likes'],'Chủ ngữ số ít, phủ định → <b>doesn\'t like</b>.'],
+ ['They ___ in the park every morning.',['jog','jogs','jogging','is jog'],'They + V nguyên mẫu: <b>jog</b>.'],
+ ['What ___ your brother do in his free time?',['does','do','is','are'],'Chủ ngữ số ít → <b>does</b>.'],
+ ['My mom loves ___ cakes for the family.',['making','make','made','makes'],'love + <b>V-ing</b>.'],
+ ['We ___ English on Monday and Thursday.',['have','has','having','are have'],'We + <b>have</b>.'],
+ ['"How often do you go swimming?" – "___"',['Twice a week.','At the pool.','With my friends.','For two hours.'],'How often → tần suất: <b>Twice a week.</b>'],
+ ['"Do you like gardening?" – "___"',['Yes, I do. I love it.','Yes, I like.','Yes, I am.','Yes, I does.'],'Do you ...? → <b>Yes, I do.</b>'],
+ ['"I think collecting stamps is boring." – "___"',['I don\'t agree. It\'s interesting.','Yes, please.','You\'re welcome.','Never mind.'],'Bày tỏ không đồng ý.'],
+ ['Mai and her sister ___ the same hobby.',['have','has','having','is having'],'Chủ ngữ số nhiều → <b>have</b>.']
+],
+err:[
+ ['My sister [A:enjoy] [B:listening] [C:to] [D:music].','A','Chủ ngữ số ít → <b>enjoys</b>.'],
+ ['I [A:love] [B:collect] [C:stamps] from [D:other countries].','B','love + <b>collecting</b>.'],
+ ['[A:Do] your brother [B:like] [C:playing] [D:chess]?','A','Chủ ngữ số ít → <b>Does</b>.'],
+ ['They [A:doesn\'t] [B:go] [C:camping] in [D:winter].','A','They → <b>don\'t</b>.'],
+ ['Nam [A:hates] [B:to getting] up [C:early] [D:on] Sundays.','B','hate + <b>getting</b>.'],
+ ['My hobby [A:are] [B:making] [C:models] of [D:planes].','A','My hobby (số ít) → <b>is</b>.'],
+ ['She [A:spends] two hours [B:in] [C:gardening] [D:every] weekend.','B','spend time + V-ing (không có in): <b>spends two hours gardening</b>.'],
+ ['We [A:often] [B:goes] [C:fishing] [D:with] our grandpa.','B','We → <b>go</b>.'],
+ ['Carving eggshells [A:is] [B:very] [C:difficulty] [D:hobby].','C','Thiếu "a" và cần tính từ: <b>a very difficult</b> hobby.'],
+ ['[A:How] [B:often] [C:do] she [D:play] the piano?','C','she → <b>does</b>.'],
+ ['My mom [A:doesn\'t] [B:likes] [C:watching] [D:horror films].','B','doesn\'t + V: <b>like</b>.'],
+ ['I [A:started] [B:collect] coins [C:when] I [D:was] ten.','B','start + V-ing/to V: <b>collecting</b>.'],
+ ['Lan [A:is] [B:good] [C:on] [D:drawing].','C','good <b>at</b>.'],
+ ['He [A:usually] [B:play] [C:badminton] [D:after] school.','B','He → <b>plays</b>.']
+],
+cue:[
+ ['My father / like / grow / vegetables.',['My father likes growing vegetables.','My father like growing vegetables.','My father likes grow vegetables.','My father likes growing vegetable.']],
+ ['Mai / not / enjoy / jog / morning.',["Mai doesn't enjoy jogging in the morning.","Mai don't enjoy jogging in the morning.","Mai doesn't enjoys jogging in the morning.","Mai doesn't enjoy jog in the morning."]],
+ ['How often / you / play / badminton?',['How often do you play badminton?','How often you play badminton?','How often does you play badminton?','How often do you plays badminton?']],
+ ['My brother / spend / two hours / day / make / models.',['My brother spends two hours a day making models.','My brother spend two hours a day making models.','My brother spends two hours a day make models.','My brother spends two hours a day to making models.']],
+ ['Collecting stamps / be / interesting / hobby.',['Collecting stamps is an interesting hobby.','Collecting stamps are an interesting hobby.','Collecting stamps is a interesting hobby.','Collect stamps is an interesting hobby.']],
+ ['I / think / gardening / good / health.',['I think gardening is good for our health.','I think gardening good for our health.','I think gardening is good at our health.','I thinks gardening is good for our health.']],
+ ['We / go / swimming / twice / week.',['We go swimming twice a week.','We go swimming twice the week.','We goes swimming twice a week.','We go swim twice a week.']],
+ ['She / hate / do / housework.',['She hates doing housework.','She hate doing housework.','She hates do housework.','She hates doing a housework.']],
+ ['What / your sister / do / free time?',['What does your sister do in her free time?','What do your sister do in her free time?','What does your sister do on her free time?','What your sister does in her free time?']],
+ ['My grandpa / be / good / carve / wood.',['My grandpa is good at carving wood.','My grandpa is good in carving wood.','My grandpa good at carving wood.','My grandpa is good at carve wood.']],
+ ['They / not / play / video games / weekdays.',["They don't play video games on weekdays.","They doesn't play video games on weekdays.","They don't play video games in weekdays.","They not play video games on weekdays."]],
+ ['Horse riding / be / popular / Mongolia.',['Horse riding is popular in Mongolia.','Horse riding are popular in Mongolia.','Horse riding is popular at Mongolia.','Horse riding popular in Mongolia.']],
+ ['I / want / take up / new hobby / this year.',['I want to take up a new hobby this year.','I want take up a new hobby this year.','I want to take up new hobby this year.','I wants to take up a new hobby this year.']],
+ ['Lan / share / hobby / her mother.',['Lan shares her hobby with her mother.','Lan share her hobby with her mother.','Lan shares her hobby to her mother.','Lan shares hobby with her mother.']],
+ ['Building dollhouses / need / patience.',['Building dollhouses needs patience.','Building dollhouses need patience.','Build dollhouses needs patience.','Building dollhouses needs patient.']]
+],
+same:[
+ ['I like playing chess very much.',['I love playing chess.','I hate playing chess.','I don\'t like playing chess.','I never play chess.']],
+ ['My brother is a good photographer.',['My brother takes good photos.','My brother doesn\'t take photos.','My brother is bad at photography.','My brother likes cameras.']],
+ ['Nam doesn\'t like getting up early.',['Nam dislikes getting up early.','Nam loves getting up early.','Nam always gets up early.','Nam enjoys getting up early.']],
+ ['Lan plays badminton every day.',['Lan plays badminton daily.','Lan sometimes plays badminton.','Lan never plays badminton.','Lan played badminton yesterday.']],
+ ['My father and I both like fishing.',['My father and I share the same hobby.','My father likes fishing, but I don\'t.','I don\'t like fishing.','My father hates fishing.']],
+ ['Gardening is my hobby.',['I like gardening in my free time.','I don\'t like gardening.','My hobby is cooking.','I have no free time.']],
+ ['She goes swimming on Monday, Wednesday and Friday.',['She goes swimming three times a week.','She goes swimming once a week.','She goes swimming every day.','She never goes swimming.']],
+ ['It takes me an hour a day to practice the piano.',['I spend an hour a day practicing the piano.','I spend a day practicing the piano.','I don\'t practice the piano.','The piano takes an hour to move.']],
+ ['Mai is good at drawing.',['Mai draws well.','Mai draws badly.','Mai doesn\'t draw.','Mai is bad at drawing.']],
+ ['Let\'s go cycling this weekend.',['Why don\'t we go cycling this weekend?','We went cycling last weekend.','Do you go cycling every weekend?','I don\'t like cycling.']],
+ ['Making models is more difficult than collecting coins.',['Collecting coins is easier than making models.','Collecting coins is more difficult than making models.','Making models is easy.','Collecting coins is as difficult as making models.']],
+ ['My mom started arranging flowers five years ago.',['My mom took up flower arranging five years ago.','My mom stopped arranging flowers five years ago.','My mom will arrange flowers in five years.','My mom never arranges flowers.']],
+ ['My sister isn\'t interested in skating.',['My sister doesn\'t like skating.','My sister loves skating.','My sister is a good skater.','My sister skates every day.']],
+ ['How often do you go camping?',['How many times do you go camping?','Where do you go camping?','Who do you go camping with?','Why do you go camping?']],
+ ['Playing sports keeps us fit.',['We stay healthy when we play sports.','Sports are boring.','We get tired from sports.','We don\'t need sports.']]
+],
+cloze:[
+ {id:'u1c3',title:'My unusual hobby',text:"My hobby is a bit unusual. I (1)___ old keys. I started my collection two years ago (2)___ my grandfather gave me ten old keys. Now I have more than two hundred keys of different (3)___ and colors. Some of them are very old. I keep them in a big wooden box. My friends think my hobby is strange, but I find it very (4)___. In the future, I want to (5)___ my collection at a school exhibition.",
+  g:[[['collect','collects','collecting','collected'],'I + V hiện tại đơn: <b>collect</b>.'],[['when','because','so','but'],'<b>when</b> = khi.'],[['sizes','size','sized','sizing'],'different + danh từ số nhiều: <b>sizes</b>.'],[['interesting','interested','interest','interestingly'],'find sth + tính từ (-ing): <b>interesting</b>.'],[['show','see','look','watch'],'<b>show</b> = trưng bày.']]},
+ {id:'u1c4',title:'Gardening with Grandma',text:"Every weekend, I help my grandma (1)___ her garden. We grow vegetables like cabbage, carrots and tomatoes. We also have some flowers. I (2)___ the plants every afternoon, and my grandma picks the ripe vegetables. Gardening is hard work, (3)___ I love it. It helps me keep (4)___, and I learn a lot about plants. Also, the vegetables from our garden are fresh and (5)___ than the ones from the market.",
+  g:[[['in','on','at','for'],'help sb <b>in</b> the garden.'],[['water','waters','watering','to water'],'I + V: <b>water</b>.'],[['but','so','and','because'],'Ý trái ngược: <b>but</b>.'],[['fit','fitness','fitly','fitting'],'keep + tính từ: <b>fit</b>.'],[['tastier','tasty','more tasty','tastiest'],'So sánh hơn + than: <b>tastier</b>.']]},
+ {id:'u1c5',title:'Board games night',text:"In my family, Friday night is board games night. After dinner, we turn (1)___ the TV and sit around the table. My favorite game is chess, but my little sister (2)___ snakes and ladders because it is easy. My father is very good (3)___ chess, so he usually wins. We play for about two hours. Board games help us spend time (4)___ and have fun. I think every family should (5)___ a board games night.",
+  g:[[['off','on','up','down'],'turn <b>off</b> the TV = tắt TV.'],[['prefers','prefer','preferring','is prefer'],'Chủ ngữ số ít: <b>prefers</b>.'],[['at','in','on','with'],'good <b>at</b>.'],[['together','alone','apart','away'],'spend time <b>together</b>.'],[['have','has','having','had'],'should + V: <b>have</b>.']]}
+],
+read:[
+ {id:'u1r3',title:'A young stamp collector',text:"Duy is twelve, and he has collected stamps since he was seven. His grandfather gave him his first album. Now Duy has more than 1,500 stamps from sixty countries. His favorite stamps are from Japan because they have beautiful pictures of mountains and flowers. Duy says stamp collecting has taught him a lot about geography and history. Every month, he goes to a stamp club in the city center, where he swaps stamps with other collectors. He wants to visit some of the countries on his stamps one day.",
+  q:[['When did Duy start collecting stamps?',['when he was seven','when he was twelve','last year','when he was five'],'"... since he was seven."'],['Who gave him his first album?',['his grandfather','his father','his teacher','his friend'],'"His grandfather gave him his first album."'],['How many countries are his stamps from?',['sixty','fifteen','1,500','seven'],'"... from sixty countries."'],['Why does he like Japanese stamps best?',['They have beautiful pictures.','They are cheap.','They are old.','His friend is Japanese.'],'"... beautiful pictures of mountains and flowers."'],['What does he do at the stamp club?',['swap stamps','sell stamps only','make stamps','teach children'],'"... he swaps stamps with other collectors."']]},
+ {id:'u1r4',title:'Hobbies and health',text:"Hobbies are not just fun; they are also good for our health. Outdoor hobbies like cycling, swimming and gardening help us stay fit. Quiet hobbies like reading, drawing or knitting help us relax and feel less stressed. Some hobbies, like playing chess, are good for the brain because they make us think carefully. Doctors say that people who have a hobby are often happier than people who don't. So if you don't have a hobby yet, why not take one up today?",
+  q:[['What is the main idea of the text?',['Hobbies are good for our health.','Chess is the best hobby.','Doctors don\'t like hobbies.','Outdoor hobbies are dangerous.'],'Câu đầu nêu ý chính.'],['Which hobby helps us stay fit?',['cycling','reading','knitting','drawing'],'"Outdoor hobbies like cycling ... help us stay fit."'],['What do quiet hobbies help us do?',['relax','run faster','make money','sleep less'],'"... help us relax and feel less stressed."'],['Why is chess good for the brain?',['It makes us think carefully.','It is easy.','We play it outdoors.','It is quiet.'],'"... they make us think carefully."'],['According to doctors, people with a hobby are often ___.',['happier','richer','taller','busier'],'"... often happier than people who don\'t."']]},
+ {id:'u1r5',title:'Making dollhouses',text:"My aunt Linh makes dollhouses as a hobby. She started six years ago when her daughter wanted a dollhouse for her birthday. Linh couldn't find a nice one in the shops, so she made one herself from wood and cardboard. Now she makes about ten dollhouses a year. Each house takes her about a month. She makes tiny furniture, curtains and even lamps that really work. Some people want to buy her dollhouses, but she usually gives them to children in hospitals.",
+  q:[['Why did Linh make her first dollhouse?',['Her daughter wanted one.','She wanted to sell it.','Her teacher asked her.','She saw one on TV.'],'"... her daughter wanted a dollhouse ..."'],['What did she use to make it?',['wood and cardboard','plastic','glass','metal'],'"... from wood and cardboard."'],['How long does each house take?',['about a month','about a week','about a year','about a day'],'"Each house takes her about a month."'],['Which is TRUE about her dollhouses?',['Some lamps really work.','They are very big.','They have no furniture.','She sells them in shops.'],'"... even lamps that really work."'],['Who does she usually give the dollhouses to?',['children in hospitals','her friends','her students','museums'],'"... gives them to children in hospitals."']]}
+],
+ordw:[
+ 'My brother enjoys making models of planes.',
+ 'How often do you go swimming?',
+ 'I started collecting coins two years ago.',
+ 'She is very good at arranging flowers.',
+ 'Do you think gardening is a good hobby?',
+ 'We spend a lot of time playing board games.',
+ 'My father does not like getting up early.'
+],
+ordp:[
+ [['Last year, I took up a new hobby.','I started learning to play the guitar.','At first, my fingers hurt a lot.','But I practiced every day.','Now I can play some easy songs.'],['02134','01324','10234'],'Sở thích mới → học guitar → At first đau tay → But luyện mỗi ngày → Now.'],
+ [['My best friend Hoa loves cooking.','She often watches cooking videos on the Internet.','Then she tries the recipes at home.','Last week, she made a delicious chocolate cake.','Everyone in her family loved it.'],['01324','02134','10234'],'Hoa thích nấu → xem video → Then thử nấu → tuần trước làm bánh → mọi người thích.'],
+ [['Mountain climbing is an exciting hobby.','However, it can also be dangerous.','Climbers need strong bodies and good equipment.','They should never climb alone.','They should also check the weather before they go.'],['02134','01324','10234'],'Thú vị → However nguy hiểm → cần gì → không leo một mình → also kiểm tra thời tiết.'],
+ [['My grandfather has an interesting hobby.','He makes kites from bamboo and paper.','His kites have many shapes, like birds and dragons.','Every summer, he flies them with us in the field.','The children in my village love his kites.'],['01324','02134','10234'],'Sở thích ông → làm diều → diều nhiều hình → mùa hè thả cùng → trẻ con thích.'],
+ [['Many teenagers spend too much time on their phones.','This is not good for their eyes or their health.','So they should find other hobbies.','For example, they can play sports or learn to draw.','These hobbies are both fun and healthy.'],['02134','01324','10234'],'Vấn đề → hậu quả → So nên tìm sở thích khác → For example → These hobbies.'],
+ [['Nam wanted to join the school photography club.','But he didn\'t have a camera.','So he used his mother\'s old phone.','His photos of flowers were very beautiful.','The club members were surprised and welcomed him.'],['01324','02134','10234'],'Muốn vào CLB → But không có máy → So dùng điện thoại → ảnh đẹp → mọi người ngạc nhiên.'],
+ [['I have a very small hobby.','I fold paper cranes.','It only needs a square piece of paper.','I can make one in about five minutes.','So far, I have made more than three hundred cranes.'],['02134','01324','10234'],'Sở thích nhỏ → gấp hạc → chỉ cần giấy → 5 phút một con → đến nay 300 con.']
 ]
 });
 
@@ -2150,7 +2352,7 @@ ordp:[
 });
 
 const mergeEX=ns=>{const E={};ns.forEach(n=>Object.entries(EXU[n]).forEach(([k,v])=>{E[k]=(E[k]||[]).concat(v)}));return E};
-EXU[103]=mergeEX([1,2,3]);EXU[106]=mergeEX([1,2,3,4,5,6]);
+
 /* không lặp câu: ưu tiên câu chưa gặp, rồi câu gặp lâu nhất */
 const qKey=q=>q.__k||(q.__k=hh(JSON.stringify([q.t,q.q,q.s,q.tr,q.p,q.g,q.n&&q.n.h,q.o&&q.o[0],q.c&&q.c.word,q.a])));
 const seenOf=q=>((store.seen||{})[qKey(q)]||0);
@@ -2158,22 +2360,27 @@ const fresh=(a,n)=>shuffle(a).map((q,i)=>[q,seenOf(q),i]).sort((x,y)=>x[1]-y[1]|
 function markSeen(qs){store.seen=store.seen||{};let c=store.seenC||0;qs.forEach(q=>{store.seen[q.__k||qKey(q)]=++c});store.seenC=c;
  const ks=Object.keys(store.seen);if(ks.length>2500)ks.sort((x,y)=>store.seen[x]-store.seen[y]).slice(0,ks.length-2500).forEach(k=>delete store.seen[k])}
 const passOf=(a,n)=>{const ids=shuffle([...new Set(a.map(q=>q.p))]),sc=id=>Math.max(...a.filter(q=>q.p===id).map(seenOf)),ch=ids.map((id,i)=>[id,sc(id),i]).sort((x,y)=>x[1]-y[1]||x[2]-y[2]).slice(0,n).map(x=>x[0]);return ch.flatMap(id=>a.filter(q=>q.p===id))};
-const makeRounds=E=>[
- {name:'Nghe hiểu',sub:'Mỗi câu một đoạn nghe ngắn · 10 câu · 6 phút',game:'ball',make:()=>fresh(E.listen,10),time:360},
- {name:'Biển báo, thông báo',sub:'What does the sign / notice say? · 10 câu · 6 phút',game:'hoop',make:()=>fresh(E.sign,10),time:360},
- {name:'Phát âm',sub:'Phần gạch chân phát âm khác · 10 câu · 5 phút',game:'arrow',make:()=>fresh(E.phon,10),time:300},
- {name:'Trọng âm',sub:'Từ có trọng âm khác · 10 câu · 5 phút',game:'pop',make:()=>fresh(E.stress,10),time:300},
- {name:'Từ vựng',sub:'Chọn đáp án đúng · 10 câu · 5 phút',game:'bowl',make:()=>fresh(E.vocab,10),time:300},
- {name:'Ngữ pháp và giao tiếp',sub:'Chọn đáp án đúng · 10 câu · 5 phút',game:'golf',make:()=>fresh(E.gram,10),time:300},
- {name:'Tìm lỗi sai',sub:'Chọn phần gạch chân bị sai · 10 câu · 6 phút',game:'fish',make:()=>fresh(E.err,10),time:360},
- {name:'Câu từ gợi ý',sub:'Chọn câu viết đúng từ gợi ý · 10 câu · 7 phút',game:'mole',make:()=>fresh(E.cue,10),time:420},
- {name:'Câu đồng nghĩa',sub:'Chọn câu nghĩa gần nhất · 10 câu · 7 phút',game:'tennis',make:()=>fresh(E.same,10),time:420},
- {name:'Đọc điền từ',sub:'2 đoạn văn · 10 câu · 8 phút',game:'rocket',make:()=>passOf(E.cloze,2),time:480},
- {name:'Đọc hiểu',sub:'2 đoạn văn · 10 câu · 10 phút',game:'jump',make:()=>passOf(E.read,2),time:600},
- {name:'Sắp xếp câu',sub:'5 câu xếp từ + 5 đoạn văn · 10 câu · 8 phút',game:'cake',make:()=>[...fresh(E.ordw,5),...fresh(E.ordp,5).map(mkOrd)],time:480},
- {name:'Về đích: đề tổng hợp',game:'climb',sub:'Mỗi dạng một câu như đề thi · 10 câu · 9 phút',make:()=>[...fresh(E.listen,1),...fresh(E.sign,1),...fresh(E.phon,1),...fresh(E.stress,1),...fresh(E.vocab,1),...fresh(E.gram,1),...fresh(E.err,1),...fresh(E.cue,1),...fresh(E.same,1),...fresh(E.read,1)],time:540}
-];
-const ROUNDS={};Object.keys(EXU).forEach(n=>ROUNDS[n]=makeRounds(EXU[n]));
+const GAMEL=['ball','hoop','arrow','pop','bowl','golf','fish','mole','tennis','rocket','jump','cake','climb'];
+/* Round i: chủ yếu kiến thức unit i, ôn lại các unit trước (~30%), thêm một ít của unit sau (nâng cao); xếp ôn → mới → nâng cao */
+const poolOf=(key,j)=>((UNITS[j]&&EXU[UNITS[j].n])||{})[key]||[];
+const mixQ=(key,i,k)=>{const cur=poolOf(key,i),nx=poolOf(key,i+1),prev=[];for(let j=0;j<i;j++)prev.push(...poolOf(key,j));
+ const np=prev.length?Math.floor(k*.3):0,nn=nx.length?(k>=10?1:(Math.random()<.4?1:0)):0;
+ const out=[...fresh(prev,np),...fresh(cur,k-np-nn),...fresh(nx,nn)];
+ if(out.length<k)out.push(...fresh([...cur,...prev].filter(q=>!out.includes(q)),k-out.length));return out};
+const mixP=(key,i)=>{const cur=poolOf(key,i),prev=[];for(let j=0;j<i;j++)prev.push(...poolOf(key,j));return prev.length?[...passOf(prev,1),...passOf(cur,1)]:passOf(cur,2)};
+const makeRounds=i=>[
+ {name:'Nghe hiểu',sub:'Mỗi câu một đoạn nghe ngắn · 10 câu · 6 phút',make:()=>mixQ('listen',i,10),time:360},
+ {name:'Biển báo, thông báo',sub:'What does the sign / notice say? · 10 câu · 6 phút',make:()=>mixQ('sign',i,10),time:360},
+ {name:'Phát âm và trọng âm',sub:'5 câu phát âm + 5 câu trọng âm · 5 phút',make:()=>[...mixQ('phon',i,5),...mixQ('stress',i,5)],time:300},
+ {name:'Từ vựng',sub:'Chọn đáp án đúng · 10 câu · 5 phút',make:()=>mixQ('vocab',i,10),time:300},
+ {name:'Ngữ pháp và giao tiếp',sub:'Chọn đáp án đúng · 10 câu · 5 phút',make:()=>mixQ('gram',i,10),time:300},
+ {name:'Tìm lỗi sai',sub:'Chọn phần gạch chân bị sai · 10 câu · 6 phút',make:()=>mixQ('err',i,10),time:360},
+ {name:'Viết câu',sub:'5 câu từ gợi ý + 5 câu đồng nghĩa · 7 phút',make:()=>[...mixQ('cue',i,5),...mixQ('same',i,5)],time:420},
+ {name:'Đọc điền từ',sub:'2 đoạn văn · 10 câu · 8 phút',make:()=>mixP('cloze',i),time:480},
+ {name:'Đọc hiểu',sub:'2 đoạn văn · 10 câu · 10 phút',make:()=>mixP('read',i),time:600},
+ {name:'Sắp xếp câu',sub:'5 câu xếp từ + 5 đoạn văn · 8 phút',make:()=>[...mixQ('ordw',i,5),...mixQ('ordp',i,5).map(mkOrd)],time:480}
+].map((r,j)=>({...r,game:GAMEL[(j+i*3)%13]}));
+const ROUNDS={};UNITS.forEach((u,i)=>ROUNDS[u.n]=makeRounds(i));
 
 const IEX={};
 IEX.v2={title:'Vocabulary 2',topic:'Growing up · Memory',rounds:[
@@ -2556,10 +2763,10 @@ IEX.g6={title:'Grammar 6',topic:'Future 2: timetables · be about to · will be 
 {q:'Future hotels may have restaurants and a ____.',a:['gym'],why:'"restaurants and a gym".'}]}]}
 ]};
 
+const ICARDS={"v2": [{"word": "milestone", "ipa": "/ˈmaɪlstoʊn/", "mean": "mốc quan trọng", "pos": "(n) danh từ", "ex": "Walking is an important milestone for a baby.", "exVi": "Biết đi là một mốc quan trọng của em bé."}, {"word": "infancy", "ipa": "/ˈɪnfənsi/", "mean": "thời kỳ sơ sinh (0–1 tuổi)", "pos": "(n) danh từ", "ex": "Babies grow very fast during infancy.", "exVi": "Em bé lớn rất nhanh trong thời kỳ sơ sinh."}, {"word": "toddler", "ipa": "/ˈtɑːdlər/", "mean": "trẻ mới biết đi (1–3 tuổi)", "pos": "(n) danh từ", "ex": "My sister has a two-year-old toddler.", "exVi": "Chị tôi có một bé hai tuổi mới biết đi."}, {"word": "crawl", "ipa": "/krɔːl/", "mean": "bò", "pos": "(v) động từ", "ex": "Most babies start to crawl at around eight months.", "exVi": "Hầu hết em bé bắt đầu bò lúc khoảng tám tháng."}, {"word": "imitate", "ipa": "/ˈɪmɪteɪt/", "mean": "bắt chước", "pos": "(v) động từ", "ex": "Children love to imitate their parents.", "exVi": "Trẻ con thích bắt chước bố mẹ."}, {"word": "throw a tantrum", "ipa": "/θroʊ ə ˈtæntrəm/", "mean": "ăn vạ, nổi cơn giận dỗi", "pos": "(phr) cụm từ", "ex": "My son threw a tantrum in the supermarket.", "exVi": "Con trai tôi ăn vạ trong siêu thị."}, {"word": "independent", "ipa": "/ˌɪndɪˈpendənt/", "mean": "tự lập, độc lập", "pos": "(adj) tính từ", "ex": "She is very independent for a ten-year-old.", "exVi": "Con bé rất tự lập so với một đứa trẻ mười tuổi."}, {"word": "development", "ipa": "/dɪˈveləpmənt/", "mean": "sự phát triển", "pos": "(n) danh từ", "ex": "Sleep is important for a child's development.", "exVi": "Giấc ngủ quan trọng cho sự phát triển của trẻ."}, {"word": "adolescence", "ipa": "/ˌædəˈlesns/", "mean": "tuổi vị thành niên", "pos": "(n) danh từ", "ex": "Adolescence can be a difficult time.", "exVi": "Tuổi vị thành niên có thể là giai đoạn khó khăn."}, {"word": "growth spurt", "ipa": "/ˈɡroʊθ spɜːrt/", "mean": "giai đoạn lớn vọt", "pos": "(n) danh từ", "ex": "He had a growth spurt at fourteen.", "exVi": "Cậu ấy lớn vọt lên lúc mười bốn tuổi."}, {"word": "self-conscious", "ipa": "/ˌself ˈkɑːnʃəs/", "mean": "ngại ngùng, tự ti về bản thân", "pos": "(adj) tính từ", "ex": "She feels self-conscious about her teeth.", "exVi": "Cô ấy tự ti về hàm răng của mình."}, {"word": "rebel (against)", "ipa": "/rɪˈbel/", "mean": "nổi loạn, chống đối", "pos": "(v) động từ", "ex": "Many teenagers rebel against their parents.", "exVi": "Nhiều thiếu niên chống đối bố mẹ."}, {"word": "mature", "ipa": "/məˈtʃʊr/", "mean": "chín chắn, trưởng thành", "pos": "(adj) tính từ", "ex": "He is very mature for his age.", "exVi": "Cậu ấy rất chín chắn so với tuổi."}, {"word": "clumsy", "ipa": "/ˈklʌmzi/", "mean": "vụng về", "pos": "(adj) tính từ", "ex": "I'm so clumsy. I broke another glass.", "exVi": "Tôi vụng quá. Lại làm vỡ một cái cốc nữa."}, {"word": "patient", "ipa": "/ˈpeɪʃnt/", "mean": "kiên nhẫn", "pos": "(adj) tính từ", "ex": "Good teachers are always patient.", "exVi": "Giáo viên giỏi luôn kiên nhẫn."}, {"word": "overprotective", "ipa": "/ˌoʊvərprəˈtektɪv/", "mean": "bảo vệ quá mức", "pos": "(adj) tính từ", "ex": "Her parents are a bit overprotective.", "exVi": "Bố mẹ cô ấy hơi bao bọc quá mức."}, {"word": "keep an open mind", "ipa": "/kiːp ən ˌoʊpən ˈmaɪnd/", "mean": "giữ đầu óc cởi mở, chưa vội phán xét", "pos": "(phr) cụm từ", "ex": "Try to keep an open mind about the new plan.", "exVi": "Hãy cố giữ đầu óc cởi mở về kế hoạch mới."}, {"word": "bear in mind", "ipa": "/ber ɪn ˈmaɪnd/", "mean": "ghi nhớ, lưu ý", "pos": "(phr) cụm từ", "ex": "Bear in mind that the test is next week.", "exVi": "Hãy nhớ rằng tuần sau là kiểm tra."}, {"word": "slip your mind", "ipa": "/slɪp jʊr ˈmaɪnd/", "mean": "(ai đó) quên mất", "pos": "(phr) cụm từ", "ex": "Sorry, it slipped my mind.", "exVi": "Xin lỗi, tôi quên mất."}, {"word": "make up your mind", "ipa": "/meɪk ʌp jʊr ˈmaɪnd/", "mean": "quyết định", "pos": "(phr) cụm từ", "ex": "I can't make up my mind about which course to take.", "exVi": "Tôi không quyết được nên học khoá nào."}, {"word": "memorable", "ipa": "/ˈmemərəbl/", "mean": "đáng nhớ", "pos": "(adj) tính từ", "ex": "Our trip to Sa Pa was very memorable.", "exVi": "Chuyến đi Sa Pa của chúng tôi rất đáng nhớ."}, {"word": "remind", "ipa": "/rɪˈmaɪnd/", "mean": "nhắc, làm nhớ lại", "pos": "(v) động từ", "ex": "This song reminds me of my childhood.", "exVi": "Bài hát này làm tôi nhớ lại tuổi thơ."}, {"word": "vivid", "ipa": "/ˈvɪvɪd/", "mean": "rõ nét, sống động", "pos": "(adj) tính từ", "ex": "I have a vivid memory of my first day at school.", "exVi": "Tôi nhớ rất rõ ngày đầu tiên đi học."}, {"word": "recall", "ipa": "/rɪˈkɔːl/", "mean": "nhớ lại", "pos": "(v) động từ", "ex": "I can't recall his name.", "exVi": "Tôi không nhớ ra tên anh ấy."}], "v3": [{"word": "nutrition", "ipa": "/nuˈtrɪʃn/", "mean": "dinh dưỡng", "pos": "(n) danh từ", "ex": "Good nutrition is important for children.", "exVi": "Dinh dưỡng tốt rất quan trọng với trẻ em."}, {"word": "nutritious", "ipa": "/nuˈtrɪʃəs/", "mean": "bổ dưỡng", "pos": "(adj) tính từ", "ex": "Brown rice is more nutritious than white rice.", "exVi": "Gạo lứt bổ dưỡng hơn gạo trắng."}, {"word": "balanced diet", "ipa": "/ˌbælənst ˈdaɪət/", "mean": "chế độ ăn cân bằng", "pos": "(n) cụm danh từ", "ex": "A balanced diet includes fruit and vegetables.", "exVi": "Chế độ ăn cân bằng gồm có trái cây và rau."}, {"word": "processed food", "ipa": "/ˌprɑːsest ˈfuːd/", "mean": "thực phẩm chế biến sẵn", "pos": "(n) cụm danh từ", "ex": "Instant noodles are a kind of processed food.", "exVi": "Mì gói là một loại thực phẩm chế biến sẵn."}, {"word": "protein", "ipa": "/ˈproʊtiːn/", "mean": "chất đạm", "pos": "(n) danh từ", "ex": "Fish and eggs are high in protein.", "exVi": "Cá và trứng giàu chất đạm."}, {"word": "vitamin", "ipa": "/ˈvaɪtəmɪn/", "mean": "vi-ta-min", "pos": "(n) danh từ", "ex": "Oranges are full of vitamin C.", "exVi": "Cam chứa nhiều vi-ta-min C."}, {"word": "calorie", "ipa": "/ˈkæləri/", "mean": "ca-lo", "pos": "(n) danh từ", "ex": "One can of soda has about 140 calories.", "exVi": "Một lon nước ngọt có khoảng 140 ca-lo."}, {"word": "burn (calories)", "ipa": "/bɜːrn/", "mean": "đốt (ca-lo)", "pos": "(v) động từ", "ex": "Swimming burns a lot of calories.", "exVi": "Bơi đốt rất nhiều ca-lo."}, {"word": "obesity", "ipa": "/oʊˈbiːsəti/", "mean": "bệnh béo phì", "pos": "(n) danh từ", "ex": "Obesity is a big problem in many countries.", "exVi": "Béo phì là vấn đề lớn ở nhiều nước."}, {"word": "sedentary", "ipa": "/ˈsednteri/", "mean": "ít vận động", "pos": "(adj) tính từ", "ex": "Office workers often have a sedentary lifestyle.", "exVi": "Dân văn phòng thường có lối sống ít vận động."}, {"word": "chronic", "ipa": "/ˈkrɑːnɪk/", "mean": "(bệnh) mãn tính", "pos": "(adj) tính từ", "ex": "Diabetes is a chronic disease.", "exVi": "Tiểu đường là một bệnh mãn tính."}, {"word": "cut down on", "ipa": "/kʌt ˈdaʊn ɑːn/", "mean": "cắt giảm", "pos": "(phr v) cụm động từ", "ex": "I'm trying to cut down on sugar.", "exVi": "Tôi đang cố cắt giảm đường."}, {"word": "give up", "ipa": "/ɡɪv ˈʌp/", "mean": "bỏ hẳn", "pos": "(phr v) cụm động từ", "ex": "My father gave up smoking last year.", "exVi": "Bố tôi đã bỏ hẳn thuốc lá năm ngoái."}, {"word": "addicted (to)", "ipa": "/əˈdɪktɪd/", "mean": "nghiện", "pos": "(adj) tính từ", "ex": "He is addicted to computer games.", "exVi": "Anh ấy nghiện trò chơi điện tử."}, {"word": "harmful", "ipa": "/ˈhɑːrmfl/", "mean": "có hại", "pos": "(adj) tính từ", "ex": "Too much salt is harmful to your health.", "exVi": "Quá nhiều muối có hại cho sức khoẻ."}, {"word": "beneficial", "ipa": "/ˌbenɪˈfɪʃl/", "mean": "có lợi", "pos": "(adj) tính từ", "ex": "Regular exercise is beneficial for the mind.", "exVi": "Tập thể dục đều đặn có lợi cho tinh thần."}, {"word": "prevent", "ipa": "/prɪˈvent/", "mean": "phòng ngừa, ngăn chặn", "pos": "(v) động từ", "ex": "Washing your hands can prevent many illnesses.", "exVi": "Rửa tay có thể phòng ngừa nhiều bệnh."}, {"word": "in moderation", "ipa": "/ɪn ˌmɑːdəˈreɪʃn/", "mean": "điều độ, vừa phải", "pos": "(phr) cụm từ", "ex": "It's fine to eat candy in moderation.", "exVi": "Ăn kẹo vừa phải thì không sao."}, {"word": "work out", "ipa": "/wɜːrk ˈaʊt/", "mean": "tập thể dục, tập gym", "pos": "(phr v) cụm động từ", "ex": "I work out at the gym three times a week.", "exVi": "Tôi tập gym ba lần một tuần."}, {"word": "warm up", "ipa": "/wɔːrm ˈʌp/", "mean": "khởi động", "pos": "(phr v) cụm động từ", "ex": "Always warm up before you play soccer.", "exVi": "Luôn khởi động trước khi đá bóng."}, {"word": "stamina", "ipa": "/ˈstæmɪnə/", "mean": "sức bền", "pos": "(n) danh từ", "ex": "Running helps you build up stamina.", "exVi": "Chạy bộ giúp bạn tăng sức bền."}, {"word": "stay in shape", "ipa": "/steɪ ɪn ˈʃeɪp/", "mean": "giữ dáng, giữ cơ thể khoẻ mạnh", "pos": "(phr) cụm từ", "ex": "My grandmother does yoga to stay in shape.", "exVi": "Bà tôi tập yoga để giữ cơ thể khoẻ mạnh."}, {"word": "injury", "ipa": "/ˈɪndʒəri/", "mean": "chấn thương", "pos": "(n) danh từ", "ex": "He can't play because of a knee injury.", "exVi": "Anh ấy không thể chơi vì chấn thương đầu gối."}, {"word": "recover (from)", "ipa": "/rɪˈkʌvər/", "mean": "hồi phục", "pos": "(v) động từ", "ex": "She has recovered from her injury.", "exVi": "Cô ấy đã hồi phục sau chấn thương."}]};
 (()=>{const ORDER=["v2", "g5", "v3", "g6"];UNITS.length=0;Object.keys(ROUNDS).forEach(k=>delete ROUNDS[k]);
- const GL=['ball','hoop','arrow','pop','bowl','golf','fish','mole','tennis','rocket','jump','cake'];
  const TIME={lmcq:360,lgap:420,mcq:300,gap:420,err:360,tfng:540,rgap:540};
- ORDER.forEach((code,li)=>{const L=IEX[code],n=201+li;UNITS.push({n,label:L.title,name:L.topic,open:true,code});
+ ORDER.forEach((code,li)=>{const L=IEX[code],n=201+li;UNITS.push({n,label:'Round '+(li+1),name:L.title+' · '+L.topic,open:true,code});
   const conv=r=>{const k=r.sub;
    if(r.t==='lmcq')return r.items.map(a=>{TRACKS[a.id]={title:'Listening',lines:a.l.map(([w,t])=>[w==='W'?'F':w,t])};return {t:'lq',tr:a.id,q:a.q,o:a.o,why:a.why}});
    if(r.t==='lgap')return r.items.map(a=>{TRACKS[a.id]={title:'Listening',lines:a.l.map(([w,t])=>[w==='W'?'F':w,t])};return {t:'lqt',k,tr:a.id,q:a.q,a:a.a,why:a.why}});
@@ -2568,12 +2775,18 @@ IEX.g6={title:'Grammar 6',topic:'Future 2: timetables · be about to · will be 
    if(r.t==='err')return r.items.map(a=>({t:'errx',s:a.s,a:a.a,why:a.why}));
    return r.passages.flatMap((P,pi)=>{const id=code+r.t+pi;PASSAGES[id]={title:P.title,text:P.text};
     return P.items.map(a=>r.t==='tfng'?{t:'tfng',p:id,s:a.s,a:a.a,why:a.why}:{t:'rqt',k,p:id,q:a.q,a:a.a,why:a.why})})};
-  const B=L.rounds.map(conv);
-  ROUNDS[n]=L.rounds.map((r,j)=>({name:r.name,sub:r.sub+' · 10 câu · '+TIME[r.t]/60+' phút',game:GL[(j+li*3)%12],time:TIME[r.t],
-    make:r.items?()=>fresh(B[j],10):()=>passOf(B[j],2)}));
-  const one=j=>fresh(B[j],1),two=j=>{const P=passOf(B[j],1);return fresh(P,2).sort((x,y)=>P.indexOf(x)-P.indexOf(y))};
-  ROUNDS[n].push({name:'Về đích: đề tổng hợp',game:'climb',sub:'Mỗi dạng một câu · 10 câu · 9 phút',time:540,
-    make:()=>L.rounds.flatMap((r,j)=>r.items?one(j):two(j))});
+  const E={};L.rounds.forEach((r,j)=>E['s'+j]=conv(r));
+  const C=ICARDS[code]||[],allM=Object.values(ICARDS).flat().map(c=>c.mean);
+  E.cm=C.map(c=>({t:'mc',k:'Vocabulary: chọn nghĩa đúng của từ',q:c.word+'  '+c.ipa,o:[c.mean,...pick(allM.filter(m=>m!==c.mean),3)],why:esc(c.ex)+' <i>('+esc(c.exVi)+')</i>'}));
+  E.ct=C.map(c=>({t:'fill',k:'Vocabulary: gõ từ tiếng Anh đúng nghĩa',q:c.mean+' '+c.pos.split(' ')[0]+' · '+c.ipa+' → ___',a:[c.word],why:esc(c.ex),ph:'Gõ từ tiếng Anh'}));
+  EXU[n]=E;
+ });
+ ORDER.forEach((code,li)=>{const L=IEX[code],n=201+li;
+  ROUNDS[n]=[...L.rounds.map((r,j)=>({name:r.name,sub:r.sub+' · 10 câu · '+TIME[r.t]/60+' phút',time:TIME[r.t],
+    make:r.items?()=>mixQ('s'+j,li,10):()=>mixP('s'+j,li)})),
+   {name:'Vocabulary: Meaning check',sub:'Từ vựng các buổi đã học: chọn nghĩa đúng · 10 câu · 4 phút',time:240,make:()=>mixQ('cm',li,10)},
+   {name:'Vocabulary: Spelling',sub:'Nhìn nghĩa và phiên âm, gõ từ tiếng Anh · 10 câu · 6 phút',time:360,make:()=>mixQ('ct',li,10)}
+  ].map((r,j)=>({...r,game:GAMEL[(j+li*3)%13]}));
  });
 })();
 
@@ -2593,10 +2806,10 @@ const save=()=>{try{localStorage.setItem('ode-ioe-v1',JSON.stringify(store))}cat
 let myName=null,regWait=null;
 const docRef=()=>myName?fbDb.collection('hs').doc(myName):fbDb.collection('users').doc(fbUser.uid);
 async function findName(u){const e=u.email||'';if(e.endsWith(HSDOM)){const k=e.slice(0,-HSDOM.length);const d=await fbDb.collection('names').doc(k).get();if(!d.exists)await fbDb.collection('names').doc(k).set({uid:u.uid,mail:''});return k}const q=await fbDb.collection('names').where('uid','==',u.uid).limit(1).get();return q.empty?null:q.docs[0].id}
-function boardData(){const p={};let pts=0,pi=0,stars=0,rounds=0;for(const k of Object.keys(store)){if(!/^u\d+$/.test(k))continue;let t=0;for(const r of Object.values(store[k]||{})){const b=Math.max(0,Math.min(100,r.best||0));t+=b;stars+=b>=100?3:b>=90?2:b>=80?1:0;if(b>=80)rounds++}if(t>0)p[k]=t;if(+k.slice(1)>=200)pi+=t;else pts+=t}return {name:(store.name||'Bạn ẩn danh').slice(0,30),pts,pi,stars,rounds,p,updated:firebase.firestore.FieldValue.serverTimestamp()}}
+function boardData(){const p={};let pts=0,pi=0,stars=0,rounds=0;for(const k of Object.keys(store)){if(!/^r\d+$/.test(k))continue;let t=0;for(const r of Object.values(store[k]||{})){const b=Math.max(0,Math.min(100,r.best||0));t+=b;stars+=b>=100?3:b>=90?2:b>=80?1:0;if(b>=80)rounds++}if(t>0)p[k]=t;if(+k.slice(1)>=200)pi+=t;else pts+=t}return {name:(store.name||'Bạn ẩn danh').slice(0,30),pts,pi,stars,rounds,p,updated:firebase.firestore.FieldValue.serverTimestamp()}}
 function pushBoard(){if(!fbUser||!fbDb)return;const d=boardData();if(!d.pts)return;fbDb.collection('board').doc(myName||fbUser.uid).set(d).catch(e=>console.warn('board',e))}
 function pushCloud(){if(!fbUser||!fbDb)return;pushBoard();const data=JSON.stringify(store);docRef().set({name:store.name||'',email:fbUser.email||'',data,updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(e=>console.warn('sync',e))}
-function mergeStore(a,b){const o={...a,...b};for(const k of Object.keys(o)){if(/^u\d+$/.test(k)){const x=a[k]||{},y=b[k]||{},m={};for(const r of new Set([...Object.keys(x),...Object.keys(y)])){const p=x[r]||{},q=y[r]||{};m[r]={...p,...q,best:Math.max(p.best||0,q.best||0),plays:Math.max(p.plays||0,q.plays||0)}}o[k]=m}}return o}
+function mergeStore(a,b){const o={...a,...b};for(const k of Object.keys(o)){if(/^[ur]\d+$/.test(k)){const x=a[k]||{},y=b[k]||{},m={};for(const r of new Set([...Object.keys(x),...Object.keys(y)])){const p=x[r]||{},q=y[r]||{};m[r]={...p,...q,best:Math.max(p.best||0,q.best||0),plays:Math.max(p.plays||0,q.plays||0)}}o[k]=m}}return o}
 const loadJs=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
 async function initFb(){if(!FB_CONFIG||!/github\.io$|odeenglish/.test(location.hostname))return;const V='https://www.gstatic.com/firebasejs/10.12.2/';
  try{await loadJs(V+'firebase-app-compat.js');await Promise.all([loadJs(V+'firebase-auth-compat.js'),loadJs(V+'firebase-firestore-compat.js')])}catch(e){console.warn('fb load',e);return}
@@ -3055,20 +3268,20 @@ function mood(state,text){const m=$('#mc');if(!m)return;m.className='mascot '+st
 function who(){const w=$('#who');if(!w)return;if(window.__fb){w.innerHTML=fbUser?`<span class="acct"><span class="an">${esc(store.name||'')}</span><button id="lo">Đăng xuất</button></span>`:`<span class="acct"><button id="li">Đăng nhập</button></span>`;const a=$('#lo'),b=$('#li');if(a)a.onclick=logout;if(b)b.onclick=()=>loginModal('in')}else w.textContent=store.name?store.name:''}
 function home(){document.body.classList.remove('ingame');window.__view='home';
  who();
- app.innerHTML=`<section class="hero"><div class="lane"><span class="mini">${car('go')}</span></div>
+ app.innerHTML=`<div class="progsw" role="navigation" aria-label="Chọn chương trình"><span>Chương trình:</span>${PROGS.map(p=>`<a class="${p.id===PROG?'on':''}" href="${p.id===PROG?'#':p.href}">${p.name}<small>${p.sub}</small></a>`).join('')}</div><section class="hero"><div class="lane"><span class="mini">${car('go')}</span></div>
  <p class="eb">Luyện tập online · IELTS</p><h1>${store.name?'Chào '+esc(store.name)+'!':'Luyện IELTS cùng ODE'}</h1>
- <p>Ôn lại từng buổi học IELTS (Grammar và Vocabulary theo sách Cambridge) bằng các dạng bài giống đề thi thật: Listening, Reading True/False/Not Given, điền từ, tìm lỗi sai. Mỗi vòng là một dạng bài và một trò chơi.</p>
+ <p>Ôn lại từng buổi học IELTS (Grammar và Vocabulary theo sách Cambridge) bằng các dạng bài giống đề thi thật: Listening, Reading True/False/Not Given, điền từ, tìm lỗi sai. Mỗi Round có 10 bài, Round sau khó hơn và ôn lại các Round trước.</p>
  <ul class="feat"><li>Dạng bài IELTS thật</li><li>Bài nghe giọng Mỹ</li><li>Giải thích tiếng Việt từng câu</li></ul>
  ${window.__fb?(fbUser?`<div class="loginbox"><small>Kết quả của bạn đang được lưu vào tài khoản${fbUser.email?' '+esc(acctName(fbUser.email)):''}.</small></div>`:`<div class="loginbox"><button class="gold" id="hli">Đăng nhập / Tạo tài khoản</button><small>để lưu điểm và sao, đổi máy vẫn còn.</small></div>`):`<form class="namebox" id="nf"><input type="text" id="nm" placeholder="Nhập tên bạn" value="${esc(store.name||'')}" autocomplete="off"><button class="gold">Lưu tên</button></form>`}</section>
- <div class="h2row"><h2>Chọn buổi học</h2><button class="lbbtn" id="lbb">🏆 Bảng xếp hạng</button></div><div class="units">${UNITS.map((u,k)=>{const r=ROUNDS[u.n],d=r?r.filter((_,i)=>(store['u'+u.n]||{})[i]?.best>=PASS).length:0;
-  return `<button class="unit ${u.open?'on':''} ${u.rev?'rev':''}" style="--d:${k*60}ms" ${u.open?'':'disabled'} data-u="${u.n}"><b>${uLab(u)}</b><span>${u.name}<br>${u.open?d+'/'+r.length+' vòng đạt':'Sắp có'}</span>${u.open?`<span class="pg"><i style="width:${r?d/r.length*100:0}%"></i></span>`:''}</button>`}).join('')}</div>
+ <div class="h2row"><h2>Chọn Round</h2><button class="lbbtn" id="lbb">🏆 Bảng xếp hạng</button></div><div class="units">${UNITS.map((u,k)=>{const r=ROUNDS[u.n],d=r?r.filter((_,i)=>(store[SK+u.n]||{})[i]?.best>=PASS).length:0;
+  return `<button class="unit ${u.open?'on':''} ${u.rev?'rev':''}" style="--d:${k*60}ms" ${u.open?'':'disabled'} data-u="${u.n}"><b>${uLab(u)}</b><span>${u.name}<br>${u.open?d+'/'+r.length+' bài đạt':'Sắp có'}</span>${u.open?`<span class="pg"><i style="width:${r?d/r.length*100:0}%"></i></span>`:''}</button>`}).join('')}</div>
  ${CTA()}<p class="foot">Bài tập do ODE English soạn · Learn it. Use it.<br>${window.__fb?(fbUser?'Miễn phí. Điểm và sao được lưu vào tài khoản của bạn.':'Miễn phí. Không đăng nhập vẫn chơi được, điểm lưu trên máy này.'):'Miễn phí, không cần đăng nhập. Điểm và vòng đã qua được lưu trên máy này.'}</p>`;
  const nf=$('#nf');if(nf)nf.onsubmit=e=>{e.preventDefault();store.name=$('#nm').value.trim().slice(0,30);save();SFX.pop();home()};const hli=$('#hli');if(hli)hli.onclick=()=>loginModal('in');
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{SFX.pop();unit(+b.dataset.u)});$('#lbb').onclick=()=>board();
 }
 async function board(tab='all'){document.body.classList.remove('ingame');window.__view='board';window.__tab=tab;who();
- const tabs=[['all','Tổng điểm'],...UNITS.filter(u=>!u.rev).map(u=>['u'+u.n,uLab(u)])];
- app.innerHTML=`<button class="back" id="bk">‹ Trang luyện tập</button><h1>Bảng xếp hạng</h1><p class="note">Điểm cao nhất của mỗi vòng được cộng lại. Chỉ các bạn đã đăng nhập mới có tên trên bảng, bảng chỉ hiện tên của bạn, không hiện tên đăng nhập.</p>
+ const tabs=[['all','Tổng điểm'],...UNITS.filter(u=>!u.rev).map(u=>[SK+u.n,uLab(u)])];
+ app.innerHTML=`<button class="back" id="bk">‹ Trang luyện tập</button><h1>Bảng xếp hạng</h1><p class="note">Điểm cao nhất của mỗi bài được cộng lại. Chỉ các bạn đã đăng nhập mới có tên trên bảng, bảng chỉ hiện tên của bạn, không hiện tên đăng nhập.</p>
  <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</div><div id="lb" class="lb"><p class="note">Đang tải…</p></div>
  ${window.__fb&&!fbUser?'<div class="lbjoin"><span>Đăng nhập để có tên trên bảng xếp hạng.</span><button class="gold" id="lbli">Đăng nhập</button></div>':''}`;
  $('#bk').onclick=home;app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>board(b.dataset.t));const li=$('#lbli');if(li)li.onclick=()=>loginModal('in');
@@ -3077,15 +3290,19 @@ async function board(tab='all'){document.body.classList.remove('ingame');window.
   const me=fbUser?(myName||fbUser.uid):null;const rows=q.docs.map(d=>({id:d.id,...d.data()}));
   if(!rows.length){$('#lb').innerHTML='<p class="note">Chưa có ai trên bảng. Bạn chơi một vòng để là người đầu tiên nhé!</p>';return}
   const max=tab==='all'?null:(ROUNDS[+tab.slice(1)]||[]).length*100;
-  $('#lb').innerHTML=`<ol>${rows.map((r,i)=>{const v=tab==='all'?r[TOT]||0:(r.p||{})[tab]||0;return `<li class="${r.id===me?'me':''} ${i<3?'top t'+(i+1):''}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name||'Bạn ẩn danh')}${r.id===me?' <em>(bạn)</em>':''}</span><span class="sv">${tab==='all'?`<small>★ ${r.stars||0} · ${r.rounds||0} vòng</small>`:''}<b>${v}</b><small>${max?'/ '+max:'điểm'}</small></span></li>`}).join('')}</ol>`;
+  const val=r=>tab==='all'?r[TOT]||0:(r.p||{})[tab]||0,ini=r=>esc(((r.name||'?').trim()[0]||'?').toUpperCase()),nm=r=>esc(r.name||'Bạn ẩn danh')+(r.id===me?' <em>(bạn)</em>':'');
+  const top=rows.slice(0,3),myI=rows.findIndex(r=>r.id===me);
+  $('#lb').innerHTML=`${myI>=0?`<div class="myrk">Bạn đang đứng <b>hạng ${myI+1}</b>${myI>0?` · cần thêm <b>${val(rows[myI-1])-val(rows[myI])+10}</b> điểm để vượt bạn xếp trên`:' · Giữ vững ngôi vương nhé!'}</div>`:''}
+  <div class="podium">${[1,0,2].filter(i=>top[i]).map(i=>{const r=top[i];return `<div class="pd p${i+1} ${r.id===me?'me':''}" style="--d:${[300,0,500][i]}ms"><div class="av">${i===0?'<span class="crown">👑</span>':''}${ini(r)}<span class="md">${i+1}</span></div><div class="pn">${nm(r)}</div><div class="pv">${val(r)}<small> điểm</small></div>${tab==='all'?`<div class="ps">★ ${r.stars||0} · ${r.rounds||0} bài</div>`:''}<div class="ped"></div></div>`}).join('')}</div>
+  ${rows.length>3?`<ol start="4">${rows.slice(3).map((r,k)=>`<li class="${r.id===me?'me':''}"><span class="rk">${k+4}</span><span class="av2">${ini(r)}</span><span class="nm">${nm(r)}</span><span class="sv"><b>${val(r)}</b><small>${max?'/ '+max:'điểm'}</small></span></li>`).join('')}</ol>`:''}`;
   if(me&&!rows.some(r=>r.id===me))$('#lb').insertAdjacentHTML('beforeend','<p class="note">Bạn chưa có trong top 50. Chơi thêm để leo hạng nhé!</p>')
  }catch(e){console.warn(e);$('#lb').innerHTML='<p class="note">Chưa tải được bảng xếp hạng, bạn thử lại sau nhé.</p>'}}
 function starsOf(p){return p>=100?3:p>=90?2:p>=PASS?1:0}
 function starHtml(n){return '★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>'}
 function unit(n){document.body.classList.remove('ingame');window.__view='unit';window.__unitN=n;
- const u=UNITS.find(x=>x.n===n),R=ROUNDS[n],st=store['u'+n]||{};
+ const u=UNITS.find(x=>x.n===n),R=ROUNDS[n],st=store[SK+n]||{};
  let cur=R.findIndex((_,i)=>!((st[i]||{}).best>=PASS));if(cur<0)cur=R.length-1;
- app.innerHTML=`<button class="back" id="bk">‹ Các buổi học</button><h1>${uLab(u)}: ${u.name}</h1><p class="note">Chọn vòng nào trước cũng được. Mỗi vòng 10 câu, mỗi câu 10 điểm. 80 điểm: ★ · 90 điểm: ★★ · 100 điểm: ★★★</p>
+ app.innerHTML=`<button class="back" id="bk">‹ Các Round</button><h1>${uLab(u)}: ${u.name}</h1><p class="note">Chọn bài nào trước cũng được. Mỗi bài 10 câu, mỗi câu 10 điểm. 80 điểm: ★ · 90 điểm: ★★ · 100 điểm: ★★★</p>
  <div class="track">${R.map((r,i)=>{const s=st[i]||{},open=true,done=s.best>=PASS;
   return `<button class="stop ${done?'done':open?'open':''} ${i===cur?'cur':''}" style="--d:${i*90}ms" data-r="${i}" ${open?'':'disabled'}>${i===cur?`<span class="here">${car('go')}</span>`:''}<span class="dot">${done?'★':i+1}</span><span class="info"><svg class="thumb" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${r.game==='pop'?ART.pop(0):ART[r.game]()}</svg><em class="gm">${GAMES[r.game].name}</em><b>${r.name}</b><span>${r.sub}</span><br><span class="stars">${starHtml(starsOf(s.best||0))}</span>${s.best!=null?` <span>· cao nhất ${s.best}</span>`:''}</span></button>`}).join('')}<div class="flag">ĐÍCH</div></div>`;
  $('#bk').onclick=home;
@@ -3098,7 +3315,7 @@ function play(n,r){
  clearInterval(window.__tm);
  const QS=R.make();markSeen(QS);save();
  G={n,r,R,qs:QS,i:0,pts:0,res:[],left:R.time,wrong:[],streak:0,best:0};
- const ov=document.createElement('div');ov.className='cd';ov.innerHTML=`<div class="cdin"><div class="cdt">Vòng ${r+1}: ${R.name}</div><div class="cdn" id="cdn"></div>${car('go big')}</div>`;document.body.append(ov);
+ const ov=document.createElement('div');ov.className='cd';ov.innerHTML=`<div class="cdin"><div class="cdt">Bài ${r+1}: ${R.name}</div><div class="cdn" id="cdn"></div>${car('go big')}</div>`;document.body.append(ov);
  const seq=['3','2','1','Bắt đầu!'];let k=0;const g=G;
  const step=()=>{if(G!==g){ov.remove();return}if(k<seq.length){const el=$('#cdn');el.textContent=seq[k];el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');k===3?SFX.go():SFX.cd();k++;setTimeout(step,RM?350:750)}else{ov.classList.add('out');setTimeout(()=>ov.remove(),300);window.__tm=setInterval(tick,1000);show()}};
  step();
@@ -3146,7 +3363,7 @@ function done(ok,right,why,pts){
 function next(){G.answered=false;G.i++;px=py=0;if(G.i>=G.qs.length)finish();else show()}
 function finish(timeout){
  clearInterval(window.__tm);if(!G)return;document.body.classList.remove('ingame');scrollTo(0,0);
- const N=G.qs.length,score=Math.round(G.pts/(N*10)*100),stars=starsOf(score),key='u'+G.n;
+ const N=G.qs.length,score=Math.round(G.pts/(N*10)*100),stars=starsOf(score),key=SK+G.n;
  for(let i=G.i+(G.answered?1:0);i<N&&timeout;i++)G.wrong.push({q:G.qs[i],right:null,skip:true});
  store[key]=store[key]||{};const prev=store[key][G.r]||{};const isBest=score>(prev.best||0);
  store[key][G.r]={best:Math.max(prev.best||0,score),last:score,plays:(prev.plays||0)+1,at:new Date().toLocaleString('vi-VN')};save();
@@ -3155,9 +3372,9 @@ function finish(timeout){
  app.innerHTML=`<div class="result ${pass?'win':''}"><div class="mascot ${pass?'happy':'sad'} go" id="mc">${car(pass?'go':'')}</div>${timeout?'<p class="to">Hết giờ!</p>':''}
  <div class="gs">${G.R.game==='climb'?(okN>=10?'Bạn đã leo lên tới đỉnh núi!':'Bạn leo được '+okN+'/10 chặng'):gm.name+': bạn có '+okN+' '+gm.noun+'!'}</div><div class="sc"><span id="cnt">0</span><small>/100</small></div>${isBest&&prev.best!=null?'<div class="nb">Kỷ lục mới!</div>':''}
  <div class="st">${[0,1,2].map(i=>`<span class="s ${i<stars?'on':''}" style="--d:${600+i*350}ms">★</span>`).join('')}</div>
- <p>${pass?(stars===3?'Xuất sắc!':'Qua vòng!')+(ROUNDS[n].every((_,i)=>(store['u'+n][i]||{}).best>=PASS)?' Em đã hoàn thành cả '+(UNITS.find(u=>u.n===n)?.rev?'bài ôn tập':uLab(UNITS.find(u=>u.n===n)))+'!':''):'Cần '+PASS+' điểm để nhận sao. Thử lại nhé!'}</p>
+ <p>${pass?(stars===3?'Xuất sắc!':'Qua bài!')+(ROUNDS[n].every((_,i)=>(store[SK+n][i]||{}).best>=PASS)?' Em đã hoàn thành cả '+uLab(UNITS.find(u=>u.n===n))+'!':''):'Cần '+PASS+' điểm để nhận sao. Thử lại nhé!'}</p>
  <p>Thời gian: ${fmt(used)} · Đúng ${G.res.filter(Boolean).length}/${N} câu${bestStreak>=3?' · Combo dài nhất x'+bestStreak:''}</p></div>
- <div class="act"><button class="gold" id="again">Chơi lại vòng này</button>${nextOpen?'<button class="navy" id="nxr">Vòng tiếp ›</button>':''}<button class="ghost" id="map">Về đường đua</button></div>${CTA()}
+ <div class="act"><button class="gold" id="again">Chơi lại bài này</button>${nextOpen?'<button class="navy" id="nxr">Bài tiếp ›</button>':''}<button class="ghost" id="map">Về đường đua</button></div>${CTA()}
  ${G.wrong.length?`<h2>Xem lại câu sai</h2><ul class="wrong">${G.wrong.map(w=>`<li>${w.kind?'<span style="color:var(--mute)">'+esc(w.kind)+'</span><br>':''}${review(w.q)}<br>${w.skip?'<span style="color:var(--mute)">Chưa làm.</span> ':''}${w.right?'Đáp án: <b>'+w.right+'</b>':''}</li>`).join('')}</ul>`:''}`;
  G=null;
  const cnt=$('#cnt'),t0=performance.now(),dur=RM?1:900;
