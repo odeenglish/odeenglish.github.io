@@ -471,6 +471,8 @@ body:not(.ingame) .gm{border:0;border-radius:6px;background:#fdf3dc;color:#8a5a0
 .progsw a small{font-weight:500;font-size:11.5px;color:#8a8fae}
 .progsw a.on{background:#1b1f4b;border-color:#1b1f4b;color:#fff}.progsw a.on small{color:#f2b233}
 .progsw a:not(.on):hover{border-color:#f2b233}
+.psg b.pl{display:inline-block;min-width:1.4em;margin-right:.3em;padding:0 .3em;border-radius:6px;background:#1b1f4b;color:#fff;font-size:.85em;text-align:center}
+.opts.many{grid-template-columns:1fr 1fr!important}.opts.many .opt{padding:6px 8px;font-size:.92em}
 </style>
 </head>
 <body data-lay="c">
@@ -3392,7 +3394,7 @@ function home(){document.body.classList.remove('ingame');window.__view='home';
  <ul class="feat"><li>Dạng bài theo đề trường</li><li>Bài nghe giọng Mỹ</li><li>Chấm điểm và giải thích ngay</li></ul>
  ${window.__fb?(fbUser?`<div class="loginbox"><small>Kết quả của em đang được lưu vào tài khoản${fbUser.email?' '+esc(acctName(fbUser.email)):''}.</small></div>`:`<div class="loginbox"><button class="gold" id="hli">Đăng nhập / Tạo tài khoản</button><small>để lưu điểm và sao, đổi máy vẫn còn.</small></div>`):`<form class="namebox" id="nf"><input type="text" id="nm" placeholder="Nhập tên em" value="${esc(store.name||'')}" autocomplete="off"><button class="gold">Lưu tên</button></form>`}</section>
  <div class="h2row"><h2>Chọn Round</h2><button class="lbbtn" id="lbb">🏆 Bảng xếp hạng</button></div><div class="units">${UNITS.map((u,k)=>{const r=ROUNDS[u.n],d=r?r.filter((_,i)=>(store[SK+u.n]||{})[i]?.best>=PASS).length:0;
-  return `<button class="unit ${u.open?'on':''} ${u.rev?'rev':''}" style="--d:${k*60}ms" ${u.open?'':'disabled'} data-u="${u.n}"><b>${uLab(u)}</b><span>${u.name}<br>${u.open?d+'/'+r.length+' bài đạt':'Sắp có'}</span>${u.open?`<span class="pg"><i style="width:${r?d/r.length*100:0}%"></i></span>`:''}</button>`}).join('')}</div>
+  return `<button class="unit ${u.open?'on':''} ${u.rev?'rev':''}" style="--d:${k*60}ms" ${u.open?'':'disabled'} data-u="${u.n}"><b>${uLab(u)}</b><span>${u.open?d+'/'+r.length+' bài đạt':'Sắp có'}</span>${u.open?`<span class="pg"><i style="width:${r?d/r.length*100:0}%"></i></span>`:''}</button>`}).join('')}</div>
  ${CTA()}<p class="foot">Bài tập do ODE English soạn · Learn it. Use it.<br>${window.__fb?(fbUser?'Miễn phí. Điểm và sao được lưu vào tài khoản của em.':'Miễn phí. Không đăng nhập vẫn chơi được, điểm lưu trên máy này.'):'Miễn phí, không cần đăng nhập. Điểm và vòng đã qua được lưu trên máy này.'}</p>`;
  const nf=$('#nf');if(nf)nf.onsubmit=e=>{e.preventDefault();store.name=$('#nm').value.trim().slice(0,30);save();SFX.pop();home()};const hli=$('#hli');if(hli)hli.onclick=()=>loginModal('in');
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{SFX.pop();unit(+b.dataset.u)});$('#lbb').onclick=()=>board();
@@ -3420,7 +3422,7 @@ function starHtml(n){return '★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>'}
 function unit(n){document.body.classList.remove('ingame');window.__view='unit';window.__unitN=n;
  const u=UNITS.find(x=>x.n===n),R=ROUNDS[n],st=store[SK+n]||{};
  let cur=R.findIndex((_,i)=>!((st[i]||{}).best>=PASS));if(cur<0)cur=R.length-1;
- app.innerHTML=`<button class="back" id="bk">‹ Các Round</button><h1>${uLab(u)}: ${u.name}</h1><p class="note">Chọn bài nào trước cũng được. Mỗi bài 10 câu, mỗi câu 10 điểm. 80 điểm: ★ · 90 điểm: ★★ · 100 điểm: ★★★</p>
+ app.innerHTML=`<button class="back" id="bk">‹ Các Round</button><h1>${uLab(u)}</h1><p class="note">Chọn bài nào trước cũng được. Mỗi bài 10 câu, mỗi câu 10 điểm. 80 điểm: ★ · 90 điểm: ★★ · 100 điểm: ★★★</p>
  <div class="track">${R.map((r,i)=>{const s=st[i]||{},open=true,done=s.best>=PASS;
   return `<button class="stop ${done?'done':open?'open':''} ${i===cur?'cur':''}" style="--d:${i*90}ms" data-r="${i}" ${open?'':'disabled'}>${i===cur?`<span class="here">${car('go')}</span>`:''}<span class="dot">${done?'★':i+1}</span><span class="info"><svg class="thumb" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${r.game==='pop'?ART.pop(0):ART[r.game]()}</svg><em class="gm">${GAMES[r.game].name}</em><b>${r.name}</b><span>${r.sub}</span><br><span class="stars">${starHtml(starsOf(s.best||0))}</span>${s.best!=null?` <span>· cao nhất ${s.best}</span>`:''}</span></button>`}).join('')}<div class="flag">ĐÍCH</div></div>`;
  $('#bk').onclick=home;
@@ -3515,6 +3517,7 @@ function review(q){
  if(q.t==='lsent')return esc(q.o[0]);
  if(q.t==='sort')return esc(q.title);
  if(q.t==='tfng')return esc(q.s)+' → '+q.a;
+ if(q.t==='pmc'||(q.t==='lq'&&q.a))return esc(q.q)+' → '+esc(q.a||q.o[0]);
  if(q.t==='lqt'||q.t==='rqt'||q.t==='fill')return esc(q.q)+' → '+esc(q.a[0]);
  if(q.t==='mc'&&!q.html&&!q.ans)return esc(q.q)+' → '+esc(q.o[0]);
  return q.q;
@@ -3522,7 +3525,7 @@ function review(q){
 /* ---------- CÁC DẠNG BÀI ---------- */
 const head=(k,html)=>`<div class="kind">${k}</div><div class="prompt">${html}</div>`;
 function choice(el,opts,isRight,rightText,why,html){
- el.insertAdjacentHTML('beforeend',`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="lt">${'ABCD'[i]}</span>${html?o:esc(o)}</button>`).join('')}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="lt">${'ABCDEFGHIJ'[i]}</span>${html?o:esc(o)}</button>`).join('')}</div>`);
  if(!isRight)return;
  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=isRight(i);
   b.classList.add(ok?'ok':'bad');el.querySelectorAll('.opt').forEach(x=>{if(isRight(+x.dataset.i))x.classList.add('ok')});done(ok,ok?null:rightText,why)});
@@ -3613,7 +3616,7 @@ Object.assign(R,{
  lq(q,el){const T=TRACKS[q.tr];el.innerHTML=`<div class="kind">Nghe và chọn đáp án đúng</div><div class="aud"><button class="spk" id="sp" aria-label="Nghe">${SPK}</button><div><b>${esc(T.title)}</b><span id="ast">Nghe rồi chọn đáp án. Bấm loa để nghe lại.</span></div></div><div class="prompt">${esc(q.q)}</div>`;
   const go=()=>{try{speechSynthesis.cancel()}catch(e){}AU.pause();AU.src='a/'+q.tr+'.mp3';const p=AU.play();if(p)p.catch(()=>{$('#ast')&&($('#ast').textContent='Bấm loa để nghe.')});$('#ast').textContent='Đang phát…'};
   $('#sp').onclick=go;if(G.track!==q.tr){G.track=q.tr;go()}
-  choice(el,shuffle(q.o).map(x=>x),null,null,null);const opts=[...el.querySelectorAll('.opt')];opts.forEach(b=>b.onclick=()=>{const ok=b.textContent.slice(1)===q.o[0];b.classList.add(ok?'ok':'bad');opts.forEach(x=>{if(x.textContent.slice(1)===q.o[0])x.classList.add('ok')});done(ok,ok?null:esc(q.o[0]),q.why)})},
+  const A=q.a||q.o[0],oo=q.fix?q.o:shuffle(q.o);choice(el,oo,i=>oo[i]===A,esc(A),q.why);if(oo.length>4)el.querySelector('.opts').classList.add('many')},
  sign(q,el){const opts=shuffle(q.o),n=q.n;el.innerHTML=head('What does the sign / notice say?',`<div class="signbox"><div class="notice ${n.c}"><b>${esc(n.h)}</b>${n.b.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`);choice(el,opts,i=>opts[i]===q.o[0],esc(q.o[0]),q.why)},
  rq(q,el){const P=PASSAGES[q.p];let txt=esc(P.text).replace(/\n/g,'<br>').replace(/\((\d)\)___/g,(m,n)=>`<span class="gap ${+n===q.g?'cur':''}">(${n})${+n===q.g?' ______':' ___'}</span>`);
   el.innerHTML=`<div class="kind">${q.g?'Đọc và chọn từ điền vào chỗ trống':'Đọc đoạn văn và trả lời câu hỏi'}</div><div class="psg"><b>${esc(P.title)}</b><p>${txt}</p></div><div class="prompt">${esc(q.q).replace('___','<span class="blank"></span>')}</div>`;
@@ -3629,9 +3632,11 @@ Object.assign(R,{
   const go=()=>{try{speechSynthesis.cancel()}catch(e){}AU.pause();AU.src='a/'+q.tr+'.mp3';const p=AU.play();if(p)p.catch(()=>{$('#ast')&&($('#ast').textContent='Bấm loa để nghe.')});$('#ast').textContent='Đang phát…'};
   $('#sp').onclick=go;if(G.track!==q.tr){G.track=q.tr;go()}
   typed(el,q.a,esc(q.a[0]),q.why,'Gõ đáp án')},
- rqt(q,el){const P=PASSAGES[q.p];el.innerHTML=`<div class="kind">${esc(q.k||'Đọc và hoàn thành câu')}</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>')}</p></div><div class="prompt">${esc(q.q).replace(/_{3,}/,'<span class="blank"></span>')}</div>`;
+ rqt(q,el){const P=PASSAGES[q.p];el.innerHTML=`<div class="kind">${esc(q.k||'Đọc và hoàn thành câu')}</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>')}.replace(/\[([A-H])\]/g,'<b class="pl">$1</b>')</p></div><div class="prompt">${esc(q.q).replace(/_{3,}/,'<span class="blank"></span>')}</div>`;
   typed(el,q.a,esc(q.a[0]),q.why,'Gõ từ lấy trong bài')},
- tfng(q,el){const P=PASSAGES[q.p],L=['TRUE','FALSE','NOT GIVEN'];el.innerHTML=`<div class="kind">TRUE, FALSE hay NOT GIVEN?</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>')}</p></div><div class="prompt">${esc(q.s)}</div>`;
+ pmc(q,el){const P=PASSAGES[q.p],A=q.a||q.o[0],oo=q.fix?q.o:shuffle(q.o);el.innerHTML=`<div class="kind">${esc(q.k||'Đọc và chọn đáp án đúng')}</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>').replace(/\[([A-H])\]/g,'<b class="pl">$1</b>')}</p></div><div class="prompt">${esc(q.q).replace(/_{3,}/,'<span class="blank"></span>')}</div>`;
+  choice(el,oo,i=>oo[i]===A,esc(A),q.why);if(oo.length>4)el.querySelector('.opts').classList.add('many')},
+ tfng(q,el){const P=PASSAGES[q.p],L=['TRUE','FALSE','NOT GIVEN'];el.innerHTML=`<div class="kind">TRUE, FALSE hay NOT GIVEN?</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>')}.replace(/\[([A-H])\]/g,'<b class="pl">$1</b>')</p></div><div class="prompt">${esc(q.s)}</div>`;
   choice(el,L,i=>L[i]===q.a,q.a,q.why)}
 });
 window.addEventListener('hashchange',()=>location.reload());
