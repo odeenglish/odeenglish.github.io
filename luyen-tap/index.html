@@ -486,6 +486,14 @@ body:not(.ingame) .gm{border:0;border-radius:6px;background:#fdf3dc;color:#8a5a0
 .play .opts .opt.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 4px 0 #9fdcb8}.play .opts .opt.bad{background:var(--badbg);border-color:var(--bad);box-shadow:0 4px 0 #f6b1b4}
 .tfb .tt{background:#1b1f4b}.tfb .ff{background:#7b5cd6}
 .tfb .opt.ok{background:var(--ok)!important}.tfb .opt.bad{background:var(--bad)!important;opacity:1}
+
+/* 2026-12-19 Long: mọi ô đáp án cùng 1 màu */
+.opts .opt .lt,.opts .opt:nth-child(n) .lt{background:#1b1f4b}
+.play .opts .opt,.play .opts .opt:nth-child(n){background:#f1f2f8;border-color:#c5c9e0;box-shadow:0 4px 0 #c5c9e0}
+.tfb .tt,.tfb .ff{background:#1b1f4b}
+.opts .opt.ok .lt,.play .opts .opt.ok .lt,.opts .opt:nth-child(n).ok .lt{background:var(--ok)}.opts .opt.bad .lt,.play .opts .opt.bad .lt,.opts .opt:nth-child(n).bad .lt{background:var(--bad)}
+.play .opts .opt.ok,.play .opts .opt:nth-child(n).ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 4px 0 #9fdcb8}.play .opts .opt.bad,.play .opts .opt:nth-child(n).bad{background:var(--badbg);border-color:var(--bad);box-shadow:0 4px 0 #f6b1b4}
+.tfb .opt.ok{background:var(--ok)!important}.tfb .opt.bad{background:var(--bad)!important;opacity:1}
 </style>
 </head>
 <body data-lay="c">
