@@ -3528,7 +3528,8 @@ const ICARDS={"v1": [{"word": "sibling", "ipa": "/ˈsɪblɪŋ/", "mean": "anh ch
 (()=>{const ORDER=["g1", "v1", "g2", "v2", "g3", "v3", "g4", "v4", "g5", "v5", "g6"];UNITS.length=0;Object.keys(ROUNDS).forEach(k=>delete ROUNDS[k]);
  const TR=(a,t)=>{TRACKS[a.id]={title:t,lines:a.l.map(([w,x])=>[w==='W'?'F':w,x])}};
  const allM=Object.values(ICARDS).flat().map(c=>c.mean);
- ORDER.forEach((code,li)=>{const L=IEX[code],n=301+li;UNITS.push({n,label:'Round '+(li+1),name:'',open:true,code});
+ const GR=[];ORDER.forEach(c=>{const g=GR[GR.length-1];if(g&&g.length<2&&g[0][0]==='g'&&c[0]==='v'&&g[0].slice(1)===c.slice(1))g.push(c);else GR.push([c])});
+ const mkE=code=>{const L=IEX[code];
   const E={};
   E.form=(L.form||[]).map(a=>{TR(a,'Listening · Form completion');return {t:'lqt',k:'Listening: Form completion (NO MORE THAN TWO WORDS AND/OR A NUMBER)',tr:a.id,q:a.q,a:a.a,why:a.why}});
   E.mcq=(L.mcq||[]).map(a=>{TR(a,'Listening · Multiple choice');return {t:'lq',tr:a.id,q:a.q,o:a.o,why:a.why}});
@@ -3545,9 +3546,10 @@ const ICARDS={"v1": [{"word": "sibling", "ipa": "/ˈsɪblɪŋ/", "mean": "anh ch
   const C=ICARDS[code]||[];
   E.cm=C.map(c=>({t:'mc',k:'Vocabulary: chọn nghĩa đúng của từ',q:c.word+'  '+c.ipa,o:[c.mean,...pick(allM.filter(m=>m!==c.mean),3)],why:esc(c.ex)+' <i>('+esc(c.exVi)+')</i>'}));
   E.ct=C.map(c=>({t:'fill',k:'Vocabulary: gõ từ tiếng Anh (Listening/Reading trừ điểm nếu sai chính tả)',q:c.mean+' '+c.pos.split(' ')[0]+' · '+c.ipa+' → ___',a:[c.word],why:esc(c.ex),ph:'Gõ từ tiếng Anh'}));
-  EXU[n]=E;
- });
- ORDER.forEach((code,li)=>{const L=IEX[code],n=301+li,G=code[0]==='g';
+  E.gv=[...E.gm,...E.cm];E.wf=[...E.gf,...E.ct];return E};
+ GR.forEach((g,li)=>{const n=321+li,E={};g.map(mkE).forEach(e=>Object.keys(e).forEach(k=>(E[k]=E[k]||[]).push(...e[k])));
+  UNITS.push({n,label:'Round '+(li+1),name:'',open:true,code:g.join('+')});EXU[n]=E;});
+ GR.forEach((g,li)=>{const n=321+li;
   const B=[['Listening: Form completion','Nghe, điền KHÔNG QUÁ HAI TỪ VÀ/HOẶC MỘT SỐ',()=>mixQ('form',li,10),420],
    ['Listening: Multiple choice','Nghe, chọn A, B hoặc C',()=>mixQ('mcq',li,10),360],
    ['Listening: Matching','Nghe, chọn đáp án đúng trong danh sách',()=>mixQ('match',li,10),360],
@@ -3556,10 +3558,8 @@ const ICARDS={"v1": [{"word": "sibling", "ipa": "/ˈsɪblɪŋ/", "mean": "anh ch
    ['Reading: Summary completion','2 bài đọc, chọn từ trong hộp điền vào tóm tắt',()=>mixP('sum',li),600],
    ['Reading: Sentence completion','2 bài đọc, KHÔNG QUÁ HAI TỪ lấy trong bài',()=>mixP('comp',li),600],
    ['Reading: Multiple choice','2 bài đọc, chọn đáp án đúng',()=>mixP('mc',li),600],
-   ...(G?[['Speaking Part 1: Grammar in use','Chọn câu trả lời tự nhiên, đúng ngữ pháp',()=>mixQ('gm',li,10),300],
-     ['Writing accuracy','Điền dạng đúng của từ trong ngoặc',()=>mixQ('gf',li,10),420]]
-    :[['Vocabulary: Meaning check','Từ vựng các buổi đã học: chọn nghĩa đúng',()=>mixQ('cm',li,10),240],
-     ['Vocabulary: Spelling','Nhìn nghĩa và phiên âm, gõ từ tiếng Anh',()=>mixQ('ct',li,10),360]])];
+   ['Grammar & Vocabulary','Trộn ngữ pháp (Speaking Part 1) và nghĩa từ vựng',()=>mixQ('gv',li,10),300],
+   ['Writing accuracy & Spelling','Trộn chia dạng đúng của từ và gõ từ vựng',()=>mixQ('wf',li,10),420]];
   ROUNDS[n]=B.map(([name,sub,make,time],j)=>({name,sub:sub+' · 10 câu · '+time/60+' phút',time,make,game:GAMEL[(j+li*3)%13]}));
  });
 })();
@@ -4044,7 +4044,7 @@ function home(){document.body.classList.remove('ingame');window.__view='home';
  who();
  app.innerHTML=`<div class="progsw" role="navigation" aria-label="Chọn chương trình"><span>Chương trình:</span>${PROGS.map(p=>`<a class="${p.id===PROG?'on':''}" href="${p.id===PROG?'#':p.href}">${p.name}<small>${p.sub}</small></a>`).join('')}</div><section class="hero"><div class="lane"><span class="mini">${car('go')}</span></div>
  <p class="eb">Luyện tập online · IELTS</p><h1>${store.name?'Chào '+esc(store.name)+'!':'Luyện IELTS cùng ODE'}</h1>
- <p>Ôn lại từng buổi học IELTS (Grammar và Vocabulary theo sách Cambridge) bằng các dạng bài giống đề thi thật. Listening: Form completion, Multiple choice, Matching. Reading: True/False/Not Given, Matching headings, Summary completion, Sentence completion, Multiple choice. Mỗi Round là một buổi theo thứ tự sách, có 10 bài, Round sau ôn lại các Round trước.</p>
+ <p>Ôn lại từng buổi học IELTS (Grammar và Vocabulary theo sách Cambridge) bằng các dạng bài giống đề thi thật. Listening: Form completion, Multiple choice, Matching. Reading: True/False/Not Given, Matching headings, Summary completion, Sentence completion, Multiple choice. Mỗi Round gộp một buổi Grammar và một buổi Vocabulary theo thứ tự sách, kiến thức trộn lẫn trong từng bài; có 10 bài, Round sau ôn lại các Round trước.</p>
  <ul class="feat"><li>Dạng bài IELTS thật</li><li>Bài nghe giọng Mỹ</li><li>Giải thích tiếng Việt từng câu</li></ul>
  ${window.__fb?(fbUser?`<div class="loginbox"><small>Kết quả của bạn đang được lưu vào tài khoản${fbUser.email?' '+esc(acctName(fbUser.email)):''}.</small></div>`:`<div class="loginbox"><button class="gold" id="hli">Đăng nhập / Tạo tài khoản</button><small>để lưu điểm và sao, đổi máy vẫn còn.</small></div>`):`<form class="namebox" id="nf"><input type="text" id="nm" placeholder="Nhập tên bạn" value="${esc(store.name||'')}" autocomplete="off"><button class="gold">Lưu tên</button></form>`}</section>
  <div class="h2row"><h2>Chọn Round</h2><button class="lbbtn" id="lbb">🏆 Bảng xếp hạng</button></div><div class="units">${UNITS.map((u,k)=>{const r=ROUNDS[u.n],d=r?r.filter((_,i)=>(store[SK+u.n]||{})[i]?.best>=PASS).length:0;
