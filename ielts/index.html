@@ -472,6 +472,19 @@ body:not(.ingame) .gm{border:0;border-radius:6px;background:#fdf3dc;color:#8a5a0
 .progsw a:not(.on):hover{border-color:#f2b233}
 .psg b.pl{display:inline-block;min-width:1.4em;margin-right:.3em;padding:0 .3em;border-radius:6px;background:#1b1f4b;color:#fff;font-size:.85em;text-align:center}
 .opts.many{grid-template-columns:1fr 1fr!important}.opts.many .opt{padding:6px 8px;font-size:.92em}
+
+/* 2026-12-19 Long: bỏ màu xanh lá/đỏ ở ô đáp án chưa chọn (dễ nhầm với đúng/sai) → màu trung tính */
+.opts .opt:nth-child(1) .lt{background:#1b1f4b}.opts .opt:nth-child(2) .lt{background:#7b5cd6}.opts .opt:nth-child(3) .lt{background:#2f80ed}.opts .opt:nth-child(4) .lt{background:#c98a00}
+.opts .opt:nth-child(n+5) .lt{background:#5b6385}
+.play .opts .opt:nth-child(1){background:#f1f2f8;border-color:#c5c9e0;box-shadow:0 4px 0 #c5c9e0}
+.play .opts .opt:nth-child(2){background:#f4f0ff;border-color:#cdbff5;box-shadow:0 4px 0 #cdbff5}
+.play .opts .opt:nth-child(3){background:#eef5ff;border-color:#a9cdff;box-shadow:0 4px 0 #a9cdff}
+.play .opts .opt:nth-child(4){background:#fff7e0;border-color:#f2d58a;box-shadow:0 4px 0 #f2d58a}
+.play .opts .opt:nth-child(n+5){background:#f5f6fa;border-color:#d3d6e4;box-shadow:0 4px 0 #d3d6e4}
+.opts .opt.ok .lt,.play .opts .opt.ok .lt{background:var(--ok)}.opts .opt.bad .lt,.play .opts .opt.bad .lt{background:var(--bad)}
+.play .opts .opt.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 4px 0 #9fdcb8}.play .opts .opt.bad{background:var(--badbg);border-color:var(--bad);box-shadow:0 4px 0 #f6b1b4}
+.tfb .tt{background:#1b1f4b}.tfb .ff{background:#7b5cd6}
+.tfb .opt.ok{background:var(--ok)!important}.tfb .opt.bad{background:var(--bad)!important;opacity:1}
 </style>
 </head>
 <body data-lay="c">
@@ -4286,11 +4299,11 @@ Object.assign(R,{
   const go=()=>{try{speechSynthesis.cancel()}catch(e){}AU.pause();AU.src='a/'+q.tr+'.mp3';const p=AU.play();if(p)p.catch(()=>{$('#ast')&&($('#ast').textContent='Bấm loa để nghe.')});$('#ast').textContent='Đang phát…'};
   $('#sp').onclick=go;if(G.track!==q.tr){G.track=q.tr;go()}
   typed(el,q.a,esc(q.a[0]),q.why,'Gõ đáp án')},
- rqt(q,el){const P=PASSAGES[q.p];el.innerHTML=`<div class="kind">${esc(q.k||'Đọc và hoàn thành câu')}</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>')}.replace(/\[([A-H])\]/g,'<b class="pl">$1</b>')</p></div><div class="prompt">${esc(q.q).replace(/_{3,}/,'<span class="blank"></span>')}</div>`;
+ rqt(q,el){const P=PASSAGES[q.p];el.innerHTML=`<div class="kind">${esc(q.k||'Đọc và hoàn thành câu')}</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>').replace(/\[([A-H])\]/g,'<b class="pl">$1</b>')}</p></div><div class="prompt">${esc(q.q).replace(/_{3,}/,'<span class="blank"></span>')}</div>`;
   typed(el,q.a,esc(q.a[0]),q.why,'Gõ từ lấy trong bài')},
  pmc(q,el){const P=PASSAGES[q.p],A=q.a||q.o[0],oo=q.fix?q.o:shuffle(q.o);el.innerHTML=`<div class="kind">${esc(q.k||'Đọc và chọn đáp án đúng')}</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>').replace(/\[([A-H])\]/g,'<b class="pl">$1</b>')}</p></div><div class="prompt">${esc(q.q).replace(/_{3,}/,'<span class="blank"></span>')}</div>`;
   choice(el,oo,i=>oo[i]===A,esc(A),q.why);if(oo.length>4)el.querySelector('.opts').classList.add('many')},
- tfng(q,el){const P=PASSAGES[q.p],L=['TRUE','FALSE','NOT GIVEN'];el.innerHTML=`<div class="kind">TRUE, FALSE hay NOT GIVEN?</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>')}.replace(/\[([A-H])\]/g,'<b class="pl">$1</b>')</p></div><div class="prompt">${esc(q.s)}</div>`;
+ tfng(q,el){const P=PASSAGES[q.p],L=['TRUE','FALSE','NOT GIVEN'];el.innerHTML=`<div class="kind">TRUE, FALSE hay NOT GIVEN?</div><div class="psg"><b>${esc(P.title)}</b><p>${esc(P.text).replace(/\n/g,'<br>').replace(/\[([A-H])\]/g,'<b class="pl">$1</b>')}</p></div><div class="prompt">${esc(q.s)}</div>`;
   choice(el,L,i=>L[i]===q.a,q.a,q.why)}
 });
 window.addEventListener('hashchange',()=>location.reload());
