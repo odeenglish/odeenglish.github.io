@@ -2952,7 +2952,7 @@ let myName=null,regWait=null;
 const docRef=()=>myName?fbDb.collection('hs').doc(myName):fbDb.collection('users').doc(fbUser.uid);
 async function findName(u){const e=u.email||'';if(e.endsWith(HSDOM)){const k=e.slice(0,-HSDOM.length);const d=await fbDb.collection('names').doc(k).get();if(!d.exists)await fbDb.collection('names').doc(k).set({uid:u.uid,mail:''});return k}const q=await fbDb.collection('names').where('uid','==',u.uid).limit(1).get();return q.empty?null:q.docs[0].id}
 function boardData(){const p={};let pts=0,pi=0,stars=0,rounds=0;for(const k of Object.keys(store)){if(!/^r\d+$/.test(k))continue;let t=0;for(const r of Object.values(store[k]||{})){const b=Math.max(0,Math.min(100,r.best||0));t+=b;stars+=b>=100?3:b>=90?2:b>=80?1:0;if(b>=80)rounds++}if(t>0)p[k]=t;if(+k.slice(1)>=200)pi+=t;else pts+=t}return {name:(store.name||'Bạn ẩn danh').slice(0,30),pts,pi,stars,rounds,p,updated:firebase.firestore.FieldValue.serverTimestamp()}}
-function pushBoard(){if(!fbUser||!fbDb)return;const d=boardData();if(!d.pts)return;fbDb.collection('board').doc(myName||fbUser.uid).set(d).catch(e=>console.warn('board',e))}
+function pushBoard(){if(!fbUser||!fbDb)return;const d=boardData();if(!d.pts&&!d.pi)return;fbDb.collection('board').doc(myName||fbUser.uid).set(d).catch(e=>console.warn('board',e))}
 function pushCloud(){if(!fbUser||!fbDb)return;pushBoard();const data=JSON.stringify(store);docRef().set({name:store.name||'',email:fbUser.email||'',data,updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(e=>console.warn('sync',e))}
 function mergeStore(a,b){const o={...a,...b};for(const k of Object.keys(o)){if(/^[ur]\d+$/.test(k)){const x=a[k]||{},y=b[k]||{},m={};for(const r of new Set([...Object.keys(x),...Object.keys(y)])){const p=x[r]||{},q=y[r]||{};m[r]={...p,...q,best:Math.max(p.best||0,q.best||0),plays:Math.max(p.plays||0,q.plays||0)}}o[k]=m}}return o}
 const loadJs=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
@@ -3432,7 +3432,7 @@ async function board(tab='all'){document.body.classList.remove('ingame');window.
  $('#bk').onclick=home;app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>board(b.dataset.t));const li=$('#lbli');if(li)li.onclick=()=>loginModal('in');
  if(!window.__fb||!fbDb){$('#lb').innerHTML='<p class="note">Bảng xếp hạng chỉ có trên web chính thức odeenglish.github.io.</p>';return}
  try{const f=tab==='all'?TOT:'p.'+tab;const q=await fbDb.collection('board').orderBy(f,'desc').limit(50).get();if(window.__view!=='board'||window.__tab!==tab)return;
-  const me=fbUser?(myName||fbUser.uid):null;const rows=q.docs.map(d=>({id:d.id,...d.data()}));
+  const me=fbUser?(myName||fbUser.uid):null;const rows=q.docs.map(d=>({id:d.id,...d.data()})).filter(r=>(tab==='all'?r[TOT]||0:(r.p||{})[tab]||0)>0);
   if(!rows.length){$('#lb').innerHTML='<p class="note">Chưa có ai trên bảng. Em chơi một vòng để là người đầu tiên nhé!</p>';return}
   const max=tab==='all'?null:(ROUNDS[+tab.slice(1)]||[]).length*100;
   const val=r=>tab==='all'?r[TOT]||0:(r.p||{})[tab]||0,ini=r=>esc(((r.name||'?').trim()[0]||'?').toUpperCase()),nm=r=>esc(r.name||'Bạn ẩn danh')+(r.id===me?' <em>(em)</em>':'');
