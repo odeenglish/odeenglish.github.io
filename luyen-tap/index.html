@@ -3411,9 +3411,29 @@ const rnd=a=>a[Math.random()*a.length|0];
 function mood(state,text){const m=$('#mc');if(!m)return;m.className='mascot '+state;void m.offsetWidth;m.classList.add('go');const b=$('#bub');if(b){b.textContent=text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
 /* ---------- MÀN HÌNH ---------- */
 function who(){const w=$('#who');if(!w)return;if(window.__fb){w.innerHTML=fbUser?`<span class="acct"><span class="an">${esc(store.name||'')}</span><button id="lo">Đăng xuất</button></span>`:`<span class="acct"><button id="li">Đăng nhập</button></span>`;const a=$('#lo'),b=$('#li');if(a)a.onclick=logout;if(b)b.onclick=()=>loginModal('in')}else w.textContent=store.name?store.name:''}
+/* ===== ĐIỀU HƯỚNG (2026-12-19): mỗi màn 1 địa chỉ, nút Back điện thoại/trình duyệt dùng được =====
+   #            trang luyện tập (chọn Round)
+   #round-N     danh sách bài của Round N
+   #round-N/bai-K  đang chơi bài K (tải lại trang thì về danh sách bài của Round N)
+   #bxh, #bxh-rN   bảng xếp hạng (tab) */
+const NAV={d:0};
+const RL=()=>UNITS.filter(u=>u.open&&!u.rev),nOf=k=>(RL()[k-1]||{}).n,kOf=n=>RL().findIndex(u=>u.n===n)+1;
+function parseH(h){h=(h||'').replace(/^#\/?/,'');let m;
+ if((m=h.match(/^round-(\d+)(?:\/bai-(\d+))?$/))&&nOf(+m[1])!=null)return {v:'unit',n:nOf(+m[1]),r:m[2]!=null?+m[2]-1:null};
+ if((m=h.match(/^bxh(?:-round-(\d+))?$/)))return {v:'board',tab:m[1]&&nOf(+m[1])!=null?SK+nOf(+m[1]):'all'};
+ return {v:'home'}}
+const hUnit=n=>'#round-'+kOf(n),hPlay=(n,r)=>hUnit(n)+'/bai-'+(r+1),hBoard=t=>t&&t!=='all'?'#bxh-round-'+kOf(+t.slice(SK.length)):'#bxh';
+function stopGame(){clearInterval(window.__tm);G=null;document.querySelectorAll('.cd,.sheet,.modal').forEach(e=>e.remove());try{AU.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function render(){const x=parseH(location.hash);stopGame();if(x.v==='unit'&&x.r!=null)history.replaceState(history.state,'',hUnit(x.n));
+ if(x.v==='unit')unit(x.n);else if(x.v==='board')board(x.tab,true);else home()}
+function go(h,replace){const url=h==='#'||!h?location.pathname+location.search:h;
+ if(replace)history.replaceState({d:NAV.d},'',url);else{NAV.d++;history.pushState({d:NAV.d},'',url)}}
+function goBack(h){if(NAV.d>0)history.back();else{go(h,true);render()}}
+addEventListener('popstate',e=>{NAV.d=(e.state&&e.state.d)||0;render()});
+const toHome=()=>{go('#');render()},toUnit=n=>{go(hUnit(n));unit(n)},toBoard=t=>{go(hBoard(t));board(t)},toPlay=(n,r,replace)=>{go(hPlay(n,r),replace);play(n,r)};
 function home(){document.body.classList.remove('ingame');window.__view='home';
  who();
- app.innerHTML=`<div class="progsw" role="navigation" aria-label="Chọn chương trình"><span>Chương trình:</span>${PROGS.map(p=>`<a class="${p.id===PROG?'on':''}" href="${p.id===PROG?'#':p.href}">${p.name}<small>${p.sub}</small></a>`).join('')}</div><section class="hero"><div class="lane"><span class="mini">${car('go')}</span></div>
+ app.innerHTML=`<div class="progsw" role="navigation" aria-label="Chọn chương trình"><span>Chương trình:</span>${PROGS.map(p=>`<a class="${p.id===PROG?'on':''}" href="${p.id===PROG?'#':p.href}" ${p.id===PROG?'data-home="1"':''}>${p.name}<small>${p.sub}</small></a>`).join('')}</div><section class="hero"><div class="lane"><span class="mini">${car('go')}</span></div>
  <p class="eb">Luyện tập online · Lớp 7</p><h1>${store.name?'Chào '+esc(store.name)+'!':'Đường đua tiếng Anh'}</h1>
  <p>Luyện tiếng Anh lớp 7 (sách Global Success) theo đúng dạng đề kiểm tra trên trường. Mỗi Round có 10 bài, mỗi bài một dạng câu hỏi và một trò chơi. Round sau khó hơn và ôn lại kiến thức các Round trước.</p>
  <ul class="feat"><li>Dạng bài theo đề trường</li><li>Bài nghe giọng Mỹ</li><li>Chấm điểm và giải thích ngay</li></ul>
@@ -3422,14 +3442,14 @@ function home(){document.body.classList.remove('ingame');window.__view='home';
   return `<button class="unit ${u.open?'on':''} ${u.rev?'rev':''}" style="--d:${k*60}ms" ${u.open?'':'disabled'} data-u="${u.n}"><b>${uLab(u)}</b><span>${u.open?d+'/'+r.length+' bài đạt':'Sắp có'}</span>${u.open?`<span class="pg"><i style="width:${r?d/r.length*100:0}%"></i></span>`:''}</button>`}).join('')}</div>
  ${CTA()}<p class="foot">Bài tập do ODE English soạn · Learn it. Use it.<br>${window.__fb?(fbUser?'Miễn phí. Điểm và sao được lưu vào tài khoản của em.':'Miễn phí. Không đăng nhập vẫn chơi được, điểm lưu trên máy này.'):'Miễn phí, không cần đăng nhập. Điểm và vòng đã qua được lưu trên máy này.'}</p>`;
  const nf=$('#nf');if(nf)nf.onsubmit=e=>{e.preventDefault();store.name=$('#nm').value.trim().slice(0,30);save();SFX.pop();home()};const hli=$('#hli');if(hli)hli.onclick=()=>loginModal('in');
- app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{SFX.pop();unit(+b.dataset.u)});$('#lbb').onclick=()=>board();
+ app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{SFX.pop();toUnit(+b.dataset.u)});$('#lbb').onclick=()=>toBoard('all');app.querySelectorAll('[data-home]').forEach(a=>a.onclick=e=>e.preventDefault());
 }
-async function board(tab='all'){document.body.classList.remove('ingame');window.__view='board';window.__tab=tab;who();
+async function board(tab='all'){document.body.classList.remove('ingame');window.__view='board';if(parseH(location.hash).v==='board'&&parseH(location.hash).tab!==tab)go(hBoard(tab),true);window.__tab=tab;who();
  const tabs=[['all','Tổng điểm'],...UNITS.filter(u=>!u.rev).map(u=>[SK+u.n,uLab(u)])];
  app.innerHTML=`<button class="back" id="bk">‹ Trang luyện tập</button><h1>Bảng xếp hạng</h1><p class="note">Điểm cao nhất của mỗi bài được cộng lại. Chỉ các bạn đã đăng nhập mới có tên trên bảng, bảng chỉ hiện tên của em, không hiện tên đăng nhập.</p>
  <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</div><div id="lb" class="lb"><p class="note">Đang tải…</p></div>
  ${window.__fb&&!fbUser?'<div class="lbjoin"><span>Đăng nhập để có tên trên bảng xếp hạng.</span><button class="gold" id="lbli">Đăng nhập</button></div>':''}`;
- $('#bk').onclick=home;app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>board(b.dataset.t));const li=$('#lbli');if(li)li.onclick=()=>loginModal('in');
+ $('#bk').onclick=()=>goBack('#');app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>board(b.dataset.t));const li=$('#lbli');if(li)li.onclick=()=>loginModal('in');
  if(!window.__fb||!fbDb){$('#lb').innerHTML='<p class="note">Bảng xếp hạng chỉ có trên web chính thức odeenglish.github.io.</p>';return}
  try{const f=tab==='all'?TOT:'p.'+tab;const q=await fbDb.collection('board').orderBy(f,'desc').limit(50).get();if(window.__view!=='board'||window.__tab!==tab)return;
   const me=fbUser?(myName||fbUser.uid):null;const rows=q.docs.map(d=>({id:d.id,...d.data()})).filter(r=>(tab==='all'?r[TOT]||0:(r.p||{})[tab]||0)>0);
@@ -3450,13 +3470,13 @@ function unit(n){document.body.classList.remove('ingame');window.__view='unit';w
  app.innerHTML=`<button class="back" id="bk">‹ Các Round</button><h1>${uLab(u)}</h1><p class="note">Chọn bài nào trước cũng được. Mỗi bài 10 câu, mỗi câu 10 điểm. 80 điểm: ★ · 90 điểm: ★★ · 100 điểm: ★★★</p>
  <div class="track">${R.map((r,i)=>{const s=st[i]||{},open=true,done=s.best>=PASS;
   return `<button class="stop ${done?'done':open?'open':''} ${i===cur?'cur':''}" style="--d:${i*90}ms" data-r="${i}" ${open?'':'disabled'}>${i===cur?`<span class="here">${car('go')}</span>`:''}<span class="dot">${done?'★':i+1}</span><span class="info"><svg class="thumb" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${r.game==='pop'?ART.pop(0):ART[r.game]()}</svg><em class="gm">${GAMES[r.game].name}</em><b>${r.name}</b><span>${r.sub}</span><br><span class="stars">${starHtml(starsOf(s.best||0))}</span>${s.best!=null?` <span>· cao nhất ${s.best}</span>`:''}</span></button>`}).join('')}<div class="flag">ĐÍCH</div></div>`;
- $('#bk').onclick=home;
- app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{SFX.pop();play(n,+b.dataset.r)});
+ $('#bk').onclick=()=>goBack('#');
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{SFX.pop();toPlay(n,+b.dataset.r)});
 }
 /* ---------- CHƠI ---------- */
 let G=null;
 function play(n,r){
- unlockAudio();const R=ROUNDS[n][r];
+ unlockAudio();window.__view='play';const R=ROUNDS[n][r];
  clearInterval(window.__tm);
  const QS=R.make();markSeen(QS);save();
  G={n,r,R,qs:QS,i:0,pts:0,res:[],left:R.time,wrong:[],streak:0,best:0};
@@ -3483,7 +3503,7 @@ function show(){
  <div class="dots">${G.qs.map((_,i)=>`<i class="${i<G.i?(G.res[i]?'ok':'bad'):i===G.i?'now':''}"></i>`).join('')}</div>
  ${scene()}</div>
  <div class="qcard" id="qc"></div></div>`;
- $('#qt').onclick=()=>{clearInterval(window.__tm);G=null;unit(UNITS.find(u=>u.open).n)};
+ $('#qt').onclick=()=>{const n=G.n;stopGame();goBack(hUnit(n))};
  R[q.t](q,$('#qc'));
  const os=$('#qc .opts');if(os&&[...os.children].every(o=>o.textContent.trim().length<=24))os.classList.add('two');
  fitPlay();qcObs&&qcObs.disconnect();let rq=0;qcObs=new MutationObserver(()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(fitQ)});qcObs.observe($('#qc'),{childList:true,subtree:true,characterData:true});
@@ -3526,7 +3546,7 @@ function finish(timeout){
  const up=t=>{const k=Math.min(1,(t-t0)/dur);cnt.textContent=Math.round(score*(1-(1-k)**3));if(k<1)requestAnimationFrame(up)};requestAnimationFrame(up);
  for(let i=0;i<stars;i++)setTimeout(()=>{SFX.star(i);const s=document.querySelectorAll('.st .s')[i];if(s){const b=s.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,14,true)}},600+i*350);
  setTimeout(()=>{if(pass){SFX.win();rain(stars===3?180:110)}else SFX.lose()},pass?600+stars*350:500);
- $('#again').onclick=()=>play(n,r);$('#map').onclick=()=>unit(n);if(nextOpen)$('#nxr').onclick=()=>play(n,r+1);
+ $('#again').onclick=()=>toPlay(n,r,true);$('#map').onclick=()=>goBack(hUnit(n));if(nextOpen)$('#nxr').onclick=()=>toPlay(n,r+1,true);
 }
 function review(q){
  if(q.c&&q.t!=='mc')return esc(q.c.word)+' '+esc(q.c.ipa)+' – '+esc(q.c.mean);
@@ -3665,7 +3685,9 @@ Object.assign(R,{
   choice(el,L,i=>L[i]===q.a,q.a,q.why)}
 });
 window.addEventListener('hashchange',()=>location.reload());
-home();initFb();
+(()=>{const sn=$('header .sn');if(!sn||!/github\.io$|odeenglish|^localhost$/.test(location.hostname))return;
+ sn.innerHTML=[['../','Trang chủ'],...PROGS.map(p=>[p.href,p.id==='lop7'?'Lớp 7':p.name,p.id===PROG])].map(([h,t,on])=>`<a href="${on?'./':h}" class="${on?'on':''}">${t}</a>`).join('')})();
+history.replaceState({d:0},'',location.href);render();initFb();
 }
 </script>
 </body>
