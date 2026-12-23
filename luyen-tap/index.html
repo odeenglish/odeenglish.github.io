@@ -3422,7 +3422,7 @@ function parseH(h){h=(h||'').replace(/^#\/?/,'');let m;
  if((m=h.match(/^round-(\d+)(?:\/bai-(\d+))?$/))&&nOf(+m[1])!=null)return {v:'unit',n:nOf(+m[1]),r:m[2]!=null?+m[2]-1:null};
  if((m=h.match(/^bxh(?:-round-(\d+))?$/)))return {v:'board',tab:m[1]&&nOf(+m[1])!=null?SK+nOf(+m[1]):'all'};
  return {v:'home'}}
-const hUnit=n=>'#round-'+kOf(n),hPlay=(n,r)=>hUnit(n)+'/bai-'+(r+1),hBoard=t=>t&&t!=='all'?'#bxh-round-'+kOf(+t.slice(SK.length)):'#bxh';
+const hUnit=n=>'#round-'+kOf(n),hPlay=(n,r)=>hUnit(n)+'/bai-'+(r+1),hBoard=t=>t&&t!=='all'&&kOf(+t.slice(SK.length))>1?'#bxh-round-'+kOf(+t.slice(SK.length)):'#bxh';
 function stopGame(){clearInterval(window.__tm);G=null;document.querySelectorAll('.cd,.sheet,.modal').forEach(e=>e.remove());try{AU.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 function render(){const x=parseH(location.hash);stopGame();if(x.v==='unit'&&x.r!=null)history.replaceState(history.state,'',hUnit(x.n));
  if(x.v==='unit')unit(x.n);else if(x.v==='board')board(x.tab,true);else home()}
@@ -3444,9 +3444,9 @@ function home(){document.body.classList.remove('ingame');window.__view='home';
  const nf=$('#nf');if(nf)nf.onsubmit=e=>{e.preventDefault();store.name=$('#nm').value.trim().slice(0,30);save();SFX.pop();home()};const hli=$('#hli');if(hli)hli.onclick=()=>loginModal('in');
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{SFX.pop();toUnit(+b.dataset.u)});$('#lbb').onclick=()=>toBoard('all');app.querySelectorAll('[data-home]').forEach(a=>a.onclick=e=>e.preventDefault());
 }
-async function board(tab='all'){document.body.classList.remove('ingame');window.__view='board';if(parseH(location.hash).v==='board'&&parseH(location.hash).tab!==tab)go(hBoard(tab),true);window.__tab=tab;who();
- const tabs=[['all','Tổng điểm'],...UNITS.filter(u=>!u.rev).map(u=>[SK+u.n,uLab(u)])];
- app.innerHTML=`<button class="back" id="bk">‹ Trang luyện tập</button><h1>Bảng xếp hạng</h1><p class="note">Điểm cao nhất của mỗi bài được cộng lại. Chỉ các bạn đã đăng nhập mới có tên trên bảng, bảng chỉ hiện tên của em, không hiện tên đăng nhập.</p>
+async function board(tab='all'){if(!tab||tab==='all'||!ROUNDS[+tab.slice(SK.length)])tab=SK+RL()[0].n;document.body.classList.remove('ingame');window.__view='board';if(parseH(location.hash).v==='board'&&parseH(location.hash).tab!==tab)go(hBoard(tab),true);window.__tab=tab;who();
+ const tabs=[...UNITS.filter(u=>!u.rev).map(u=>[SK+u.n,uLab(u)])];
+ app.innerHTML=`<button class="back" id="bk">‹ Trang luyện tập</button><h1>Bảng xếp hạng</h1><p class="note">Xếp hạng theo từng Round: điểm cao nhất của 10 bài trong Round được cộng lại (tối đa 1000). Chỉ các bạn đã đăng nhập mới có tên trên bảng, bảng chỉ hiện tên của em, không hiện tên đăng nhập.</p>
  <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</div><div id="lb" class="lb"><p class="note">Đang tải…</p></div>
  ${window.__fb&&!fbUser?'<div class="lbjoin"><span>Đăng nhập để có tên trên bảng xếp hạng.</span><button class="gold" id="lbli">Đăng nhập</button></div>':''}`;
  $('#bk').onclick=()=>goBack('#');app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>board(b.dataset.t));const li=$('#lbli');if(li)li.onclick=()=>loginModal('in');
